@@ -3084,3 +3084,6 @@ input::placeholder,textarea::placeholder { opacity:1; }
 .program-price-options { display:grid; gap:18px; margin-bottom:18px; }
 .program-price-options .program-pricing-detail { margin:0 0 6px; font-weight:800; color:#fff; }
 .program-price-options .program-pricing-amount { margin:0; }
+
+.travel-interest-form textarea { width:100%; min-height:110px; padding:14px; border:1px solid #cfcfc8; border-radius:7px; background:#fff; color:#111; font:inherit; resize:vertical; }
+.travel-interest-form textarea:focus { outline:2px solid #ffe600; outline-offset:1px; border-color:#111; }
