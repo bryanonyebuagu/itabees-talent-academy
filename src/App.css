@@ -3080,3 +3080,7 @@ input::placeholder,textarea::placeholder { opacity:1; }
 .application-assistance-link:hover,.application-assistance-link:focus-visible { color:#5e5500; }
 .registration-wizard .registration-check { margin:22px 0; align-items:center; }
 @media(max-width:700px) { .registration-actions { gap:12px; }.registration-actions .button { font-size:11px; padding:14px 12px; }.application-options { gap:16px 22px; } }
+
+.program-price-options { display:grid; gap:18px; margin-bottom:18px; }
+.program-price-options .program-pricing-detail { margin:0 0 6px; font-weight:800; color:#fff; }
+.program-price-options .program-pricing-amount { margin:0; }

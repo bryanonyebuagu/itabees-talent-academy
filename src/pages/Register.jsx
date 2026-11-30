@@ -11,17 +11,11 @@ export default function Register() {
     <section className="registration-programs" id="training-programs">
       <p className="eyebrow" id="program-prices">CHOOSE YOUR TRAINING PROGRAM</p>
       <h2>Find <span className="editorial-accent">your program.</span></h2>
-      <p className="registration-disclaimer">Supplemental training renews automatically each month. The second child registered by the same parent or guardian receives $10 off per month; the discounted amount appears before payment.</p>
+      <p className="registration-disclaimer">Register one child and get $10 off registration for your next child.</p>
       <div className="registration-program-grid">
-        {CHECKOUT_PROGRAMS.map((program, index) => <ProgramPricingCard key={program.id} program={program} promotion={index < 2} />)}
-        <article className="program-pricing-card sibling-offer-card">
-          <span className="sibling-offer-tag">$10 OFF</span>
-          <ProgramName name="Sibling registration offer" />
-          <p className="sibling-offer-amount">$10 <span>OFF</span></p>
-          <p className="program-pricing-description">Register one child and get $10 off registration for your next child.</p>
-          <p className="program-pricing-detail">Eligible additional child · monthly training plans from $69 to $139 per month. The $10 monthly discount is shown before payment.</p>
-          <Link className="button button-yellow program-pricing-action" to="/register#training-programs">Explore training plans <ArrowUpRight /></Link>
-        </article>
+        {CHECKOUT_PROGRAMS.filter(program => program.duration === "Monthly").map((program, index) => <ProgramPricingCard key={program.id} program={program} promotion={index < 2} />)}
+        <ProgramPricingCard program={{ ...CHECKOUT_PROGRAMS.find(program => program.id === "private-training-member"), name: "Private Soccer Training", description: "60-minute one-on-one soccer training, by request", applicationPath: "/apply/private-training", priceOptions: CHECKOUT_PROGRAMS.filter(program => program.id.startsWith("private-training-")).map(program => ({ label: program.id === "private-training-member" ? "Members" : "Non-members", amountCents: program.amountCents })) }} />
+        <ProgramPricingCard program={{ ...CHECKOUT_PROGRAMS.find(program => program.id === "player-mentorship"), priceOptions: [{ label: "Members and non-members", amountCents: CHECKOUT_PROGRAMS.find(program => program.id === "player-mentorship").amountCents }] }} />
         {PRICE_ON_REQUEST.map(program => <article className="program-pricing-card" key={program.name}>
           <ProgramName name={program.name} />
           <div className="program-pricing-main"><p className="program-pricing-unpriced">{program.price}</p><p className="program-pricing-description">{program.description}</p></div>

@@ -17,17 +17,25 @@ function SelectField({ name, label, values, update, options }) {
 function Choices({ name, label, values, update, options, multiple = false, gender = false }) {
   return <fieldset className={`registration-choice application-options${gender ? ' registration-gender' : ''}`}><legend>{label}{mark}</legend>{options.map(option => <label key={option}><input type={multiple ? 'checkbox' : 'radio'} name={name} value={option} required={!multiple} checked={multiple ? values[name].includes(option) : values[name] === option} onChange={update(name, multiple)} />{option}</label>)}</fieldset>;
 }
-export function ProgramFields({ type, values, update }) {
+export function PlayerProgramFields({ type, values, update }) {
   const props = { values, update };
   const needsAssistance = type === 'financial-assistance' || values.financialAssistance === 'Yes';
-  return <div className="application-program-fields"><ProgramName name={FORM_TYPES[type].title} as="h3" /><p>{FORM_TYPES[type].description}</p><div className="checkout-fields">
+  return <>
         {['supplemental-training','camps-clinics','international-experiences'].includes(type) && <><SelectField {...props} name="jerseySize" label="Jersey Size" options={JERSEY_SIZES} /><Choices {...props} name="financialAssistance" label="Are You Applying for financial assistance?" options={['Yes','No']} /></>}
+        {needsAssistance && <><TextField {...props} name="financialNeed" label="Why are you applying for assistance?" required area /><SelectField {...props} name="assistanceType" label="What type of assistance would help?" options={ASSISTANCE_TYPES} /></>}
+    {needsAssistance && <p className="application-outcome application-wide">This application will go to academy review. No payment is required.</p>}
+  </>;
+}
+
+export function ProgramFields({ type, values, update }) {
+  const props = { values, update };
+  return <div className="application-program-fields"><ProgramName name={FORM_TYPES[type].title} as="h3" /><p>{FORM_TYPES[type].description}</p><div className="checkout-fields">
         {type === 'private-training' && <><Choices {...props} name="trainingFocus" label="What would you like to work on?" options={PRIVATE_FOCUS} multiple /><TextField {...props} name="preferredSchedule" label="Preferred days and times" /><SelectField {...props} name="sessionFrequency" label="Session frequency" options={SESSION_FREQUENCIES} /></>}
         {type === 'mentorship' && <><Choices {...props} name="mentorshipFocus" label="What would you like guidance on?" options={MENTORSHIP_FOCUS} multiple /><TextField {...props} name="mentorshipGoals" label="What would you like to get out of mentorship?" area /><SelectField {...props} name="meetingFormat" label="Preferred meeting format" options={MEETING_FORMATS} /></>}
         {type === 'camps-clinics' && <SelectField {...props} name="campId" label="Select the camp or clinic you are applying for" options={CAMP_SESSIONS.filter(item => ['open','full'].includes(item.status))} />}
         {type === 'international-experiences' && <><TextField {...props} name="trip" label="What trip are you applying for?" required /><Choices {...props} name="guardianTravel" label="Is a parent or guardian interested in traveling with the player?" options={['Yes','No']} /></>}
-        {needsAssistance && <><TextField {...props} name="financialNeed" label="Why are you applying for assistance?" required area /><SelectField {...props} name="assistanceType" label="What type of assistance would help?" options={ASSISTANCE_TYPES} /></>}
-      </div>{needsAssistance && <p className="application-outcome">This application will go to academy review. No payment is required.</p>}</div>;
+
+      </div></div>;
 }
 
 export default function RegistrationWizard({ onComplete, busy, error, initialType = 'supplemental-training' }) {
@@ -67,6 +75,7 @@ export default function RegistrationWizard({ onComplete, busy, error, initialTyp
         <Choices {...props} name="positions" label="Preferred Soccer Position(s)" options={POSITIONS} multiple />
         <TextField {...props} name="goals" label="Player's Goals" area />
         <Choices {...props} name="existingParticipant" label="Existing ITABEES participant?" options={['Yes','No']} />
+        <PlayerProgramFields type={type} {...props} />
         <TextField {...props} name="comments" label="Notes and Comments" area placeholder="Medical Needs, Allergies, Accommodations, or Other Important Notes" />
       </div>
 
@@ -75,7 +84,7 @@ export default function RegistrationWizard({ onComplete, busy, error, initialTyp
       <TextField {...props} name="guardianFirstName" label="Parent/guardian first name" required autoComplete="given-name" /><TextField {...props} name="guardianLastName" label="Parent/guardian last name" required autoComplete="family-name" />
       <TextField {...props} name="address" label="Address" required autoComplete="street-address" /><TextField {...props} name="city" label="City" required autoComplete="address-level2" /><TextField {...props} name="state" label="State" required autoComplete="address-level1" /><TextField {...props} name="zip" label="Zip Code" required autoComplete="postal-code" />
       <TextField {...props} name="email" label="Preferred Email Address" type="email" required autoComplete="email" /><TextField {...props} name="secondaryEmail" label="Secondary Email Address" type="email" /><TextField {...props} name="phone" label="Primary Phone Number" type="tel" required autoComplete="tel" /><TextField {...props} name="secondaryPhone" label="Secondary Phone Number" type="tel" />
-    </div><ProgramFields type={type} {...props} /></>}
+    </div>{['private-training','mentorship','camps-clinics','international-experiences'].includes(type) && <ProgramFields type={type} {...props} />}</>}
     {step === 2 && <>
       <ProgramName name="Participation Waiver and Release" as="h3" /><p><strong>PLEASE READ CAREFULLY BEFORE SIGNING</strong></p>
       <div className="registration-waiver">{WAIVER_TEXT.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
