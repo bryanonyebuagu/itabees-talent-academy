@@ -3,7 +3,7 @@ import { db } from './firebase.js';
 import { sendSupportEmail } from './mail.js';
 import { applicationAnswers } from './application.js';
 import { CHECKOUT_PROGRAMS } from '../../src/data/checkoutPrograms.js';
-import { ASSISTANCE_RECEIVED, CAMP_SESSIONS, FORM_TYPES, REQUEST_RECEIVED, formTypeForProgram } from '../../src/data/applicationForms.js';
+import { ASSISTANCE_RECEIVED, CAMP_SESSIONS, FORM_TYPES, REQUEST_RECEIVED, TRAVEL_CONFIRMATION, formTypeForProgram } from '../../src/data/applicationForms.js';
 
 export function createSubmissionHandler({ databaseProvider = db, sendEmail = sendSupportEmail, camps = CAMP_SESSIONS, assistanceOnly = false } = {}) {
   return async function handler(request, response) {
@@ -20,7 +20,7 @@ export function createSubmissionHandler({ databaseProvider = db, sendEmail = sen
       const program = CHECKOUT_PROGRAMS.find(item => item.id === input.programId);
       if (program && sourceType !== 'financial-assistance' && formTypeForProgram(program) !== sourceType) return response.status(400).json({ error: 'Choose the form that matches your selected program.' });
       const status = assistance ? 'under_review' : sourceType === 'camps-clinics' ? answers.application.campStatus === 'full' ? 'waitlisted' : 'registered' : sourceType === 'international-experiences' ? 'interest_received' : 'requested';
-      const message = assistance ? ASSISTANCE_RECEIVED : status === 'waitlisted' ? 'Your waitlist request has been received! We will contact you by email if a place becomes available. A waitlist entry does not guarantee a place.' : sourceType === 'camps-clinics' ? 'Your camp or clinic registration has been received! Our team will email you with session details and any applicable payment instructions.' : sourceType === 'international-experiences' ? 'Your travel interest has been received! Our team will follow up by email with trip details and next steps. This is not a confirmed travel booking.' : REQUEST_RECEIVED;
+      const message = assistance ? ASSISTANCE_RECEIVED : status === 'waitlisted' ? 'Your waitlist request has been received! We will contact you by email if a place becomes available. A waitlist entry does not guarantee a place.' : sourceType === 'camps-clinics' ? 'Your camp or clinic registration has been received! Our team will email you with session details and any applicable payment instructions.' : sourceType === 'international-experiences' ? TRAVEL_CONFIRMATION : REQUEST_RECEIVED;
       const id = /^[0-9a-f-]{36}$/.test(input.submissionId || '') ? input.submissionId : randomUUID();
       const payloadHash = createHash('sha256').update(JSON.stringify({ ...answers, agreementDate: undefined, programId: program?.id || '' })).digest('hex');
       const database = databaseProvider();

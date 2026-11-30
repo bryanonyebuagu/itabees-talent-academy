@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import ApplicationProgress from './ApplicationProgress';
 import { ProgramName } from './ProgramPricingCard';
 import ArrowUpRight from './ArrowUpRight';
+import { CHECKOUT_PROGRAMS, formatCheckoutAmount } from '../data/checkoutPrograms';
 import { WAIVER_TEXT } from '../data/registrationForm';
 import { ASSISTANCE_TYPES, CAMP_SESSIONS, FORM_TYPES, initialApplication, JERSEY_SIZES, MEETING_FORMATS, MENTORSHIP_FOCUS, PLAYING_LEVELS, POSITIONS, PRIVATE_FOCUS, SESSION_FREQUENCIES } from '../data/applicationForms';
 
@@ -17,11 +18,14 @@ function SelectField({ name, label, values, update, options }) {
 function Choices({ name, label, values, update, options, multiple = false, gender = false }) {
   return <fieldset className={`registration-choice application-options${gender ? ' registration-gender' : ''}`}><legend>{label}{mark}</legend>{options.map(option => <label key={option}><input type={multiple ? 'checkbox' : 'radio'} name={name} value={option} required={!multiple} checked={multiple ? values[name].includes(option) : values[name] === option} onChange={update(name, multiple)} />{option}</label>)}</fieldset>;
 }
-export function PlayerProgramFields({ type, values, update }) {
+export function PlayerProgramFields({ type, values, update, program, onProgramChange }) {
   const props = { values, update };
   const needsAssistance = type === 'financial-assistance' || values.financialAssistance === 'Yes';
+  const groupOptions = CHECKOUT_PROGRAMS.filter(item => item.duration === 'Monthly' && item.family === (program?.family || 'recreational'));
   return <>
-        {['supplemental-training','camps-clinics','international-experiences'].includes(type) && <><SelectField {...props} name="jerseySize" label="Jersey Size" options={JERSEY_SIZES} /><Choices {...props} name="financialAssistance" label="Are You Applying for financial assistance?" options={['Yes','No']} /></>}
+    {['private-training','mentorship'].includes(type) && <><Choices {...props} name="currentMember" label="Are you currently an ITABEES Talent Academy member?" options={['Yes','No']} />{values.currentMember === 'Yes' && <p className="application-wide">Member rates require an active paid membership for this player. <Link to="/login" target="_blank" rel="noreferrer">Sign in in a new tab</Link>, then return here to continue. Use the same parent email as the membership account.</p>}</>}
+    {type === 'supplemental-training' && <label><span>How many days per week would you like to train?{mark}</span><select name="frequency" required value={values.frequency || ''} onChange={event => { update('frequency')(event); onProgramChange?.(groupOptions.find(item => item.daysPerWeek === Number(event.target.value))?.id); }}><option value="" disabled>Select training frequency</option>{groupOptions.map(item => <option key={item.id} value={String(item.daysPerWeek)}>{item.daysPerWeek} {item.daysPerWeek === 1 ? 'day' : 'days'} per week — {formatCheckoutAmount(item.amountCents)}/month</option>)}</select></label>}
+        {['supplemental-training','camps-clinics'].includes(type) && <><SelectField {...props} name="jerseySize" label="Jersey Size" options={JERSEY_SIZES} /><Choices {...props} name="financialAssistance" label="Are You Applying for financial assistance?" options={['Yes','No']} /></>}
         {needsAssistance && <><TextField {...props} name="financialNeed" label="Why are you applying for assistance?" required area /><SelectField {...props} name="assistanceType" label="What type of assistance would help?" options={ASSISTANCE_TYPES} /></>}
     {needsAssistance && <p className="application-outcome application-wide">This application will go to academy review. No payment is required.</p>}
   </>;
@@ -33,14 +37,13 @@ export function ProgramFields({ type, values, update }) {
         {type === 'private-training' && <><Choices {...props} name="trainingFocus" label="What would you like to work on?" options={PRIVATE_FOCUS} multiple /><TextField {...props} name="preferredSchedule" label="Preferred days and times" /><SelectField {...props} name="sessionFrequency" label="Session frequency" options={SESSION_FREQUENCIES} /></>}
         {type === 'mentorship' && <><Choices {...props} name="mentorshipFocus" label="What would you like guidance on?" options={MENTORSHIP_FOCUS} multiple /><TextField {...props} name="mentorshipGoals" label="What would you like to get out of mentorship?" area /><SelectField {...props} name="meetingFormat" label="Preferred meeting format" options={MEETING_FORMATS} /></>}
         {type === 'camps-clinics' && <SelectField {...props} name="campId" label="Select the camp or clinic you are applying for" options={CAMP_SESSIONS.filter(item => ['open','full'].includes(item.status))} />}
-        {type === 'international-experiences' && <><TextField {...props} name="trip" label="What trip are you applying for?" required /><Choices {...props} name="guardianTravel" label="Is a parent or guardian interested in traveling with the player?" options={['Yes','No']} /></>}
 
       </div></div>;
 }
 
-export default function RegistrationWizard({ onComplete, busy, error, initialType = 'supplemental-training' }) {
+export default function RegistrationWizard({ onComplete, busy, error, initialType = 'supplemental-training', program, onProgramChange, submitDisabled = false }) {
   const type = Object.hasOwn(FORM_TYPES, initialType) ? initialType : 'supplemental-training';
-  const [step, setStep] = useState(0), [values, setValues] = useState(initialApplication), [validation, setValidation] = useState('');
+  const [step, setStep] = useState(0), [values, setValues] = useState(() => ({ ...initialApplication, frequency: program?.daysPerWeek ? String(program.daysPerWeek) : '' })), [validation, setValidation] = useState('');
   const needsAssistance = type === 'financial-assistance' || values.financialAssistance === 'Yes';
   const camp = CAMP_SESSIONS.find(item => item.id === values.campId);
   const button = needsAssistance ? FORM_TYPES['financial-assistance'].button : type === 'camps-clinics' && camp?.status === 'full' ? 'Join Waitlist' : FORM_TYPES[type].button;
@@ -74,8 +77,8 @@ export default function RegistrationWizard({ onComplete, busy, error, initialTyp
         <TextField {...props} name="club" label="Current Club" /><SelectField {...props} name="playingLevel" label="Current Playing Level" options={PLAYING_LEVELS} />
         <Choices {...props} name="positions" label="Preferred Soccer Position(s)" options={POSITIONS} multiple />
         <TextField {...props} name="goals" label="Player's Goals" area />
-        <Choices {...props} name="existingParticipant" label="Existing ITABEES participant?" options={['Yes','No']} />
-        <PlayerProgramFields type={type} {...props} />
+        {!['private-training','mentorship'].includes(type) && <Choices {...props} name="existingParticipant" label="Existing ITABEES participant?" options={['Yes','No']} />}
+        <PlayerProgramFields type={type} {...props} program={program} onProgramChange={onProgramChange} />
         <TextField {...props} name="comments" label="Notes and Comments" area placeholder="Medical Needs, Allergies, Accommodations, or Other Important Notes" />
       </div>
 
@@ -94,7 +97,7 @@ export default function RegistrationWizard({ onComplete, busy, error, initialTyp
       <div className="application-outcome"><strong>{needsAssistance ? 'Submit for financial assistance review' : FORM_TYPES[type].button}</strong><p>{needsAssistance ? 'No payment is required. We will review your financial assistance application within 5 to 7 business days.' : FORM_TYPES[type].description}</p></div>
     </>}
     {(validation || error) && <p className="form-error" role="alert">{validation || error}</p>}
-    <div className="registration-actions">{step > 0 && <button className="button button-black" type="button" disabled={busy} onClick={() => { setValidation(''); setStep(current => current - 1); }}>Back</button>}<button className="button button-yellow" disabled={busy} type="submit">{busy ? 'Submitting...' : step === 2 ? button : 'Next'} <ArrowUpRight /></button></div>
+    <div className="registration-actions">{step > 0 && <button className="button button-black" type="button" disabled={busy} onClick={() => { setValidation(''); setStep(current => current - 1); }}>Back</button>}<button className="button button-yellow" disabled={busy || step === 2 && submitDisabled} type="submit">{busy ? 'Submitting...' : step === 2 ? button : 'Next'} <ArrowUpRight /></button></div>
     {type !== 'financial-assistance' && <Link className="training-assistance-link application-assistance-link" to="/financial-assistance">Do you need financial assistance?</Link>}
   </form>;
 }

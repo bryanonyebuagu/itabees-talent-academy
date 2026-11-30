@@ -36,9 +36,9 @@ const programs = [
     alt: "Young athletes and mentors gathered at an ItaBEES academy event",
   },
   {
-    title: "International Development &",
-    accent: "Exposure",
-    description: "Opportunities to participate in international training camps, tournaments, and development experiences through academy partnerships. Designed to introduce players to different playing environments, coaching philosophies, and potential development pathways.",
+    title: "International Soccer & Cultural",
+    accent: "Experiences",
+    description: "ITABEES Talent Academy is developing opportunities for players to train with coaches abroad, take part in soccer camps and tournaments, and experience the culture of the host country.",
     image: media.internationalHomeDesktop,
     alt: "Young players and mentors at an international soccer event",
   },
@@ -50,10 +50,10 @@ export default function Programs() {
     <section className="programs-list" aria-labelledby="programs-list-title">
       <div className="programs-list-intro"><p className="eyebrow">ALL PROGRAMS</p><h2 id="programs-list-title">Development with <span>purpose.</span></h2></div>
       {programs.map((program) => <article className="program-feature" key={program.title}>
-        <div className="program-feature-copy"><h3>{program.title} <span>{program.accent}</span></h3><p>{program.description}</p><Link className="button button-yellow" to="/register">View training options <ArrowUpRight /></Link></div>
+        <div className="program-feature-copy"><h3>{program.title} <span>{program.accent}</span></h3><p>{program.description}</p>{program.title.startsWith("International") && <p>Interested in an upcoming experience? Join our interest list to tell us what your family is looking for and receive updates as plans take shape.</p>}<Link className="button button-yellow" to={program.title.startsWith("International") ? "/apply/international-experiences" : "/register"}>{program.title.startsWith("International") ? "Join the Interest List" : "View training options"} <ArrowUpRight /></Link></div>
         <div className="program-feature-image"><img src={program.image} alt={program.alt} loading="lazy" /></div>
       </article>)}
     </section>
-    <ContentSection eyebrow="BOOK ONLINE" title={<>Training with <span className="editorial-accent">purpose.</span></>}><p>Explore sample training programs and complete a secure test registration.</p><ActionLink to="/register" black>Choose a program</ActionLink></ContentSection>
+    <ContentSection eyebrow="BOOK ONLINE" title={<>Training with <span className="editorial-accent">purpose.</span></>}><p>Explore our training programs and choose the right enrollment or interest form.</p><ActionLink to="/register" black>Choose a program</ActionLink></ContentSection>
   </main>;
 }

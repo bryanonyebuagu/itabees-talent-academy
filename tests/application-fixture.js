@@ -3,7 +3,7 @@ export function applicationFixture(overrides = {}) {
     playerFirstName: 'Test', playerLastName: 'Athlete', guardianFirstName: 'Test', guardianLastName: 'Guardian',
     birthDate: `${new Date().getUTCFullYear() - 10}-01-01`, gender: 'Girl', club: 'Test FC', playingLevel: 'Competitive', positions: ['Forward','Midfielder'], goals: 'Build confidence', existingParticipant: 'No', comments: 'Peanut allergy',
     email: 'guardian@example.com', secondaryEmail: '', phone: '5028074444', secondaryPhone: '', address: 'Test address', city: 'Charlotte', state: 'NC', zip: '28269',
-    jerseySize: 'M', financialAssistance: 'No', waiverAccepted: true, photoPermission: false,
+    jerseySize: 'M', frequency: '1', financialAssistance: 'No', currentMember: 'No', waiverAccepted: true, photoPermission: false,
     ...overrides,
   };
 }
@@ -20,4 +20,8 @@ export function databaseFixture() {
     },
   };
   return { database, records };
+}
+
+export function travelFixture(overrides = {}) {
+  return { name:'Test Guardian', email:'guardian@example.com', phone:'', age:15, city:'Charlotte', state:'NC', playingLevel:'Competitive club or academy', experiences:['Training camps abroad','International tournaments'], travelWindows:['Summer','Flexible'], guardianTravel:'Maybe', comments:'', ...overrides };
 }

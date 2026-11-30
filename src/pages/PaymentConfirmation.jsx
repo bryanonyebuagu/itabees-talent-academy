@@ -14,7 +14,7 @@ export default function PaymentConfirmation() {
         const response = await fetch(`/api/payments/status?id=${encodeURIComponent(id)}&token=${encodeURIComponent(token)}`, { cache: "no-store" });
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || "Status is unavailable.");
-        if (!stopped) { setState(result); if (result.status === "paid" && result.setupUrl) { window.location.replace(result.setupUrl); return; } if (result.status === "pending") timer = setTimeout(check, 2500); }
+        if (!stopped) { setState(result); if (result.status === "paid" && result.loginUrl) { window.location.replace(result.loginUrl); return; } if (result.status === "paid" && result.setupUrl) { window.location.replace(result.setupUrl); return; } if (result.status === "pending") timer = setTimeout(check, 2500); }
       } catch (error) { if (!stopped) setState({ status: "error", message: error.message }); }
     };
     check();

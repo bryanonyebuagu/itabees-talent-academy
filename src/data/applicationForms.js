@@ -14,10 +14,10 @@ export const CAMP_SESSIONS = [
 export const FORM_TYPES = {
   'supplemental-training': { title: 'Supplemental Training Enrollment', button: 'Continue to Payment', description: 'Complete your player and parent information, then continue to secure monthly payment. Applying for assistance sends your application to academy review without payment.' },
   'financial-assistance': { title: 'Financial Assistance Application', button: 'Submit Assistance Application', description: 'Apply before paying. Your application goes directly to academy review and requires no payment.' },
-  'private-training': { title: 'Private Training Request', button: 'Request Private Training', description: 'Tell us what your player wants to work on. This is a request; the academy will email you to discuss availability and next steps. No payment is collected here.' },
-  mentorship: { title: 'Private Player Mentorship Application', button: 'Apply for Mentorship', description: 'Share the guidance your player needs. The academy will review your application and follow up by email. No payment is collected here.' },
+  'private-training': { title: 'Private Training Request', button: 'Continue to Payment', description: 'Tell us what your player wants to work on, then review your 60-minute session and total before paying. Member rates require a verified active membership.' },
+  mentorship: { title: 'Private Player Mentorship Application', button: 'Continue to Payment', description: 'Share the guidance your player needs, then review your 30-minute session and total. Checkout opens after the academy confirms mentorship pricing. Member rates require a verified active membership.' },
   'camps-clinics': { title: 'Camps & Clinics Registration', button: 'Register for Camp or Clinic', description: 'Choose a camp or clinic and register your player. The academy will follow up with session details and any applicable payment instructions. Full sessions accept waitlist entries.' },
-  'international-experiences': { title: 'International Soccer & Cultural Experiences Interest Form', button: 'Submit Travel Interest', description: 'Tell us which trip interests your family. This is an interest form, not a confirmed booking or payment.' },
+  'international-experiences': { title: 'International Soccer & Cultural Experiences Interest List', button: 'Join the Interest List', description: 'For players under 18, please have a parent or guardian complete this form. Submitting this form expresses interest only. There is no payment or travel commitment.' },
 };
 export const REQUEST_RECEIVED = 'Your request has been received! Thank you for your interest in ITABEES Talent Academy. Our team will review your request and follow up by email with next steps.';
 export const ASSISTANCE_RECEIVED = 'Your application for financial assistance has been received! We will review the application within 5 to 7 business days, and a team member will reach out to discuss next steps.';
@@ -28,5 +28,10 @@ export function formTypeForProgram(program) {
 export const initialApplication = {
   playerFirstName: '', playerLastName: '', birthDate: '', gender: '', club: '', playingLevel: '', positions: [], goals: '', existingParticipant: '', comments: '',
   guardianFirstName: '', guardianLastName: '', email: '', secondaryEmail: '', phone: '', secondaryPhone: '', address: '', city: '', state: '', zip: '',
-  jerseySize: '', financialAssistance: '', financialNeed: '', assistanceType: '', trainingFocus: [], preferredSchedule: '', sessionFrequency: '', mentorshipFocus: [], mentorshipGoals: '', meetingFormat: '', campId: '', trip: '', guardianTravel: '', waiverAccepted: false, photoPermission: false,
+  jerseySize: '', financialAssistance: '', financialNeed: '', assistanceType: '', trainingFocus: [], preferredSchedule: '', sessionFrequency: '', currentMember: '', mentorshipFocus: [], mentorshipGoals: '', meetingFormat: '', campId: '', trip: '', guardianTravel: '', waiverAccepted: false, photoPermission: false,
 };
+
+export const TRAVEL_LEVELS = ['Recreational', 'School', 'Competitive club or academy', 'Other'];
+export const TRAVEL_EXPERIENCES = ['Training camps abroad', 'International tournaments', 'A combined soccer and cultural trip', 'Open to any'];
+export const TRAVEL_WINDOWS = ['Summer', 'Spring break', 'Winter break', 'Other', 'Flexible'];
+export const TRAVEL_CONFIRMATION = "Thanks for your interest in ITABEES Talent Academy's International Soccer & Cultural Experiences program! We'll email you as trip details become available, including destinations, dates, estimated costs, and eligibility.";

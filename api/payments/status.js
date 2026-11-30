@@ -14,7 +14,7 @@ export function createStatusHandler({ databaseProvider = db, configProvider = pa
     const record = snapshot.data();
     if (record.accessToken !== token) return response.status(403).json({ error: "Payment record is not available." });
     const { accessToken, setupToken, phone, guardianName, ...publicRecord } = record;
-    return response.status(200).json({ ...publicRecord, ...(record.status === "paid" && record.kind === "program" && setupToken ? { setupUrl: `/setup-login?id=${encodeURIComponent(id)}#token=${encodeURIComponent(setupToken)}` } : {}) });
+    return response.status(200).json({ ...publicRecord, ...(record.status === "paid" && record.kind === "program" && record.existingUser ? { loginUrl: "/login" } : record.status === "paid" && record.kind === "program" && setupToken ? { setupUrl: `/setup-login?id=${encodeURIComponent(id)}#token=${encodeURIComponent(setupToken)}` } : {}) });
   } catch (error) { return respondError(response, error); }
 }; }
 export default createStatusHandler();

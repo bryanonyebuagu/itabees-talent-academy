@@ -10,22 +10,30 @@ test('all five program forms share the required player/parent structure and show
   const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
   try {
     const { default: Wizard, ProgramFields } = await server.ssrLoadModule('/src/components/RegistrationWizard.jsx');
-    const types = ['supplemental-training','private-training','mentorship','camps-clinics','international-experiences','financial-assistance'];
+    const types = ['supplemental-training','private-training','mentorship','camps-clinics','financial-assistance'];
     for (const type of types) {
       const html = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Wizard, { initialType:type })));
-      for (const field of ['playerFirstName','playerLastName','birthDate','gender','club','playingLevel','positions','goals','existingParticipant','comments']) assert.ok(html.includes(`name="${field}"`), `${type}: ${field}`);
+      for (const field of ['playerFirstName','playerLastName','birthDate','gender','club','playingLevel','positions','goals','comments']) assert.ok(html.includes(`name="${field}"`), `${type}: ${field}`);
+      assert.equal(html.includes('name="currentMember"'),['private-training','mentorship'].includes(type));
       assert.ok(!html.includes('School name')); assert.ok(!html.includes('Soccer Background'));
       const details = renderToStaticMarkup(createElement(ProgramFields, { type, values:initialApplication, update:() => () => {} }));
-      assert.equal(html.includes('name="financialAssistance"'), ['supplemental-training','camps-clinics','international-experiences'].includes(type));
+      assert.equal(html.includes('name="financialAssistance"'), ['supplemental-training','camps-clinics'].includes(type));
       assert.equal(details.includes('name="jerseySize"'),false);
       assert.equal(details.includes('name="financialAssistance"'),false);
-      assert.equal(html.includes('name="jerseySize"'), ['supplemental-training','camps-clinics','international-experiences'].includes(type));
+      assert.equal(html.includes('name="jerseySize"'), ['supplemental-training','camps-clinics'].includes(type));
       assert.equal(details.includes('name="trainingFocus"'), type==='private-training');
       assert.equal(details.includes('name="mentorshipFocus"'), type==='mentorship');
       assert.equal(details.includes('name="campId"'), type==='camps-clinics');
       assert.equal(details.includes('name="trip"'), type==='international-experiences');
       assert.equal(html.includes('name="financialNeed"'), type==='financial-assistance');
       assert.ok(html.includes('aria-valuemax="3"'));
+    }
+    const { CHECKOUT_PROGRAMS } = await import('../src/data/checkoutPrograms.js');
+    for (const [id, amounts] of [['recreational-one-day',['59.00','89.00']],['elite-one-day',['79.00','129.00']]]) {
+      const program=CHECKOUT_PROGRAMS.find(item=>item.id===id);
+      const frequency=renderToStaticMarkup(createElement(MemoryRouter,null,createElement(Wizard,{initialType:'supplemental-training',program})));
+      assert.ok(frequency.includes('How many days per week would you like to train?'));
+      for(const amount of amounts)assert.ok(frequency.includes(`$${amount}/month`));
     }
     const { default: Register } = await server.ssrLoadModule('/src/pages/Register.jsx');
     const listing = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Register)));
@@ -34,6 +42,12 @@ test('all five program forms share the required player/parent structure and show
     assert.ok(!listing.includes('sibling-offer-card'));
     assert.ok(!listing.includes('Do you need financial assistance?'));
     assert.ok(listing.includes('Register one child and get $10 off registration for your next child.'));
-    assert.ok(listing.includes('Members and non-members'));
+    assert.ok(listing.includes('Members (pending confirmation)'));
+    const { default: TravelForm } = await server.ssrLoadModule('/src/components/TravelInterestForm.jsx');
+    const travel = renderToStaticMarkup(createElement(TravelForm, {}));
+    for (const field of ['name','email','phone','age','city','state','playingLevel','experiences','travelWindows','guardianTravel','comments']) assert.ok(travel.includes(`name="${field}"`));
+    assert.ok(!travel.includes('name="birthDate"'));
+    assert.ok(!travel.includes('name="jerseySize"'));
+    assert.ok(travel.includes('Join the Interest List'));
   } finally { await server.close(); }
 });

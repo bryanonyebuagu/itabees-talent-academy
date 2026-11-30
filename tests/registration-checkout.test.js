@@ -33,7 +33,7 @@ test("three-step training application opens monthly Stripe payment without a ver
   assert.match(subscriptionParams.description, /^ItaBEES Talent Academy/);
   assert.match(productParams.name, /^ItaBEES Talent Academy/);
   assert.equal(subscriptionParams.items[0].price_data.recurring.interval, "month");
-  assert.equal(subscriptionParams.items[0].price_data.unit_amount, 6900);
+  assert.equal(subscriptionParams.items[0].price_data.unit_amount, 5900);
   assert.equal(subscriptionParams.cancel_at, undefined);
   const saved = records.get("registrations/pi_training");
   assert.equal(saved.application.jerseySize, "M");
@@ -56,6 +56,9 @@ test("login setup redirect is available only after confirmed payment and with th
   record.status = "paid";
   const paid = response(); await handler({ method: "GET", query }, paid);
   assert.match(paid.value.setupUrl, /^\/setup-login\?id=pi_training#token=/);
+  record.existingUser = true;
+  const member = response(); await handler({ method: "GET", query }, member);
+  assert.equal(member.value.loginUrl, "/login"); assert.equal(member.value.setupUrl, undefined);
   const denied = response(); await handler({ method: "GET", query: { ...query, token: record.setupToken } }, denied);
   assert.equal(denied.code, 403);
   assert.equal(denied.value.setupUrl, undefined);
