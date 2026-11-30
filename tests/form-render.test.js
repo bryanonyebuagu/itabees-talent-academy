@@ -39,6 +39,9 @@ test('all five program forms share the required player/parent structure and show
     const listing = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Register)));
     assert.equal((listing.match(/href="\/apply\/private-training"/g) || []).length, 1);
     assert.equal((listing.match(/href="\/apply\/mentorship\?program=player-mentorship"/g) || []).length, 1);
+    assert.equal((listing.match(/program-pricing-card supplemental-program-card/g)||[]).length,2);
+    assert.equal((listing.match(/aria-label="Increase training days"/g)||[]).length,2);
+    assert.equal((listing.match(/Maximum 2 days per week/g)||[]).length,2);
     assert.ok(!listing.includes('sibling-offer-card'));
     assert.ok(!listing.includes('Do you need financial assistance?'));
     assert.ok(listing.includes('Register one child and get $10 off registration for your next child.'));

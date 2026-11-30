@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { PageHero } from "../components/PageParts";
 import ArrowUpRight from "../components/ArrowUpRight";
+import SupplementalProgramCard from "../components/SupplementalProgramCard";
 import ProgramPricingCard, { ProgramName } from "../components/ProgramPricingCard";
 import { media } from "../data/media";
 import { CHECKOUT_PROGRAMS, PRICE_ON_REQUEST } from "../data/checkoutPrograms";
@@ -16,7 +17,7 @@ export default function Register() {
       <h2>Find <span className="editorial-accent">your program.</span></h2>
       <p className="registration-disclaimer">Register one child and get $10 off registration for your next child.</p>
       <div className="registration-program-grid">
-        {CHECKOUT_PROGRAMS.filter(program => program.duration === "Monthly").map((program, index) => <ProgramPricingCard key={program.id} program={program} promotion={index < 2} />)}
+        {["recreational","elite"].map(family => <SupplementalProgramCard key={family} family={family} />)}
         <ProgramPricingCard program={{ ...CHECKOUT_PROGRAMS.find(program => program.id === "private-training-member"), name: "Private Soccer Training", description: "60-minute one-on-one soccer training", applicationPath: "/apply/private-training", priceOptions: CHECKOUT_PROGRAMS.filter(program => program.id.startsWith("private-training-")).map(program => ({ label: program.id === "private-training-member" ? "Members" : "Non-members", amountCents: program.amountCents })) }} />
         <ProgramPricingCard program={{ ...CHECKOUT_PROGRAMS.find(program => program.id === "player-mentorship"), priceOptions: [{ label: privateRates?.mentorshipCheckoutConfirmed ? "Verified active members" : "Members (pending confirmation)", amountCents: privateRates?.mentorshipMemberRateCents ?? 6000 }, { label: "Non-members", amountCents: 7500 }] }} />
         {PRICE_ON_REQUEST.map(program => <article className="program-pricing-card" key={program.name}>
