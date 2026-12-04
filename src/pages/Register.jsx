@@ -21,6 +21,9 @@ export default function Register() {
       <FoundingOffer />
       <div className="registration-program-grid">
         {["recreational","elite"].map(family => <SupplementalProgramCard key={family} family={family} />)}
+      </div>
+      <MembershipBenefits /><TrainingFAQ />
+      <div className="registration-program-grid">
         <ProgramPricingCard program={{ ...CHECKOUT_PROGRAMS.find(program => program.id === "private-training-member"), name: "Private Soccer Training", description: "60-minute one-on-one soccer training", applicationPath: "/apply/private-training", priceOptions: CHECKOUT_PROGRAMS.filter(program => program.id.startsWith("private-training-")).map(program => ({ label: program.id === "private-training-member" ? "Members" : "Non-members", amountCents: program.amountCents })) }} />
         <ProgramPricingCard program={{ ...CHECKOUT_PROGRAMS.find(program => program.id === "player-mentorship"), priceOptions: [{ label: privateRates?.mentorshipCheckoutConfirmed ? "Verified active members" : "Members (pending confirmation)", amountCents: privateRates?.mentorshipMemberRateCents ?? 6000 }, { label: "Non-members", amountCents: 7500 }] }} />
         {PRICE_ON_REQUEST.map(program => <article className="program-pricing-card" key={program.name}>
@@ -29,7 +32,6 @@ export default function Register() {
           <Link className="button button-yellow program-pricing-action" to={program.name === "Soccer Clinics & Camps" ? "/apply/camps-clinics" : "/apply/international-experiences"}>{program.name === "Soccer Clinics & Camps" ? "Register for Camp or Clinic" : "Join the Interest List"} <ArrowUpRight /></Link>
         </article>)}
       </div>
-      <MembershipBenefits /><TrainingFAQ />
     </section>
   </main>;
 }

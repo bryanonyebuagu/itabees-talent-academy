@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { groupBillingQuote, FOUNDING_DEADLINE, STANDARD_RATE_START, billingDate } from '../../src/data/membership.js';
+import { groupBillingQuote, FOUNDING_DEADLINE, STANDARD_RATE_START, billingMonth, billingDate } from '../../src/data/membership.js';
 
 export async function hasEligibleSibling(database, record) {
   const snapshot = await database.collection('registrations').where('email','==',record.email).get();
@@ -10,7 +10,7 @@ export async function hasEligibleSibling(database, record) {
 }
 export async function prepareGroupCheckout({ database, stripe, record, registration, program, mode, resumeToken, now = Date.now() }) {
   const billing = groupBillingQuote(program,{now,sibling:await hasEligibleSibling(database,record)});
-  billing.checkoutExpiresAt = Math.floor(Math.min(now+23*3600000,billing.founding?Math.max(FOUNDING_DEADLINE,now+30*60000):Infinity,billing.firstBillingAt)/1000);
+  billing.checkoutExpiresAt = Math.floor(Math.min(now+23*3600000,billing.founding?Math.max(FOUNDING_DEADLINE,now+31*60000):Infinity,billing.firstBillingAt)/1000);
   const ref = database.collection('checkoutEnrollments').doc(record.reference);
   const saved = (await ref.get()).data();
   const frozen = saved || { record:{...record, amountCents:billing.amountCents, billing, customerId:null}, registration };
@@ -30,8 +30,8 @@ export async function prepareGroupCheckout({ database, stripe, record, registrat
   const expiresAt = quote.checkoutExpiresAt;
   if (expiresAt*1000<=now) throw Object.assign(new Error('This checkout has expired. Start a new registration to review current pricing.'),{statusCode:409});
   const session = await stripe.checkout.sessions.create({mode:'payment',customer:customer.id,payment_method_types:['card'],
-    line_items:[{price_data:{currency:'usd',unit_amount:5000,product_data:{name:'ItaBEES Talent Academy · Registration & training kit',description:'Training jersey, shorts, and socks'}},quantity:1},{price_data:{currency:'usd',unit_amount:quote.tuitionCents,product_data:{name:`ItaBEES Talent Academy · ${record.title}`,description:`${record.frequency} · ${quote.coveredMonth} tuition${quote.founding?' · Founding member rate':''}${quote.siblingDiscountCents?' · Sibling discount included':''}`}},quantity:1}],
-    payment_intent_data:{setup_future_usage:'off_session',receipt_email:record.email,description:`ItaBEES Talent Academy · ${record.title} · Registration kit + ${quote.coveredMonth} tuition`,metadata:{reference:record.reference,kind:'program',programId:program.id,billingVersion:'2'}},
+    line_items:[{price_data:{currency:'usd',unit_amount:5000,product_data:{name:'ItaBEES Talent Academy · Registration & training kit',description:'Training jersey, shorts, and socks'}},quantity:1},{price_data:{currency:'usd',unit_amount:quote.tuitionCents,product_data:{name:`ItaBEES Talent Academy · ${record.title}`,description:`${record.frequency} · ${billingMonth(quote.coveredMonth)} tuition${quote.founding?' · Founding member rate':''}${quote.siblingDiscountCents?' · Sibling discount included':''}`}},quantity:1}],
+    payment_intent_data:{setup_future_usage:'off_session',receipt_email:record.email,description:`ItaBEES Talent Academy · ${record.title} · Registration kit + ${billingMonth(quote.coveredMonth)} tuition`,metadata:{reference:record.reference,kind:'program',programId:program.id,billingVersion:'2'}},
     custom_text:{submit:{message:terms}},client_reference_id:record.reference,metadata:{reference:record.reference},expires_at:expiresAt,
     success_url:`${origin}/payment/confirmation?id={CHECKOUT_SESSION_ID}&token=${record.accessToken}`,cancel_url:`${origin}/checkout?program=${program.id}${resumeToken?`#token=${resumeToken}`:""}`,
   },{idempotencyKey:`enrollment-checkout-${record.reference}`});

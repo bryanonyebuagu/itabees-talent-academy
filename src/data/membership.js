@@ -33,3 +33,5 @@ export function paidMonthEnd(periodEndSeconds) {
   const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric'}).formatToParts(new Date(periodEndSeconds*1000)).map(p=>[p.type,p.value]));
   return easternMonthStart(Number(parts.year),Number(parts.month))-1;
 }
+
+export const billingMonth = value => new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'long',year:'numeric'}).format(new Date(`${value}-15T12:00:00Z`));

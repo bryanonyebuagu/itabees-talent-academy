@@ -49,7 +49,7 @@ test('checkout retries keep the same quote and expiry; last-minute founding enro
   const args={database,stripe,record,registration:{},program:CHECKOUT_PROGRAMS[0],mode:'test',resumeToken:'saved-token'};
   const prepared=await prepareGroupCheckout({...args,now:FOUNDING_DEADLINE-60000});
   assert.equal(prepared.billing.founding,true);
-  assert.equal(requests[0].input.expires_at*1000,FOUNDING_DEADLINE+29*60000);
+  assert.equal(requests[0].input.expires_at*1000,FOUNDING_DEADLINE+30*60000);
   assert.match(requests[0].input.cancel_url,/#token=saved-token$/);
   await prepareGroupCheckout({...args,now:FOUNDING_DEADLINE+60000});
   assert.deepEqual(requests[0],requests[1]);
