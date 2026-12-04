@@ -7,8 +7,9 @@ import { ProgramName } from '../components/ProgramPricingCard';
 import { FORM_TYPES } from '../data/applicationForms';
 import { media } from '../data/media';
 
-export default function ProgramApplication() {
-  const { type } = useParams();
+export default function ProgramApplication({ programType }) {
+  const routeParams = useParams();
+  const type = programType || routeParams.type;
   const [params] = useSearchParams();
   const [result, setResult] = useState(null), [busy, setBusy] = useState(false), [error, setError] = useState('');
   const [submissionId] = useState(() => crypto.randomUUID());

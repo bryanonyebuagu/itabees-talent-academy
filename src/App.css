@@ -3095,3 +3095,14 @@ input::placeholder,textarea::placeholder { opacity:1; }
 .training-day-controls button:disabled { opacity:.35; cursor:default; }
 .training-day-controls button:focus-visible { outline:3px solid #ffe600; outline-offset:4px; }
 .training-day-controls output { flex:1; text-align:center; color:#fff; font-size:clamp(15px,1.4vw,19px); font-weight:900; }
+
+.program-detail-intro { padding: clamp(40px, 7vw, 100px) max(6vw, 20px); background: #090b09; color: #fff; }
+.program-detail-intro h1 { max-width: 1000px; font-size: clamp(36px, 5vw, 72px); line-height: 1.05; }
+.program-detail-intro > p:not(.eyebrow) { max-width: 980px; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.8; }
+.camp-schedule { padding: 40px max(6vw, 20px); }
+.camp-schedule h2 { font-size: clamp(30px, 4vw, 48px); }
+.camp-schedule-scroll { overflow-x: auto; border: 1px solid #ddd; border-radius: 12px; }
+.camp-schedule table { width: 100%; min-width: 700px; border-collapse: collapse; }
+.camp-schedule caption { text-align: left; padding: 16px; font-weight: 700; }
+.camp-schedule th { background: #090b09; color: #ffe600; text-align: left; padding: 18px; }
+.camp-schedule td { padding: 28px 18px; background: #fff; color: #333; }

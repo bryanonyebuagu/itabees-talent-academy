@@ -37,7 +37,7 @@ function SecurePayment({ setup, kind }) {
   return <form className="checkout-form stripe-payment-form" onSubmit={pay}><div className="checkout-step"><span>02</span><div><h2>Secure payment</h2><p>Stripe collects your card and billing details securely. This site never stores card numbers.</p></div></div><PaymentElement options={{ layout: "tabs" }} />{error && <p className="form-error" role="alert">{error}</p>}<button className="button button-yellow checkout-submit" disabled={!stripe || busy} type="submit">{busy ? "Processing…" : `Pay ${formatCheckoutAmount(setup.amountCents)}${setup.mode === "test" ? " in test mode" : ""}`} <ArrowUpRight /></button><p className="payment-test-note">{setup.mode === "test" ? "Test mode only. No real charge will be made." : setup.recurring ? "This payment starts an automatic monthly subscription at the amount shown. You can manage or cancel your subscription after registration." : "The amount shown will be charged to your payment method."}</p>{kind === "donation" && <p>Your gift helps make youth football development and training opportunities more accessible.</p>}</form>;
 }
 
-export default function PaymentCheckout({ donation = false, assistance = false, privateProgram = null }) {
+export default function PaymentCheckout({ donation = false, assistance = false, privateProgram = null, defaultProgram = null }) {
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
 
@@ -45,7 +45,7 @@ export default function PaymentCheckout({ donation = false, assistance = false, 
   const { hash } = useLocation();
   const resumeToken = new URLSearchParams(hash.slice(1)).get("token");
   const kind = donation ? "donation" : "program";
-  const program = CHECKOUT_PROGRAMS.find(item => item.id === (params.get("program") || (privateProgram === "mentorship" ? "player-mentorship" : privateProgram === "private-training" ? "private-training-nonmember" : "")));
+  const program = CHECKOUT_PROGRAMS.find(item => item.id === (params.get("program") || defaultProgram || (privateProgram === "mentorship" ? "player-mentorship" : privateProgram === "private-training" ? "private-training-nonmember" : "")));
   const isPrivate = !donation && !assistance && program?.duration === "Per session";
   const applicationType = assistance ? "financial-assistance" : isPrivate ? formTypeForProgram(program) : "supplemental-training";
   const [privateRates, setPrivateRates] = useState(null);

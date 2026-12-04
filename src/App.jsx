@@ -1,3 +1,4 @@
+import ProgramDetail from "./pages/ProgramDetail";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import SiteLayout from "./components/SiteLayout";
 import Home from "./pages/Home";
@@ -65,6 +66,7 @@ export default function App() {
     <Route path="checkout" element={<PaymentCheckout />} />
     <Route path="payment/confirmation" element={<PaymentConfirmation />} />
     <Route path="programs" element={<Programs />} />
+    <Route path="programs/:slug" element={<ProgramDetail />} />
     <Route path="mentorship" element={<Mentorship />} />
     <Route path="gallery" element={<Gallery />} />
     <Route path="faq" element={<FAQ />} />
