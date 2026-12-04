@@ -387,3 +387,6 @@
 .registration-details summary { cursor:pointer; white-space:nowrap; }
 
 .private-pricing-settings input[type="checkbox"] { width:18px; height:18px; min-height:0; padding:0; accent-color:#ffe600; }
+.membership-cancel { max-width: 360px; margin-top: 12px; }
+.membership-cancel p { white-space: normal; line-height: 1.5; }
+.membership-cancel button { margin: 6px 6px 6px 0; }

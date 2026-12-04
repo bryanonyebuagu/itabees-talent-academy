@@ -1,3 +1,5 @@
+import MembershipBillingSummary from "./MembershipBillingSummary";
+import { groupBillingQuote } from "../data/membership";
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import ApplicationProgress from './ApplicationProgress';
@@ -24,7 +26,7 @@ export function PlayerProgramFields({ type, values, update, program, onProgramCh
   const groupOptions = CHECKOUT_PROGRAMS.filter(item => item.duration === 'Monthly' && item.family === (program?.family || 'recreational'));
   return <>
     {['private-training','mentorship'].includes(type) && <><Choices {...props} name="currentMember" label="Are you currently an ITABEES Talent Academy member?" options={['Yes','No']} />{values.currentMember === 'Yes' && <p className="application-wide">Member rates require an active paid membership for this player. <Link to="/login" target="_blank" rel="noreferrer">Sign in in a new tab</Link>, then return here to continue. Use the same parent email as the membership account.</p>}</>}
-    {type === 'supplemental-training' && <label><span>How many days per week would you like to train?{mark}</span><select name="frequency" required value={values.frequency || ''} onChange={event => { update('frequency')(event); onProgramChange?.(groupOptions.find(item => item.daysPerWeek === Number(event.target.value))?.id); }}><option value="" disabled>Select training frequency</option>{groupOptions.map(item => <option key={item.id} value={String(item.daysPerWeek)}>{item.daysPerWeek} {item.daysPerWeek === 1 ? 'day' : 'days'} per week — {formatCheckoutAmount(item.amountCents)}/month</option>)}</select></label>}
+    {type === 'supplemental-training' && <label><span>How many days per week would you like to train?{mark}</span><select name="frequency" required value={values.frequency || ''} onChange={event => { update('frequency')(event); onProgramChange?.(groupOptions.find(item => item.daysPerWeek === Number(event.target.value))?.id); }}><option value="" disabled>Select training frequency</option>{groupOptions.map(item => <option key={item.id} value={String(item.daysPerWeek)}>{item.daysPerWeek} {item.daysPerWeek === 1 ? 'day' : 'days'} per week — {formatCheckoutAmount(groupBillingQuote(item).monthlyCents)}/month</option>)}</select></label>}
         {['supplemental-training','camps-clinics'].includes(type) && <><SelectField {...props} name="jerseySize" label="Jersey Size" options={JERSEY_SIZES} /><Choices {...props} name="financialAssistance" label="Are You Applying for financial assistance?" options={['Yes','No']} /></>}
         {needsAssistance && <><TextField {...props} name="financialNeed" label="Why are you applying for assistance?" required area /><SelectField {...props} name="assistanceType" label="What type of assistance would help?" options={ASSISTANCE_TYPES} /></>}
     {needsAssistance && <p className="application-outcome application-wide">This application will go to academy review. No payment is required.</p>}
@@ -71,6 +73,7 @@ export default function RegistrationWizard({ onComplete, busy, error, initialTyp
     <ApplicationProgress steps={steps} current={step} onBack={index => { setStep(index); setValidation(''); }} />
     <ProgramName name={steps[step]} as="h2" /><p>Complete one form per player. Fields marked {mark} are required.</p>
     {step === 0 && <>
+      <TextField {...props} name="email" label="Parent/guardian email" type="email" required autoComplete="email" /><p>Returning family? <Link to="/login" target="_blank" rel="noopener noreferrer">Sign in to add another player</Link></p>
       <div className="checkout-fields">
         <TextField {...props} name="playerFirstName" label="Player first name" required /><TextField {...props} name="playerLastName" label="Player last name" required />
         <TextField {...props} name="birthDate" label="Date of birth" type="date" required /><Choices {...props} name="gender" label="Gender" options={['Boy','Girl']} gender />
@@ -89,6 +92,7 @@ export default function RegistrationWizard({ onComplete, busy, error, initialTyp
       <TextField {...props} name="email" label="Preferred Email Address" type="email" required autoComplete="email" /><TextField {...props} name="secondaryEmail" label="Secondary Email Address" type="email" /><TextField {...props} name="phone" label="Primary Phone Number" type="tel" required autoComplete="tel" /><TextField {...props} name="secondaryPhone" label="Secondary Phone Number" type="tel" />
     </div>{['private-training','mentorship','camps-clinics','international-experiences'].includes(type) && <ProgramFields type={type} {...props} />}</>}
     {step === 2 && <>
+      {type === 'supplemental-training' && !needsAssistance && program && <><MembershipBillingSummary billing={groupBillingQuote(program)} /><p>Any eligible sibling discount is calculated securely and shown in your final review before payment.</p><label className="registration-check"><input required type="checkbox" checked={Boolean(values.billingConsent)} onChange={update('billingConsent')} /><span>I authorize ITABEES to save my payment method and automatically charge the monthly tuition on the 1st, starting on the date shown above. I have read the cancellation and training kit refund policies.</span></label></>}
       <ProgramName name="Participation Waiver and Release" as="h3" /><p><strong>PLEASE READ CAREFULLY BEFORE SIGNING</strong></p>
       <div className="registration-waiver">{WAIVER_TEXT.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
       <label className="registration-check"><input required type="checkbox" checked={values.waiverAccepted} onChange={update('waiverAccepted')} /><span>I agree to the terms and conditions and signing the waiver for Player <strong>{values.playerFirstName} {values.playerLastName}</strong>.{mark}</span></label>

@@ -1,3 +1,5 @@
+import { billingDate } from "../../src/data/membership.js";
+import { hydrateGroupPayment, schedulePaidEnrollment } from "../_lib/membershipBilling.js";
 import { paymentConfig, respondError, stripeClient } from "../_lib/payments.js";
 import { db } from "../_lib/firebase.js";
 import { applyPaymentEvent } from "../_lib/paymentEvent.js";
@@ -23,16 +25,22 @@ export default async function handler(request, response) {
       await applySubscriptionEvent(database, event);
       return response.status(200).json({ received: true });
     }
+    await hydrateGroupPayment(database, event.data.object);
     const trackedPayment = await database.collection("payments").doc(event.data.object.id).get();
     if (!trackedPayment.exists && event.data.object.invoice) return response.status(200).json({ received: true });
     await applyPaymentEvent(database, event);
     if (event.type === "payment_intent.succeeded") {
+      await schedulePaidEnrollment(database, stripe, event.data.object);
       const id = event.data.object.id;
       const paymentRef = database.collection("payments").doc(id);
       const record = (await paymentRef.get()).data();
       if (record.kind === "program" && record.setupToken && !record.setupEmailSentAt) {
-        const link = registrationLink("/setup-login", { id }, record.setupToken);
-        await sendSupportEmail({ to: record.email, subject: "Set up your ItaBEES login", text: `Your payment for ${record.title} was confirmed. Set up your login here: ${link}
+        const link = record.existingUser ? `${process.env.PUBLIC_SITE_URL}/login` : registrationLink("/setup-login", { id }, record.setupToken);
+        const billingSummary=record.billing ? `
+Your first payment: $${(record.amountCents/100).toFixed(2)} ($50 registration kit + $${(record.billing.tuitionCents/100).toFixed(2)} tuition for ${record.billing.coveredMonth}). Automatic payments of $${(record.billing.monthlyCents/100).toFixed(2)} begin ${billingDate(record.billing.firstBillingAt)}, then on the 1st of each month until canceled.${record.billing.founding?` Standard tuition of $${(record.billing.standardMonthlyCents/100).toFixed(2)} resumes January 1, 2028.`:''}` : '';
+        await sendSupportEmail({ to: record.email, subject: "Set up your ItaBEES login", text: `Your payment for ${record.title} was confirmed.${billingSummary} Set up your login here: ${link}
+Your player is registered; your payment and any founding rate are secured even if you activate your account later.
+Manage Membership: ${process.env.PUBLIC_SITE_URL}/dashboard/my-programmes
 Already have an account? Use your existing login.`, idempotencyKey: `setup-${id}` });
         await paymentRef.update({ setupEmailSentAt: new Date().toISOString() });
       }

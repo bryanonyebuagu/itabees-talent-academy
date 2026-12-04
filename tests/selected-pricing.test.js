@@ -24,18 +24,18 @@ function harness({ member = false, subscriptionStatus = 'active', confirmed = tr
       create:(item,value)=>records.set(item.path,saved(value)),
     }),
   };
-  const stripe={customers:{create:async()=>({id:'cus_test'})},products:{create:async()=>({id:'prod_test'}),update:async id=>({id})},subscriptions:{retrieve:async()=>({status:subscriptionStatus}),create:async input=>{calls.push({kind:'subscription',input});return {id:'sub_checkout',latest_invoice:{confirmation_secret:{client_secret:'pi_group_secret_test'}}};}},paymentIntents:{create:async input=>{calls.push({kind:'payment',input});return {id:'pi_private',client_secret:'pi_private_secret_test',status:'requires_payment_method'};}}};
-  const handler=createPaymentHandler({databaseProvider:()=>database,stripeProvider:()=>stripe,configProvider:()=>({publishableKey:'pk_test_test',mode:'test'}),userProvider:async()=>authenticated?{uid:'guardian',email:fixture.email,email_verified:true}:null,pricingProvider:async()=>({mentorshipMemberRateCents:memberRate,mentorshipCheckoutConfirmed:confirmed,privateMemberRateCents:6000,standardRateCents:7500})});
+  const stripe={checkout:{sessions:{create:async input=>{calls.push({kind:'checkout',input});return {id:'cs_test_checkout',url:'https://checkout.stripe.com/test'};}}},customers:{create:async()=>({id:'cus_test'})},products:{create:async()=>({id:'prod_test'}),update:async id=>({id})},subscriptions:{retrieve:async()=>({status:subscriptionStatus}),create:async input=>{calls.push({kind:'subscription',input});return {id:'sub_checkout',latest_invoice:{confirmation_secret:{client_secret:'pi_group_secret_test'}}};}},paymentIntents:{create:async input=>{calls.push({kind:'payment',input});return {id:'pi_private',client_secret:'pi_private_secret_test',status:'requires_payment_method'};}}};
+  const handler=createPaymentHandler({nowProvider:()=>Date.parse("2026-12-04T12:00:00Z"),databaseProvider:()=>database,stripeProvider:()=>stripe,configProvider:()=>({publishableKey:'pk_test_test',mode:'test'}),userProvider:async()=>authenticated?{uid:'guardian',email:fixture.email,email_verified:true}:null,pricingProvider:async()=>({mentorshipMemberRateCents:memberRate,mentorshipCheckoutConfirmed:confirmed,privateMemberRateCents:6000,standardRateCents:7500})});
   return {handler,calls,records};
 }
 
 test('each supplemental frequency displays and charges the server price, ignoring submitted amounts', async()=>{
-  for(const [programId,frequency,expectedId,amount] of [['recreational-one-day','1','recreational-one-day',5900],['recreational-one-day','2','recreational-two-days',8900],['elite-one-day','1','elite-one-day',7900],['elite-one-day','2','elite-two-days',12900]]){
+  for(const [programId,frequency,expectedId,amount] of [['recreational-one-day','1','recreational-one-day',5900],['recreational-one-day','2','recreational-two-days',7900],['elite-one-day','1','elite-one-day',7900],['elite-one-day','2','elite-two-days',10900]]){
     const {handler,calls,records}=harness();const result=responseFixture();
     await handler({method:'POST',headers:{},body:applicationFixture({kind:'program',applicationType:'supplemental-training',programId,frequency,amountCents:1})},result);
-    assert.equal(result.code,200);assert.equal(result.value.programId,expectedId);assert.equal(result.value.amountCents,amount);
-    assert.equal(calls[0].input.items[0].price_data.unit_amount,amount);
-    assert.equal(records.get('registrations/pi_group').application.frequency,frequency);
+    assert.equal(result.code,200);assert.equal(result.value.programId,expectedId);assert.equal(result.value.amountCents,amount+5000);
+    assert.equal(calls[0].input.line_items[1].price_data.unit_amount,amount);
+    assert.equal([...records.entries()].find(([key])=>key.startsWith('checkoutEnrollments/'))[1].registration.application.frequency,frequency);
   }
 });
 

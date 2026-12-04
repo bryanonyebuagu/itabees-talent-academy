@@ -3106,3 +3106,22 @@ input::placeholder,textarea::placeholder { opacity:1; }
 .camp-schedule caption { text-align: left; padding: 16px; font-weight: 700; }
 .camp-schedule th { background: #090b09; color: #ffe600; text-align: left; padding: 18px; }
 .camp-schedule td { padding: 28px 18px; background: #fff; color: #333; }
+
+.membership-offer, .membership-benefits, .training-faq { margin: clamp(24px, 4vw, 64px) auto; padding: clamp(24px, 4vw, 56px); max-width: 1320px; }
+.membership-offer { background: #090b09; color: #fff; border: 1px solid #ffe600; border-radius: 16px; box-shadow: 0 8px 28px #0002; }
+.membership-offer h2, .membership-benefits h2 { font-size: clamp(30px, 4vw, 52px); line-height: 1.12; }
+.membership-offer p, .membership-benefits p { line-height: 1.75; }
+.membership-benefits-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 28px 0; }
+.membership-benefits-grid article { padding: 24px; border: 1px solid #d8d8cc; border-radius: 12px; }
+.membership-billing-summary { margin: 24px 0; padding: 20px; background: #f8f8f0; color: #111; border: 1px solid #d9d9ca; border-radius: 12px; }
+.membership-billing-summary dl { margin: 18px 0; }
+.membership-billing-summary dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #ddd; }
+.membership-billing-summary dd { margin: 0; white-space: nowrap; }
+.membership-billing-summary details { padding: 12px 0; }
+.membership-billing-summary summary { cursor: pointer; font-weight: 700; }
+.founding-standard-price { font-size: 14px; }
+.founding-standard-price span { display: inline-block; padding: 5px 8px; background: #ffe600; color: #080808; border-radius: 4px; font-weight: 800; margin: 4px 0 4px 8px; }
+.home-membership-line { text-align: center; padding: 24px 6vw; background: #090b09; color: #fff; margin: 0; }
+.home-membership-line a { color: #ffe600; text-decoration: underline; }
+@media(max-width: 700px) { .membership-benefits-grid { grid-template-columns: 1fr; } .membership-offer, .membership-benefits, .training-faq { margin: 24px 0; padding: 24px 20px; } }
+.founding-standard-price s { color: #f87171; }

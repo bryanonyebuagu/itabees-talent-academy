@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import ArrowUpRight from "../components/ArrowUpRight";
 import { media } from "../data/media";
@@ -307,6 +308,7 @@ export default function Home() {
           </div>
         </section>
 
+<p className="home-membership-line">Weekly supplemental training, plus member rates on private sessions and one-on-one mentorship. <Link to="/register#training-programs">Explore training plans</Link></p>
         <section className="camps-section reveal" id="camps" ref={fifthSectionRef}>
           <div className="editorial-photo"><picture><source media="(max-width: 700px)" srcSet={media.campMobile} /><img src={media.campDesktop} alt="ItaBEES players training with coaches at camp" /></picture><span className="camps-photo-label">CAMPS &amp; CLINICS</span></div>
           <div className="editorial-copy"><p className="eyebrow">CAMPS &amp; CLINICS</p><h2>MORE TOUCHES.<br /><span>MORE GROWTH.</span></h2><p>ItaBEES camps and clinics give players additional opportunities to train, compete and learn outside their regular team environment.</p><p>From school-break and summer camps to position-specific clinics and special guest coaching events, each experience is designed with a clear developmental purpose.</p><p>Players leave with more than memories, taking with them new skills, greater confidence and a better understanding of the game.</p><a className="text-link dark-link" href={bookUrl}>View Upcoming Camps &amp; Clinics <span><ArrowUpRight /></span></a></div>

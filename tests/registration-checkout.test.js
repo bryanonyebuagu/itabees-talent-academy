@@ -11,9 +11,9 @@ test("three-step training application opens monthly Stripe payment without a ver
     collection: name => ({ doc: id => ref(`${name}/${id}`), where: () => ({ get: async () => ({ docs: [] }) }) }),
     runTransaction: async fn => fn({ get: async item => ({ exists: records.has(item.path), data: () => records.get(item.path) }), set: (item, value) => records.set(item.path, { ...value, ...(value.expiresAt ? { expiresAt: { toMillis: () => value.expiresAt.getTime() } } : {}) }), create: (item, value) => records.set(item.path, { ...value, ...(value.expiresAt ? { expiresAt: { toMillis: () => value.expiresAt.getTime() } } : {}) }) }),
   };
-  let subscriptionParams, productParams;
-  const stripe = { customers: { create: async () => ({ id: "cus_guardian" }) }, products: { create: async input => { productParams = input; return { id: "prod_training" }; } }, subscriptions: { create: async input => { subscriptionParams = input; return { id: "sub_training", latest_invoice: { confirmation_secret: { client_secret: "pi_training_secret_test" } } }; } } };
-  const handler = createPaymentHandler({ databaseProvider: () => database, configProvider: () => ({ publishableKey: "pk_test_example", mode: "test" }), stripeProvider: () => stripe });
+  let subscriptionParams;
+  const stripe = { customers: { create: async () => ({id:'cus_guardian'}) }, checkout:{sessions:{create:async input=>{subscriptionParams=input;return {id:'cs_test_training',url:'https://checkout.stripe.com/test'};}}} };
+  const handler = createPaymentHandler({ nowProvider:()=>Date.parse("2026-12-04T12:00:00Z"), databaseProvider: () => database, configProvider: () => ({ publishableKey: "pk_test_example", mode: "test" }), stripeProvider: () => stripe });
   const body = applicationFixture({ kind: "program", applicationType: "supplemental-training", programId: "recreational-one-day" });
   const response = () => ({ setHeader() {}, status(code) { this.code = code; return this; }, json(value) { this.value = value; return this; } });
   const invalid = response();
@@ -28,19 +28,18 @@ test("three-step training application opens monthly Stripe payment without a ver
   await handler({ method: "POST", body }, result);
   assert.equal(result.code, 200);
   assert.equal(result.value.verificationSent, undefined);
-  assert.equal(result.value.clientSecret, "pi_training_secret_test");
+  assert.equal(result.value.checkoutUrl, "https://checkout.stripe.com/test");
   assert.equal(result.value.recurring, true);
-  assert.match(subscriptionParams.description, /^ItaBEES Talent Academy/);
-  assert.match(productParams.name, /^ItaBEES Talent Academy/);
-  assert.equal(subscriptionParams.items[0].price_data.recurring.interval, "month");
-  assert.equal(subscriptionParams.items[0].price_data.unit_amount, 5900);
-  assert.equal(subscriptionParams.cancel_at, undefined);
-  const saved = records.get("registrations/pi_training");
+  assert.equal(subscriptionParams.mode, 'payment');
+  assert.equal(subscriptionParams.payment_intent_data.setup_future_usage, 'off_session');
+  assert.equal(subscriptionParams.line_items[0].price_data.unit_amount,5000);
+  assert.equal(subscriptionParams.line_items[1].price_data.unit_amount,5900);
+  const saved = [...records.entries()].find(([key])=>key.startsWith('checkoutEnrollments/'))[1].registration;
   assert.equal(saved.application.jerseySize, "M");
   assert.equal(saved.comments, "Peanut allergy");
   assert.equal(saved.application.existingParticipant, "No");
   assert.equal(saved.age, 10);
-  assert.equal(saved.status, "payment_pending");
+
   assert.ok(CHECKOUT_PROGRAMS.filter(program => program.name.includes("Supplemental")).every(program => program.duration === "Monthly"));
 });
 

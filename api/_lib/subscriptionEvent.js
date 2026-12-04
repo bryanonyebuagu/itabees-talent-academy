@@ -1,3 +1,4 @@
+import { paidMonthEnd } from "../../src/data/membership.js";
 export function subscriptionIdFromEvent(event) {
   if (event.type === "customer.subscription.deleted") return event.data.object.id;
   const invoice = event.data.object;
@@ -7,7 +8,14 @@ export function subscriptionIdFromEvent(event) {
 export async function applySubscriptionEvent(database, event) {
   const subscriptionId = subscriptionIdFromEvent(event);
   if (!subscriptionId) return "ignored";
-  const snapshot = await database.collection("registrations").where("subscriptionId", "==", subscriptionId).limit(1).get();
+  let snapshot = await database.collection("registrations").where("subscriptionId", "==", subscriptionId).limit(1).get();
+  if (snapshot.empty) {
+    const metadata=event.data.object.parent?.subscription_details?.metadata || event.data.object.subscription_details?.metadata || event.data.object.metadata;
+    if (metadata?.registrationId) {
+      const direct=await database.collection("registrations").doc(metadata.registrationId).get();
+      if (direct.exists) snapshot={empty:false,docs:[{ref:database.collection("registrations").doc(metadata.registrationId)}]};
+    }
+  }
   if (snapshot.empty) return "ignored";
   const registrationRef = snapshot.docs[0].ref;
   const eventRef = database.collection("stripeEvents").doc(event.id);
@@ -21,7 +29,7 @@ export async function applySubscriptionEvent(database, event) {
     if (event.type === "invoice.paid") {
       const invoice = event.data.object;
       if (invoice.paid && invoice.amount_paid > 0 && item.status !== "canceled") transaction.update(registrationRef, {
-        billingStatus: "current", lastInvoicePaidAt: now, lastBillingEventCreated: event.created || 0,
+        subscriptionId, ...(invoice.lines?.data?.[0]?.period?.end ? {paidThroughAt:item.billing ? paidMonthEnd(invoice.lines.data[0].period.end) : invoice.lines.data[0].period.end*1000-1} : {}), billingStatus: "current", lastInvoicePaidAt: now, lastBillingEventCreated: event.created || 0,
         ...(item.paidAt ? { status: item.approvedAt ? "active" : "awaiting_admin" } : {}),
       });
     } else if (event.type === "invoice.payment_failed") {

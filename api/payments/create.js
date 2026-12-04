@@ -1,7 +1,8 @@
+import { prepareGroupCheckout } from "../_lib/membershipBilling.js";
 import { createHash, randomUUID } from "node:crypto";
 import { CHECKOUT_PROGRAMS } from "../../src/data/checkoutPrograms.js";
 import { paymentConfig, respondError, stripeClient } from "../_lib/payments.js";
-import { db, requireUser } from "../_lib/firebase.js";
+import { auth, db, requireUser } from "../_lib/firebase.js";
 import { privatePricing, programQuote, verifyPlayerMembership } from "../_lib/programPricing.js";
 import { formTypeForProgram } from "../../src/data/applicationForms.js";
 import { applicationAnswers } from "../_lib/application.js";
@@ -9,17 +10,13 @@ import { applicationAnswers } from "../_lib/application.js";
 const ACADEMY_NAME = "ItaBEES Talent Academy";
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const clean = (value, max = 120) => String(value || "").trim().slice(0, max);
-async function siblingPrice(database, record, program) {
-  if (program.duration !== "Monthly") return program.amountCents;
-  const registrations = await database.collection("registrations").where("email", "==", record.email).get();
-  const otherChild = registrations.docs.some(doc => {
-    const item = doc.data();
-    return item.subscriptionId && item.paidAt && !["canceled", "billing_past_due"].includes(item.status) &&
-      item.participantName?.trim().toLowerCase() !== record.participantName.trim().toLowerCase();
-  });
-  return program.amountCents - (otherChild ? (program.siblingDiscountCents || 0) : 0);
+async function findExistingAccount(email) {
+  try { return await auth().getUserByEmail(email); } catch (error) {
+    if (error.code === 'auth/user-not-found') return null;
+    return null;
+  }
 }
-export function createPaymentHandler({ databaseProvider = db, configProvider = paymentConfig, stripeProvider = stripeClient, userProvider = requireUser, pricingProvider = privatePricing } = {}) { return async function handler(request, response) {
+export function createPaymentHandler({ databaseProvider = db, configProvider = paymentConfig, stripeProvider = stripeClient, userProvider = requireUser, pricingProvider = privatePricing, nowProvider = Date.now, accountProvider = findExistingAccount } = {}) { return async function handler(request, response) {
   response.setHeader("Cache-Control", "no-store");
   if (request.method === "GET" && request.query?.action === "pricing") {
     try { return response.status(200).json(await pricingProvider(databaseProvider())); } catch { return response.status(503).json({ error: "Program pricing is temporarily unavailable." }); }
@@ -44,37 +41,15 @@ export function createPaymentHandler({ databaseProvider = db, configProvider = p
         if (program.id === "player-mentorship" && !pricing.mentorshipCheckoutConfirmed) return response.status(409).json({ error: "Mentorship checkout is awaiting academy pricing confirmation." });
         if (registration.application.currentMember === "Yes") await verifyPlayerMembership({ request, database, stripe, registration, userProvider });
       }
-      const amountCents = draft.checkoutAmountCents ?? (program.duration === "Monthly" ? await siblingPrice(database, record, program) : record.amountCents);
+      if (program.duration === "Monthly") {
+        if (!record.billingConsentAt) return response.status(400).json({error:"Authorize the monthly billing terms before continuing."});
+        return response.status(200).json(await prepareGroupCheckout({database,stripe,record,registration,program,mode,resumeToken:input.resumeToken,now:nowProvider()}));
+      }
+      const amountCents = draft.checkoutAmountCents ?? record.amountCents;
       if (draft.checkoutAmountCents === undefined) await draftRef.update({ checkoutAmountCents: amountCents });
       record.amountCents = amountCents;
       let intent, clientSecret;
-      if (program.duration === "Monthly") {
-        const emailHash = createHash("sha256").update(record.email).digest("hex");
-        const customerRef = database.collection("stripeCustomers").doc(`${mode}-${emailHash}`);
-        const existingCustomer = await customerRef.get();
-        const customer = existingCustomer.exists ? { id: existingCustomer.data().id } : await stripe.customers.create({ email: record.email }, { idempotencyKey: `guardian-${emailHash}` });
-        if (!existingCustomer.exists) await customerRef.create({ id: customer.id, email: record.email });
-        const productRef = database.collection("stripeProducts").doc(`${mode}-${program.id}`);
-        const existingProduct = await productRef.get();
-        const product = existingProduct.exists ? await stripe.products.update(existingProduct.data().id, { name: `${ACADEMY_NAME} · ${program.name} · ${program.description}` }) : await stripe.products.create({ name: `${ACADEMY_NAME} · ${program.name} · ${program.description}`, metadata: { programId: program.id } }, { idempotencyKey: `program-${program.id}` });
-        if (!existingProduct.exists) await productRef.create({ id: product.id, programId: program.id });
-        const subscription = await stripe.subscriptions.create({
-          customer: customer.id,
-          description: `${ACADEMY_NAME} · ${record.title}`,
-          items: [{ price_data: { currency: "usd", product: product.id, unit_amount: amountCents, recurring: { interval: "month" } } }],
-          payment_behavior: "default_incomplete",
-          payment_settings: { save_default_payment_method: "on_subscription", payment_method_types: ["card"] },
-          metadata: { reference: record.reference, programId: program.id, participantName: record.participantName },
-          expand: ["latest_invoice.confirmation_secret"],
-        }, { idempotencyKey: record.reference });
-        const invoice = subscription.latest_invoice;
-        clientSecret = invoice?.confirmation_secret?.client_secret;
-        const intentId = clientSecret?.split("_secret_")[0];
-        if (!clientSecret || !/^pi_[A-Za-z0-9]+$/.test(intentId)) throw new Error("Subscription payment could not be prepared.");
-        intent = { id: intentId, status: "requires_payment_method" };
-        record.subscriptionId = subscription.id;
-        record.customerId = customer.id;
-      } else {
+      {
         intent = await stripe.paymentIntents.create({ amount: amountCents, currency: record.currency, automatic_payment_methods: { enabled: true }, receipt_email: record.email, description: `${ACADEMY_NAME} · ${record.title}`, metadata: { reference: record.reference, kind: record.kind, programId: record.programId } }, { idempotencyKey: record.reference });
         clientSecret = intent.client_secret;
       }
@@ -101,6 +76,7 @@ export function createPaymentHandler({ databaseProvider = db, configProvider = p
         if (registration.application.financialAssistance === "Yes") throw new Error("Submit your financial assistance application before paying. No payment is required for review.");
         quote = await programQuote({ programId:program.id, input, registration, database, stripe, request, userProvider, pricingProvider });
         program = quote.program;
+        if (program.duration === "Monthly" && input.billingConsent !== true) throw new Error("Authorize the recurring billing and refund terms before continuing.");
         registration.application.membershipVerified = quote.membershipVerified;
         registration.application.memberDiscountCents = quote.memberDiscountCents;
       } catch (error) { return response.status(error.statusCode || 400).json({ error: error.message }); }
@@ -116,9 +92,10 @@ export function createPaymentHandler({ databaseProvider = db, configProvider = p
       title = "ItaBEES Talent Academy donation";
     }
     const existingAccount = kind === "program" ? await userProvider(request).catch(() => null) : null;
+    const registeredAccount = kind === "program" ? await accountProvider(email) : null;
     const reference = randomUUID();
     const accessToken = randomUUID();
-    const record = { reference, accessToken, existingUser: Boolean(existingAccount?.email_verified && existingAccount.email?.toLowerCase() === email), kind, title, programId, duration, standardAmountCents:quote?.standardAmountCents || amountCents, memberDiscountCents:quote?.memberDiscountCents || 0, membershipVerified:quote?.membershipVerified || false, sessionLabel:quote?.sessionLabel || "", frequency: quote?.program.duration === "Monthly" ? quote.sessionLabel : "", amountCents, currency: "usd", email, name, participantName: kind === "program" ? registration.participantName : "", guardianName: kind === "program" ? registration.guardianName : "", age: kind === "program" ? registration.age : null, phone: clean(input.phone, 30), anonymous: kind === "donation" && input.anonymous === true, status: "pending", createdAt: new Date().toISOString() };
+    const record = { ...(duration === "Monthly" ? {billingConsentAt:new Date(nowProvider()).toISOString(),billingTermsVersion:"2026-12-04"} : {}), reference, accessToken, existingUser: Boolean(registeredAccount || (existingAccount?.email_verified && existingAccount.email?.toLowerCase() === email)), kind, title, programId, duration, standardAmountCents:quote?.standardAmountCents || amountCents, memberDiscountCents:quote?.memberDiscountCents || 0, membershipVerified:quote?.membershipVerified || false, sessionLabel:quote?.sessionLabel || "", frequency: quote?.program.duration === "Monthly" ? quote.sessionLabel : "", amountCents, currency: "usd", email, name, participantName: kind === "program" ? registration.participantName : "", guardianName: kind === "program" ? registration.guardianName : "", age: kind === "program" ? registration.age : null, phone: clean(input.phone, 30), anonymous: kind === "donation" && input.anonymous === true, status: "pending", createdAt: new Date().toISOString() };
     if (kind === "program") {
       const token = randomUUID();
       record.setupToken = randomUUID();

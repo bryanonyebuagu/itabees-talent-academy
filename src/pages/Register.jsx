@@ -1,3 +1,5 @@
+import MembershipBenefits, { FoundingOffer } from "../components/MembershipBenefits";
+import { TrainingFAQ } from "../components/TrainingFAQ";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { PageHero } from "../components/PageParts";
@@ -15,7 +17,8 @@ export default function Register() {
     <section className="registration-programs" id="training-programs">
       <p className="eyebrow" id="program-prices">CHOOSE YOUR TRAINING PROGRAM</p>
       <h2>Find <span className="editorial-accent">your program.</span></h2>
-      <p className="registration-disclaimer">Register one child and get $10 off registration for your next child.</p>
+      <p className="registration-disclaimer">Register one child and save $10 per month for each additional sibling in group training.</p>
+      <FoundingOffer />
       <div className="registration-program-grid">
         {["recreational","elite"].map(family => <SupplementalProgramCard key={family} family={family} />)}
         <ProgramPricingCard program={{ ...CHECKOUT_PROGRAMS.find(program => program.id === "private-training-member"), name: "Private Soccer Training", description: "60-minute one-on-one soccer training", applicationPath: "/apply/private-training", priceOptions: CHECKOUT_PROGRAMS.filter(program => program.id.startsWith("private-training-")).map(program => ({ label: program.id === "private-training-member" ? "Members" : "Non-members", amountCents: program.amountCents })) }} />
@@ -26,6 +29,7 @@ export default function Register() {
           <Link className="button button-yellow program-pricing-action" to={program.name === "Soccer Clinics & Camps" ? "/apply/camps-clinics" : "/apply/international-experiences"}>{program.name === "Soccer Clinics & Camps" ? "Register for Camp or Clinic" : "Join the Interest List"} <ArrowUpRight /></Link>
         </article>)}
       </div>
+      <MembershipBenefits /><TrainingFAQ />
     </section>
   </main>;
 }

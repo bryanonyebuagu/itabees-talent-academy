@@ -1,3 +1,6 @@
+import useMembershipClock from "../components/useMembershipClock";
+import MembershipBillingSummary from "../components/MembershipBillingSummary";
+import { groupBillingQuote } from "../data/membership";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
@@ -38,6 +41,7 @@ function SecurePayment({ setup, kind }) {
 }
 
 export default function PaymentCheckout({ donation = false, assistance = false, privateProgram = null, defaultProgram = null }) {
+  const now = useMembershipClock();
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
 
@@ -63,7 +67,7 @@ export default function PaymentCheckout({ donation = false, assistance = false, 
   const [setup, setSetup] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const amountCents = setup?.amountCents ?? (donation ? Math.round(donationAmount * 100) : isPrivate ? privateRates?.standardRateCents ?? 7500 : program?.amountCents ?? 0);
+  const amountCents = setup?.amountCents ?? (donation ? Math.round(donationAmount * 100) : isPrivate ? privateRates?.standardRateCents ?? 7500 : program ? groupBillingQuote(program,{now}).monthlyCents : 0);
   const validAmount = Number.isSafeInteger(amountCents) && amountCents >= 200 && amountCents <= 100000000;
   const update = key => event => setFields(current => ({ ...current, [key]: event.target.type === "checkbox" ? event.target.checked : event.target.value }));
   const continuePayment = async submitted => {
@@ -106,18 +110,19 @@ export default function PaymentCheckout({ donation = false, assistance = false, 
       {!donation && <><label>Participant full name *<input required value={fields.participantName} onChange={update("participantName")} /></label><label>Guardian name, if different<input value={fields.guardianName} onChange={update("guardianName")} /></label><label>Participant age *<input required type="number" min="5" max="25" inputMode="numeric" value={fields.age} onChange={update("age")} /></label></>}
       <label>Email address *<input required type="email" autoComplete="email" value={fields.email} onChange={update("email")} /></label><label>Phone number {donation ? "" : "*"}<input required={!donation} type="tel" autoComplete="tel" value={fields.phone} onChange={update("phone")} /></label>
       {donation && <label className="checkout-anonymous"><input type="checkbox" checked={fields.anonymous} onChange={update("anonymous")} /> Keep my name anonymous in public acknowledgements</label>}
-    </div>{error && <p className="form-error" role="alert">{error}</p>}<button className="button button-yellow checkout-submit" disabled={busy || !validAmount} type="submit">{busy ? "Preparing payment…" : "Continue to secure payment"} <ArrowUpRight /></button><p className="payment-test-note">Review the amount and billing terms before paying. Monthly training renews automatically; a second child registered by the same guardian receives $10 off each month.</p></form> : <Elements stripe={getStripe(setup.publishableKey)} options={{ clientSecret: setup.clientSecret, appearance: { theme: "stripe", variables: { colorPrimary: "#080808", colorText: "#080808", borderRadius: "10px" } } }}><SecurePayment setup={setup} kind={kind} /></Elements>}
+    </div>{error && <p className="form-error" role="alert">{error}</p>}<button className="button button-yellow checkout-submit" disabled={busy || !validAmount} type="submit">{busy ? "Preparing payment…" : "Continue to secure payment"} <ArrowUpRight /></button><p className="payment-test-note">Review the amount and billing terms before paying. Monthly training renews automatically; a second child registered by the same guardian receives $10 off each month.</p></form> : setup.checkoutUrl ? <form className="checkout-form" onSubmit={event=>{event.preventDefault();window.location.assign(setup.checkoutUrl);}}><h2>Review and pay</h2><MembershipBillingSummary billing={setup.billing} /><label className="registration-check"><input type="checkbox" required /><span>I authorize the recurring charges shown above and agree to the cancellation and registration fee policies.</span></label><button className="button button-yellow" type="submit">Pay {formatCheckoutAmount(setup.amountCents)} securely with Stripe <ArrowUpRight /></button></form> : <Elements stripe={getStripe(setup.publishableKey)} options={{ clientSecret: setup.clientSecret, appearance: { theme: "stripe", variables: { colorPrimary: "#080808", colorText: "#080808", borderRadius: "10px" } } }}><SecurePayment setup={setup} kind={kind} /></Elements>}
   </div>{applicationType !== "financial-assistance" && <aside className={`checkout-summary${donation ? "" : " checkout-summary--program"}`}>
     {!donation && <img className="application-sidebar-image" src={media.training} alt="ItaBEES player development" />}
     <p className="eyebrow">{donation ? "YOUR DONATION" : "SELECTED PROGRAM"}</p>
     {donation ? <h2>Support the next generation</h2> : <ProgramName name={program.name} as="h2" />}
-    {!donation && <p className="checkout-summary-price"><strong>{formatCheckoutAmount(amountCents)}</strong><small>{program.duration === "Monthly" ? "/ month per player" : "/ session"}</small></p>}
+    {!donation && <p className="checkout-summary-price"><strong>{formatCheckoutAmount(setup?.billing?.monthlyCents ?? amountCents)}</strong><small>{program.duration === "Monthly" ? "/ month per player" : "/ session"}</small></p>}
     {isPrivate && !setup && <p>Standard rate shown. Any member discount is applied only after verifying this player’s active membership.</p>}
     {setup?.sessionLabel && <p><strong>{setup.sessionLabel}</strong></p>}
     {setup?.memberDiscountCents > 0 && <><p>Standard rate: {formatCheckoutAmount(setup.standardAmountCents)}</p><p>Verified member discount: −{formatCheckoutAmount(setup.memberDiscountCents)}</p></>}
     <p>{donation ? "Help young athletes train, grow and access opportunities beyond the field." : program.description}</p>
-    <div className="checkout-total"><span>{donation ? "Donation today" : "Total today"}</span><strong>{validAmount ? formatCheckoutAmount(amountCents) : "—"}</strong></div>
-    {setup?.recurring && <p>Renews monthly at {formatCheckoutAmount(setup.amountCents)} until canceled.</p>}
+    {!donation && !isPrivate && <MembershipBillingSummary billing={setup?.billing || groupBillingQuote(program,{now})} />}
+    <div className="checkout-total"><span>{donation ? "Donation today" : "Total today"}</span><strong>{validAmount ? formatCheckoutAmount(!donation && !isPrivate ? (setup?.billing || groupBillingQuote(program,{now})).amountCents : amountCents) : "—"}</strong></div>
+    {setup?.recurring && <p>Renews monthly at {formatCheckoutAmount(setup.billing?.monthlyCents ?? setup.amountCents)} until canceled.</p>}
     <Link className={donation ? "" : "button button-yellow checkout-change-program"} to={donation ? "/donate" : "/register#training-programs"}>Change {donation ? "donation" : "program"}{!donation && <ArrowUpRight />}</Link>
     {!donation && program?.name.includes("Supplemental") && <Link className="training-assistance-link" to={`/financial-assistance${program ? `?program=${program.id}` : ""}`}>Do you need financial assistance?</Link>}
   </aside>}</div></main>;

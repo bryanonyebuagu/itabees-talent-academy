@@ -1,3 +1,5 @@
+import useMembershipClock from "./useMembershipClock";
+import { groupBillingQuote } from "../data/membership";
 import { useContext, useState } from 'react';
 import { Link } from 'react-router-dom';
 import ArrowUpRight from './ArrowUpRight';
@@ -10,6 +12,8 @@ export default function SupplementalProgramCard({ family }) {
   const notify = useContext(ToastContext);
   const options = CHECKOUT_PROGRAMS.filter(program=>program.family===family);
   const program = options.find(option=>option.daysPerWeek===days);
+  const now = useMembershipClock();
+  const billing = groupBillingQuote(program,{now});
   const increase = () => {
     if(days>=2){notify?.({title:'Weekly limit reached',description:'You have reached the weekly limit of 2 training days.',type:'warning'});return;}
     setDays(current=>Math.min(2,current+1));
@@ -17,8 +21,9 @@ export default function SupplementalProgramCard({ family }) {
   return <article className="program-pricing-card supplemental-program-card">
     <ProgramName name={options[0].name}/>
     <div className="program-pricing-main">
-      <p className="program-pricing-amount"><strong>{formatCheckoutAmount(program.amountCents)}</strong><small>/ month per player</small></p>
-      <p className="program-pricing-description">Group training</p>
+      {billing.founding && <p className="founding-standard-price">Standard <s>{formatCheckoutAmount(program.amountCents)}/month</s> <span>FOUNDING RATE</span></p>}
+      <p className="program-pricing-amount"><strong>{formatCheckoutAmount(billing.monthlyCents)}</strong><small>/ month per player</small></p>
+      <p className="program-pricing-description">Group training</p><p className="program-pricing-detail">{formatCheckoutAmount(billing.amountCents)} first payment, including the $50 training kit fee.</p>
       <div className="training-day-controls" role="group" aria-label={`${options[0].name} training days per week`}>
         <button type="button" aria-label="Decrease training days" disabled={days===1} onClick={()=>setDays(current=>Math.max(1,current-1))}>−</button>
         <output aria-live="polite"><strong>{days} {days===1?'day':'days'} per week</strong></output>

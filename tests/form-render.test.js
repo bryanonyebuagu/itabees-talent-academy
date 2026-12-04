@@ -29,7 +29,7 @@ test('all five program forms share the required player/parent structure and show
       assert.ok(html.includes('aria-valuemax="3"'));
     }
     const { CHECKOUT_PROGRAMS } = await import('../src/data/checkoutPrograms.js');
-    for (const [id, amounts] of [['recreational-one-day',['59.00','89.00']],['elite-one-day',['79.00','129.00']]]) {
+    for (const [id, amounts] of [['recreational-one-day',['59.00','79.00']],['elite-one-day',['79.00','109.00']]]) {
       const program=CHECKOUT_PROGRAMS.find(item=>item.id===id);
       const frequency=renderToStaticMarkup(createElement(MemoryRouter,null,createElement(Wizard,{initialType:'supplemental-training',program})));
       assert.ok(frequency.includes('How many days per week would you like to train?'));
@@ -44,7 +44,7 @@ test('all five program forms share the required player/parent structure and show
     assert.equal((listing.match(/Maximum 2 days per week/g)||[]).length,2);
     assert.ok(!listing.includes('sibling-offer-card'));
     assert.ok(!listing.includes('Do you need financial assistance?'));
-    assert.ok(listing.includes('Register one child and get $10 off registration for your next child.'));
+    assert.ok(listing.includes('Register one child and save $10 per month for each additional sibling in group training.'));
     assert.ok(listing.includes('Members (pending confirmation)'));
     const { default: TravelForm } = await server.ssrLoadModule('/src/components/TravelInterestForm.jsx');
     const travel = renderToStaticMarkup(createElement(TravelForm, {}));

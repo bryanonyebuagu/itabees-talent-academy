@@ -9,10 +9,10 @@ export default async function handler(request, response) {
     if (!user.email_verified) return response.status(403).json({ error: "Verify your email before opening the dashboard." });
     const snapshot = await db().collection("registrations").where("email", "==", user.email.toLowerCase()).get();
     const registrations = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })).sort((a,b) => b.createdAt.localeCompare(a.createdAt));
-    const active = registrations.filter(item => item.status === "active");
+    const active = registrations.filter(item => item.status === "active" && (!item.paidThroughAt || item.paidThroughAt>Date.now()) && (!item.accessEndsAt || Date.parse(item.accessEndsAt)>Date.now()));
     if (!user.admin && !registrations.some(item => item.paidAt)) {
       return response.status(403).json({ error: "Complete payment for an ItaBEES program before logging in." });
     }
-    return response.status(200).json({ email: user.email, registrations: active, pendingApproval: registrations.some(item => item.status === "awaiting_admin"), billingPastDue: registrations.some(item => item.status === "billing_past_due") });
+    return response.status(200).json({ email: user.email, registrations: active, memberships: registrations.filter(item=>item.duration === "Monthly" && item.paidAt), pendingApproval: registrations.some(item => item.status === "awaiting_admin"), billingPastDue: registrations.some(item => item.status === "billing_past_due") });
   } catch { return response.status(503).json({ error: "Dashboard information is temporarily unavailable." }); }
 }

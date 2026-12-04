@@ -13,7 +13,13 @@ export async function verifyPlayerMembership({ request, database, stripe, regist
   const sameName = value => String(value || '').trim().replace(/\s+/g,' ').toLowerCase();
   for (const doc of candidates.docs) {
     const record = doc.data();
-    if (record.status !== 'active' || !record.paidAt || !record.approvedAt || !record.subscriptionId || sameName(record.participantName) !== sameName(registration.participantName) || record.birthDate !== registration.birthDate) continue;
+    if (record.status !== 'active' || !record.paidAt || !record.approvedAt || (!record.subscriptionId && !record.scheduleId) || sameName(record.participantName) !== sameName(registration.participantName) || record.birthDate !== registration.birthDate) continue;
+    if (record.accessEndsAt && Date.parse(record.accessEndsAt)<Date.now()) continue;
+    if (record.scheduleId && record.paidThroughAt>Date.now()) {
+      const schedule=await stripe.subscriptionSchedules.retrieve(record.scheduleId);
+      if (['not_started','active'].includes(schedule.status) || record.cancelRequestedAt) return {verified:true,membershipId:doc.id,uid:user.uid};
+    }
+    if (!record.subscriptionId) continue;
     const subscription = await stripe.subscriptions.retrieve(record.subscriptionId);
     if (subscription.status === 'active') return { verified:true, membershipId:doc.id, uid:user.uid };
   }

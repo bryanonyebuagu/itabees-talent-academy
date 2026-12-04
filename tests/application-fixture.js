@@ -3,7 +3,7 @@ export function applicationFixture(overrides = {}) {
     playerFirstName: 'Test', playerLastName: 'Athlete', guardianFirstName: 'Test', guardianLastName: 'Guardian',
     birthDate: `${new Date().getUTCFullYear() - 10}-01-01`, gender: 'Girl', club: 'Test FC', playingLevel: 'Competitive', positions: ['Forward','Midfielder'], goals: 'Build confidence', existingParticipant: 'No', comments: 'Peanut allergy',
     email: 'guardian@example.com', secondaryEmail: '', phone: '5028074444', secondaryPhone: '', address: 'Test address', city: 'Charlotte', state: 'NC', zip: '28269',
-    jerseySize: 'M', frequency: '1', financialAssistance: 'No', currentMember: 'No', waiverAccepted: true, photoPermission: false,
+    billingConsent: true, jerseySize: 'M', frequency: '1', financialAssistance: 'No', currentMember: 'No', waiverAccepted: true, photoPermission: false,
     ...overrides,
   };
 }
