@@ -3,6 +3,13 @@ import { defineConfig } from 'vite'
 import { resolve } from 'node:path'
 
 const routes = [
+  'programs/recreational-group-training',
+  'programs/elite-group-training',
+  'programs/individual-training',
+  'programs/camps-and-clinics',
+  'programs/one-on-one-mentorship',
+  'programs/international-experiences',
+
   'about', 'player-development', 'camps-and-clinics', 'player-pathway',
   'assessments', 'coaches', 'international-experiences', 'college-pathway',
   'apply/private-training', 'apply/mentorship', 'apply/camps-clinics', 'apply/international-experiences', 'admin/applications',
