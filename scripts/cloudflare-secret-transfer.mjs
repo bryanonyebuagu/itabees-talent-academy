@@ -1,3 +1,4 @@
+import { createHmac, randomUUID } from 'node:crypto';
 // Temporary, approved hosting migration. Removed after the transfer is verified.
 // Secret values move only between the existing production build and the fixed
 // Cloudflare account/Worker; nothing is written to artifacts or printed to logs.
@@ -14,4 +15,16 @@ if (process.env.VERCEL === '1' && process.env.VERCEL_ENV === 'production') {
   const result=await response.json();
   if(!response.ok || !result.success) throw new Error('Cloudflare secret transfer failed; status '+response.status+'; codes '+(result.errors || []).map(error=>error.code).join(','));
   console.log('Approved Cloudflare migration: transferred '+Object.keys(secrets).length+' settings as encrypted secrets.');
+  const payload=JSON.stringify({id:'evt_migration_'+randomUUID().replaceAll('-',''),type:'hosting.migration.connection_check',data:{object:{}}});
+  let verified=false;
+  for(let attempt=0;attempt<5;attempt++) {
+    const timestamp=Math.floor(Date.now()/1000);
+    const signature=createHmac('sha256',process.env.STRIPE_WEBHOOK_SECRET.trim()).update(`${timestamp}.${payload}`).digest('hex');
+    const check=await fetch('https://itabees-talent-academy.c-bryanonyebuagu.workers.dev/api/payments/webhook',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json','Stripe-Signature':`t=${timestamp},v1=${signature}`},body:payload});
+    const result=await check.json().catch(()=>null);
+    if(check.ok && result?.received===true) {verified=true;break;}
+    await new Promise(resolve=>setTimeout(resolve,3000));
+  }
+  if(!verified) throw new Error('Cloudflare signed payment-webhook verification did not pass.');
+  console.log('Cloudflare migration: signed payment-webhook connection verified; no payment or registration was created.');
 }
