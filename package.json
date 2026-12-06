@@ -14,8 +14,7 @@
     "preview": "vite preview",
     "cf:dev": "wrangler dev",
     "cf:deploy": "npm run build && wrangler deploy",
-    "cf:check": "wrangler deploy --dry-run",
-    "prebuild": "node scripts/cloudflare-secret-transfer.mjs"
+    "cf:check": "wrangler deploy --dry-run"
   },
   "dependencies": {
     "@firebase/app": "^0.16.7",
