@@ -33,3 +33,7 @@ dist-ssr
 live-*.png
 live-dom.html
 final-*.png
+
+# Cloudflare local state and secrets
+.wrangler/
+.dev.vars*

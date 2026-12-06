@@ -1,3 +1,4 @@
+import { createFirestoreRest } from "../../cloudflare/firestore-rest.js";
 import { cert, getApps, initializeApp } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
@@ -11,7 +12,14 @@ export function adminApp() {
   return initializeApp({ credential: cert({ projectId, clientEmail, privateKey }) });
 }
 
-export function db() { return getFirestore(adminApp()); }
+let workerDatabase;
+export function db() {
+  if (process.env.CLOUDFLARE_WORKER !== "true") return getFirestore(adminApp());
+  return workerDatabase ||= createFirestoreRest({projectId:process.env.FIREBASE_PROJECT_ID,accessToken:async()=>{
+    const token=await adminApp().options.credential.getAccessToken();
+    return token.access_token;
+  }});
+}
 export function auth() { return getAuth(adminApp()); }
 
 export async function requireUser(request, role) {

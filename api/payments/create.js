@@ -19,7 +19,7 @@ async function findExistingAccount(email) {
 export function createPaymentHandler({ databaseProvider = db, configProvider = paymentConfig, stripeProvider = stripeClient, userProvider = requireUser, pricingProvider = privatePricing, nowProvider = Date.now, accountProvider = findExistingAccount } = {}) { return async function handler(request, response) {
   response.setHeader("Cache-Control", "no-store");
   if (request.method === "GET" && request.query?.action === "pricing") {
-    try { return response.status(200).json(await pricingProvider(databaseProvider())); } catch { return response.status(503).json({ error: "Program pricing is temporarily unavailable." }); }
+    try { return response.status(200).json(await pricingProvider(databaseProvider())); } catch (error) { console.error("Program pricing connection failed", error.code || error.name, error.message); return response.status(503).json({ error: "Program pricing is temporarily unavailable." }); }
   }
   if (request.method !== "POST") return response.status(405).json({ error: "Method not allowed." });
   try {

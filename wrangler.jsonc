@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "itabees-talent-academy",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-06",
+  "account_id": "47cc86ab8401c7eee700e2335a3ea810",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "vars": {
+    "CLOUDFLARE_WORKER": "true"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "define": {
+    "__dirname": "\"/bundle\"",
+    "__filename": "\"/bundle/worker.js\""
+  }
+}
