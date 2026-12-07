@@ -16,7 +16,7 @@ export const trainingFAQ = [
       ],
       [
         "When does training start, and how often will my child train?",
-        "Training is scheduled to begin in mid-January 2027. Our standard plans include one group session per week. Multiple days can be requested. Exact days, times, and locations will be shared once confirmed."
+        "Training is scheduled to begin in mid-January 2027. Choose a monthly plan with one or two group sessions per week. Exact days, times, and locations will be shared once confirmed."
       ],
       [
         "Do I need a parent account before I register?",
@@ -78,11 +78,15 @@ export const trainingFAQ = [
     "questions": [
       [
         "How do I qualify for the Founding Member Rate?",
-        "Start secure checkout by December 31, 2026, at 11:59 p.m. Eastern and complete payment within the checkout window (at least 30 minutes) to save $10 per month on group training from January through December 2027 while your player stays enrolled. For one session per week, that’s $59 per month for Recreational or $79 per month for Elite. The one-time $50 registration fee still applies, and standard tuition resumes January 1, 2028."
+        "Start secure checkout by January 15, 2027, at 11:59 p.m. Eastern and complete payment within the checkout window (at least 30 minutes) to save $10 per month on group training from January through December 2027 while your player stays enrolled. For one session per week, that’s $59 per month for Recreational or $79 per month for Elite. The one-time $60 registration fee still applies, and standard tuition resumes January 1, 2028."
       ],
       [
         "How much does training cost, and what’s included in my first payment?",
-        "Standard one-day-per-week tuition is $69 per month for Recreational and $89 per month for Elite. Your first payment includes your initial tuition and a one-time $50 registration fee per player, which covers a training jersey, shorts, and socks. You’ll see your full total before you pay."
+        "Standard Recreational tuition is $69 per month for one session each week or $99 for two. Standard Elite tuition is $89 per month for one session each week or $119 for two. Your first payment includes your initial tuition and a one-time $60 registration fee per player, which covers a training jersey, shorts, and socks. You’ll see your full total before you pay."
+      ],
+      [
+        "Can my player book a single session without a membership?",
+        "Yes. Non-members can register online for a one-time Recreational Group Training session at $25 or an Elite Group Training session at $35. Single-session bookings have no monthly subscription or training kit fee."
       ],
       [
         "When will I be charged each month?",
@@ -110,7 +114,7 @@ export const trainingFAQ = [
       ],
       [
         "What benefits come with membership?",
-        "Members receive weekly group training based on their selected plan, plus reduced rates on private training, one-on-one mentorship, and future ITABEES camps and clinics."
+        "All registered ITABEES Talent Academy members receive discounted rates on every academy program, alongside weekly group training based on their selected membership plan."
       ]
     ]
   },
@@ -123,7 +127,7 @@ export const trainingFAQ = [
       ],
       [
         "Is the registration fee refundable?",
-        "We’ll refund the full $50 registration fee if you cancel before ITABEES orders or issues your player’s kit. Once the kit has been ordered or issued, the fee is nonrefundable, and you can still collect the kit when it’s ready. If ITABEES cancels your player’s enrollment before their first scheduled session, we’ll refund the full registration fee."
+        "We’ll refund the full $60 registration fee if you cancel before ITABEES orders or issues your player’s kit. Once the kit has been ordered or issued, the fee is nonrefundable, and you can still collect the kit when it’s ready. If ITABEES cancels your player’s enrollment before their first scheduled session, we’ll refund the full registration fee."
       ]
     ]
   }

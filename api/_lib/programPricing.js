@@ -32,6 +32,7 @@ export async function programQuote({ programId, input, registration, database, s
     const program = resolveGroupProgram(programId,input.frequency);
     return { program, amountCents:program.amountCents, standardAmountCents:program.amountCents, memberDiscountCents:0, membershipVerified:false, sessionLabel:`${program.daysPerWeek} ${program.daysPerWeek===1?'day':'days'} per week` };
   }
+  if (base.billingMode === 'single-session') return { program:base, amountCents:base.amountCents, standardAmountCents:base.amountCents, memberDiscountCents:0, membershipVerified:false, sessionLabel:'Single group training session' };
   const mentorship = base.id === 'player-mentorship';
   const pricing = await pricingProvider(database);
   if (mentorship && !pricing.mentorshipCheckoutConfirmed) throw Object.assign(new Error('Mentorship checkout is awaiting academy confirmation of the member rate. Please contact the academy.'),{statusCode:409});

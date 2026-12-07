@@ -3125,3 +3125,18 @@ input::placeholder,textarea::placeholder { opacity:1; }
 .home-membership-line a { color: #ffe600; text-decoration: underline; }
 @media(max-width: 700px) { .membership-benefits-grid { grid-template-columns: 1fr; } .membership-offer, .membership-benefits, .training-faq { margin: 24px 0; padding: 24px 20px; } }
 .founding-standard-price s { color: #f87171; }
+
+/* Group program rate comparison uses the academy pricing cards. */
+.group-single-session-link { display:inline-block; margin:0 0 24px; color:var(--lemon); text-decoration:underline; text-underline-offset:4px; font-size:14px; font-weight:700; transition:color .25s; }
+.group-single-session-link:hover { color:#fff; }
+.group-single-session-link:focus-visible { outline:2px solid var(--lemon); outline-offset:5px; }
+.group-training-rates { margin:clamp(28px,5vw,72px) auto; padding:0 max(6vw,20px); max-width:1560px; }
+.group-training-rates > h2 { font-family:'Barlow Condensed',Impact,sans-serif; font-size:clamp(32px,4vw,54px); line-height:1.08; margin:12px 0 18px; }
+.group-training-rates > p:not(.eyebrow) { line-height:1.7; }
+.training-rate-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.training-rate-grid .program-pricing-card { min-width:0; padding:clamp(22px,2.4vw,34px); }
+.training-rate-grid .program-pricing-amount strong { font-size:clamp(52px,5vw,72px); }
+.registration-program-grid .founding-standard-price span { margin:10px 0 0; font-size:11px; line-height:1.5; }
+#program-application { scroll-margin-top:100px; }
+@media(max-width:900px) { .training-rate-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.training-rate-grid .nonmember-session-card { grid-column:1/-1; } }
+@media(max-width:700px) { .training-rate-grid { grid-template-columns:1fr; }.training-rate-grid .nonmember-session-card { grid-column:auto; } }

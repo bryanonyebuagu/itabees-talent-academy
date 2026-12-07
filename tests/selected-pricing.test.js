@@ -30,10 +30,10 @@ function harness({ member = false, subscriptionStatus = 'active', confirmed = tr
 }
 
 test('each supplemental frequency displays and charges the server price, ignoring submitted amounts', async()=>{
-  for(const [programId,frequency,expectedId,amount] of [['recreational-one-day','1','recreational-one-day',5900],['recreational-one-day','2','recreational-two-days',7900],['elite-one-day','1','elite-one-day',7900],['elite-one-day','2','elite-two-days',10900]]){
+  for(const [programId,frequency,expectedId,amount] of [['recreational-one-day','1','recreational-one-day',5900],['recreational-one-day','2','recreational-two-days',8900],['elite-one-day','1','elite-one-day',7900],['elite-one-day','2','elite-two-days',10900]]){
     const {handler,calls,records}=harness();const result=responseFixture();
     await handler({method:'POST',headers:{},body:applicationFixture({kind:'program',applicationType:'supplemental-training',programId,frequency,amountCents:1})},result);
-    assert.equal(result.code,200);assert.equal(result.value.programId,expectedId);assert.equal(result.value.amountCents,amount+5000);
+    assert.equal(result.code,200);assert.equal(result.value.programId,expectedId);assert.equal(result.value.amountCents,amount+6000);
     assert.equal(calls[0].input.line_items[1].price_data.unit_amount,amount);
     assert.equal([...records.entries()].find(([key])=>key.startsWith('checkoutEnrollments/'))[1].registration.application.frequency,frequency);
   }
@@ -65,4 +65,20 @@ test('unverified or expired membership never gets the member rate; mentorship st
   const {handler,calls}=harness({member:true,memberRate:6500});const result=responseFixture();
   await handler({method:'POST',headers:{},body:applicationFixture({kind:'program',applicationType:'mentorship',programId:'player-mentorship',currentMember:'Yes',mentorshipFocus:['Confidence'],meetingFormat:'Virtual'})},result);
   assert.equal(result.value.amountCents,6500);assert.equal(calls[0].input.amount,6500);
+});
+
+
+test('non-member group sessions charge exactly the server session price without a kit fee or subscription',async()=>{
+  for(const [programId,amount] of [['recreational-single-session',2500],['elite-single-session',3500]]) {
+    const {handler,calls,records}=harness();const result=responseFixture();
+    await handler({method:'POST',headers:{},body:applicationFixture({kind:'program',applicationType:'group-session',programId,amountCents:1,billingConsent:false})},result);
+    assert.equal(result.code,200,JSON.stringify(result.value));
+    assert.equal(result.value.amountCents,amount);
+    assert.equal(result.value.recurring,false);
+    assert.equal(calls.length,1);assert.equal(calls[0].kind,'payment');assert.equal(calls[0].input.amount,amount);
+    assert.equal(calls[0].input.setup_future_usage,undefined);
+    const registration=records.get('registrations/pi_private');
+    assert.equal(registration.programId,programId);assert.equal(registration.applicationType,'group-session');
+    assert.equal(registration.duration,'Per session');assert.equal(registration.billing,undefined);
+  }
 });

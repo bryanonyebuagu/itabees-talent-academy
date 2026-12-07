@@ -35,7 +35,7 @@ export function createPaymentHandler({ databaseProvider = db, configProvider = p
       if (!draft || draft.expiresAt.toMillis() < Date.now()) return response.status(410).json({ error: "This registration link has expired. Start a new registration or contact ItaBEES if you already paid." });
       const { record, registration } = draft;
       const program = CHECKOUT_PROGRAMS.find(item => item.id === record.programId);
-      if (program.duration !== "Monthly") {
+      if (["private-training","mentorship"].includes(formTypeForProgram(program))) {
         if (!["Yes","No"].includes(registration.application?.currentMember)) return response.status(410).json({ error: "Please complete the updated private program application before paying." });
         const pricing = await pricingProvider(database);
         if (program.id === "player-mentorship" && !pricing.mentorshipCheckoutConfirmed) return response.status(409).json({ error: "Mentorship checkout is awaiting academy pricing confirmation." });
@@ -95,7 +95,7 @@ export function createPaymentHandler({ databaseProvider = db, configProvider = p
     const registeredAccount = kind === "program" ? await accountProvider(email) : null;
     const reference = randomUUID();
     const accessToken = randomUUID();
-    const record = { ...(duration === "Monthly" ? {billingConsentAt:new Date(nowProvider()).toISOString(),billingTermsVersion:"2026-12-04"} : {}), reference, accessToken, existingUser: Boolean(registeredAccount || (existingAccount?.email_verified && existingAccount.email?.toLowerCase() === email)), kind, title, programId, duration, standardAmountCents:quote?.standardAmountCents || amountCents, memberDiscountCents:quote?.memberDiscountCents || 0, membershipVerified:quote?.membershipVerified || false, sessionLabel:quote?.sessionLabel || "", frequency: quote?.program.duration === "Monthly" ? quote.sessionLabel : "", amountCents, currency: "usd", email, name, participantName: kind === "program" ? registration.participantName : "", guardianName: kind === "program" ? registration.guardianName : "", age: kind === "program" ? registration.age : null, phone: clean(input.phone, 30), anonymous: kind === "donation" && input.anonymous === true, status: "pending", createdAt: new Date().toISOString() };
+    const record = { ...(duration === "Monthly" ? {billingConsentAt:new Date(nowProvider()).toISOString(),billingTermsVersion:"2026-12-07"} : {}), reference, accessToken, existingUser: Boolean(registeredAccount || (existingAccount?.email_verified && existingAccount.email?.toLowerCase() === email)), kind, title, programId, duration, standardAmountCents:quote?.standardAmountCents || amountCents, memberDiscountCents:quote?.memberDiscountCents || 0, membershipVerified:quote?.membershipVerified || false, sessionLabel:quote?.sessionLabel || "", frequency: quote?.program.duration === "Monthly" ? quote.sessionLabel : "", amountCents, currency: "usd", email, name, participantName: kind === "program" ? registration.participantName : "", guardianName: kind === "program" ? registration.guardianName : "", age: kind === "program" ? registration.age : null, phone: clean(input.phone, 30), anonymous: kind === "donation" && input.anonymous === true, status: "pending", createdAt: new Date().toISOString() };
     if (kind === "program") {
       const token = randomUUID();
       record.setupToken = randomUUID();

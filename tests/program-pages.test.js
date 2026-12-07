@@ -14,7 +14,14 @@ test('all six program pages render the matching application after their descript
       const html = renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [`/programs/${program.slug}`] }, createElement(Routes, null, createElement(Route, { path:'/programs/:slug', element:createElement(Detail) }))));
       assert.ok(html.includes('program-detail-intro'), program.slug);
       assert.ok(html.includes('<form'), `${program.slug}: application must render`);
-      if (program.slug.includes('group-training')) assert.ok(html.includes('name="frequency"'), program.slug);
+      if (program.slug.includes('group-training')) {
+        assert.ok(html.includes('name="frequency"'),program.slug);
+        assert.ok(html.includes('Choose 1 session'));
+        assert.ok(html.includes('Choose 2 sessions'));
+        assert.ok(html.includes('NON-MEMBER RATE'));
+        assert.ok(!html.includes('Become an ITABEES Founding Member'));
+        assert.ok(!html.includes('membership-offer'));
+      }
       if (program.slug === 'camps-and-clinics') assert.ok(html.includes('Upcoming session details will be posted'));
       if (program.slug === 'international-experiences') assert.ok(html.includes('Join the Interest List'));
     }

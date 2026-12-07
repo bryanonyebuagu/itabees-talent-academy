@@ -37,7 +37,7 @@ export function applicationAnswers(input, type, camps = CAMP_SESSIONS) {
     club: clean(input.club), playingLevel: choice(input, 'playingLevel', PLAYING_LEVELS, 'current playing level'), positions: multiple(input, 'positions', POSITIONS, 'at least one preferred soccer position'), goals: clean(input.goals, 2000), existingParticipant: choice(['private-training','mentorship'].includes(type) ? {existingParticipant:input.currentMember} : input, 'existingParticipant', ['Yes', 'No'], 'existing participant status'),
   };
   if (type === 'supplemental-training') application.frequency = choice(input, 'frequency', ['1','2'], 'training frequency');
-  if (['supplemental-training', 'camps-clinics', 'international-experiences'].includes(type)) {
+  if (['supplemental-training', 'group-session', 'camps-clinics', 'international-experiences'].includes(type)) {
     application.jerseySize = choice(input, 'jerseySize', JERSEY_SIZES, 'jersey size');
     application.financialAssistance = choice(input, 'financialAssistance', ['Yes', 'No'], 'financial assistance selection');
   }

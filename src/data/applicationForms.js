@@ -13,6 +13,7 @@ export const CAMP_SESSIONS = [
 ];
 export const FORM_TYPES = {
   'supplemental-training': { title: 'Supplemental Training Enrollment', button: 'Continue to Payment', description: 'Complete your player and parent information, then continue to secure monthly payment. Applying for assistance sends your application to academy review without payment.' },
+  'group-session': { title: 'Group Training Single Session', button: 'Continue to Payment', description: 'Register your player for one group training session. This is a one-time payment with no monthly subscription or training kit fee.' },
   'financial-assistance': { title: 'Financial Assistance Application', button: 'Submit Assistance Application', description: 'Apply before paying. Your application goes directly to academy review and requires no payment.' },
   'private-training': { title: 'Private Training Request', button: 'Continue to Payment', description: 'Tell us what your player wants to work on, then review your 60-minute session and total before paying. Member rates require a verified active membership.' },
   mentorship: { title: 'Private Player Mentorship Application', button: 'Continue to Payment', description: 'Share the guidance your player needs, then review your 30-minute session and total. Checkout opens after the academy confirms mentorship pricing. Member rates require a verified active membership.' },
@@ -23,7 +24,7 @@ export const REQUEST_RECEIVED = 'Your request has been received! Thank you for y
 export const ASSISTANCE_RECEIVED = 'Your application for financial assistance has been received! We will review the application within 5 to 7 business days, and a team member will reach out to discuss next steps.';
 export const WAIVER_VERSION = '2026-11-28';
 export function formTypeForProgram(program) {
-  return program?.duration === 'Monthly' ? 'supplemental-training' : program?.id === 'player-mentorship' ? 'mentorship' : 'private-training';
+  return program?.billingMode === 'single-session' ? 'group-session' : program?.duration === 'Monthly' ? 'supplemental-training' : program?.id === 'player-mentorship' ? 'mentorship' : 'private-training';
 }
 export const initialApplication = {
   playerFirstName: '', playerLastName: '', birthDate: '', gender: '', club: '', playingLevel: '', positions: [], goals: '', existingParticipant: '', comments: '',

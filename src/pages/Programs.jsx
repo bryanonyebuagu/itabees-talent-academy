@@ -10,7 +10,7 @@ const photo = (name) => galleryAssets[`../assets/gallery folder/${name}`];
 
 export default function Programs() {
   return <main className="programs-page">
-    <PageHero eyebrow="OUR PROGRAMS" title={<>ITABEES TALENT <span className="editorial-accent">ACADEMY PROGRAMS</span></>} image={media.programs} imageAlt="Coach guiding youth players through a soccer training session" description="Supplemental soccer development programs that work alongside a player's existing team environment." />
+    <PageHero eyebrow="OUR PROGRAMS" title={<>ITABEES TALENT <span className="editorial-accent">ACADEMY PROGRAMS</span></>} image={media.programs} imageAlt="Coach guiding youth players through a soccer training session" description="Supplemental soccer development programs that work alongside a player's existing team environment. Select your preferred training group when you register. An ITABEES coach will evaluate your player and recommend the group that best fits their current skill level and development needs. Players can move between groups as they progress." />
     <section className="programs-list" aria-labelledby="programs-list-title">
       <div className="programs-list-intro"><h2 id="programs-list-title">Development with <span>purpose.</span></h2></div>
       {programDetails.map((program) => <article className="program-feature" key={program.slug}>

@@ -32,7 +32,7 @@ test("three-step training application opens monthly Stripe payment without a ver
   assert.equal(result.value.recurring, true);
   assert.equal(subscriptionParams.mode, 'payment');
   assert.equal(subscriptionParams.payment_intent_data.setup_future_usage, 'off_session');
-  assert.equal(subscriptionParams.line_items[0].price_data.unit_amount,5000);
+  assert.equal(subscriptionParams.line_items[0].price_data.unit_amount,6000);
   assert.equal(subscriptionParams.line_items[1].price_data.unit_amount,5900);
   const saved = [...records.entries()].find(([key])=>key.startsWith('checkoutEnrollments/'))[1].registration;
   assert.equal(saved.application.jerseySize, "M");
@@ -40,7 +40,7 @@ test("three-step training application opens monthly Stripe payment without a ver
   assert.equal(saved.application.existingParticipant, "No");
   assert.equal(saved.age, 10);
 
-  assert.ok(CHECKOUT_PROGRAMS.filter(program => program.name.includes("Supplemental")).every(program => program.duration === "Monthly"));
+  assert.ok(CHECKOUT_PROGRAMS.filter(program => program.family && program.billingMode !== "single-session").every(program => program.duration === "Monthly"));
 });
 
 import { createStatusHandler } from "../api/payments/status.js";

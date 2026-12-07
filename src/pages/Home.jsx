@@ -186,7 +186,7 @@ export default function Home() {
             <p className="hero-lead">More than Soccer Training. A Pathway to Greater Opportunities.</p>
 
             <p className="hero-description">
-              Specialized training, professional mentorship, and pathways to college and professional soccer opportunities for players U8–U19.
+              Specialized training, professional mentorship, and pathways to college and professional soccer opportunities for players U5–U19.
             </p>
 
             <div className="hero-actions">

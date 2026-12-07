@@ -1,5 +1,5 @@
-export const REGISTRATION_FEE_CENTS = 5000;
-export const FOUNDING_DEADLINE = Date.parse('2027-01-01T05:00:00Z');
+export const REGISTRATION_FEE_CENTS = 6000;
+export const FOUNDING_DEADLINE = Date.parse('2027-01-16T05:00:00Z');
 export const STANDARD_RATE_START = Date.parse('2028-01-01T05:00:00Z');
 export const membershipBenefits = [
   ['Weekly supplemental group training', 'Keep playing with your current team while getting extra reps in Recreational or Elite group training.'],
@@ -8,7 +8,7 @@ export const membershipBenefits = [
   ['Member pricing on one-on-one mentorship', 'Save on sessions with current or former professional soccer players.'],
   ['Member pricing on camps and clinics', 'Active members pay reduced rates when registering for ITABEES camps and clinics. Event-specific member and standard rates will be shown when confirmed.'],
 ];
-export const kitRefundPolicy = 'A one-time $50 registration fee per player is due at enrollment and includes a training jersey, shorts, and socks. If you cancel before ITABEES orders or issues your player’s training kit, we’ll refund the full $50. Once the kit has been ordered or issued, the registration fee is nonrefundable. If you cancel after the kit is ordered, you can still pick it up when it’s ready. If ITABEES cancels your player’s enrollment before their first scheduled training session, we’ll refund the full $50 registration fee. This policy applies to the registration fee and training kit. Monthly tuition and automatic payments are covered by the membership cancellation policy. Contact info@itabeestalentacademy.com to request an eligible refund.';
+export const kitRefundPolicy = 'A one-time $60 registration fee per player is due at enrollment and includes a training jersey, shorts, and socks. If you cancel before ITABEES orders or issues your player’s training kit, we’ll refund the full $60. Once the kit has been ordered or issued, the registration fee is nonrefundable. If you cancel after the kit is ordered, you can still pick it up when it’s ready. If ITABEES cancels your player’s enrollment before their first scheduled training session, we’ll refund the full $60 registration fee. This policy applies to the registration fee and training kit. Monthly tuition and automatic payments are covered by the membership cancellation policy. Contact info@itabeestalentacademy.com to request an eligible refund.';
 export const cancellationPolicy = 'You can cancel your membership online anytime before your next scheduled charge. Your player can continue training through the end of the period you’ve already paid for. After that, automatic monthly payments will stop. Contact the academy separately about any eligible registration fee refund.';
 export function easternMonthStart(year, month) {
   const utc = Date.UTC(year, month - 1, 1);

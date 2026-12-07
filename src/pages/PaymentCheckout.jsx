@@ -50,8 +50,9 @@ export default function PaymentCheckout({ donation = false, assistance = false, 
   const resumeToken = new URLSearchParams(hash.slice(1)).get("token");
   const kind = donation ? "donation" : "program";
   const program = CHECKOUT_PROGRAMS.find(item => item.id === (params.get("program") || defaultProgram || (privateProgram === "mentorship" ? "player-mentorship" : privateProgram === "private-training" ? "private-training-nonmember" : "")));
-  const isPrivate = !donation && !assistance && program?.duration === "Per session";
-  const applicationType = assistance ? "financial-assistance" : isPrivate ? formTypeForProgram(program) : "supplemental-training";
+  const isPrivate = !donation && !assistance && ["private-training","mentorship"].includes(formTypeForProgram(program));
+  const isMonthly = !donation && !assistance && program?.duration === "Monthly";
+  const applicationType = assistance ? "financial-assistance" : program ? formTypeForProgram(program) : "supplemental-training";
   const [privateRates, setPrivateRates] = useState(null);
   useEffect(() => {
     if (!isPrivate) return;
@@ -67,7 +68,7 @@ export default function PaymentCheckout({ donation = false, assistance = false, 
   const [setup, setSetup] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const amountCents = setup?.amountCents ?? (donation ? Math.round(donationAmount * 100) : isPrivate ? privateRates?.standardRateCents ?? 7500 : program ? groupBillingQuote(program,{now}).monthlyCents : 0);
+  const amountCents = setup?.amountCents ?? (donation ? Math.round(donationAmount * 100) : isPrivate ? privateRates?.standardRateCents ?? 7500 : program ? isMonthly ? groupBillingQuote(program,{now}).monthlyCents : program.amountCents : 0);
   const validAmount = Number.isSafeInteger(amountCents) && amountCents >= 200 && amountCents <= 100000000;
   const update = key => event => setFields(current => ({ ...current, [key]: event.target.type === "checkbox" ? event.target.checked : event.target.value }));
   const continuePayment = async submitted => {
@@ -120,10 +121,10 @@ export default function PaymentCheckout({ donation = false, assistance = false, 
     {setup?.sessionLabel && <p><strong>{setup.sessionLabel}</strong></p>}
     {setup?.memberDiscountCents > 0 && <><p>Standard rate: {formatCheckoutAmount(setup.standardAmountCents)}</p><p>Verified member discount: −{formatCheckoutAmount(setup.memberDiscountCents)}</p></>}
     <p>{donation ? "Help young athletes train, grow and access opportunities beyond the field." : program.description}</p>
-    {!donation && !isPrivate && <MembershipBillingSummary billing={setup?.billing || groupBillingQuote(program,{now})} />}
-    <div className="checkout-total"><span>{donation ? "Donation today" : "Total today"}</span><strong>{validAmount ? formatCheckoutAmount(!donation && !isPrivate ? (setup?.billing || groupBillingQuote(program,{now})).amountCents : amountCents) : "—"}</strong></div>
+    {isMonthly && <MembershipBillingSummary billing={setup?.billing || groupBillingQuote(program,{now})} />}
+    <div className="checkout-total"><span>{donation ? "Donation today" : "Total today"}</span><strong>{validAmount ? formatCheckoutAmount(isMonthly ? (setup?.billing || groupBillingQuote(program,{now})).amountCents : amountCents) : "—"}</strong></div>
     {setup?.recurring && <p>Renews monthly at {formatCheckoutAmount(setup.billing?.monthlyCents ?? setup.amountCents)} until canceled.</p>}
     <Link className={donation ? "" : "button button-yellow checkout-change-program"} to={donation ? "/donate" : "/register#training-programs"}>Change {donation ? "donation" : "program"}{!donation && <ArrowUpRight />}</Link>
-    {!donation && program?.name.includes("Supplemental") && <Link className="training-assistance-link" to={`/financial-assistance${program ? `?program=${program.id}` : ""}`}>Do you need financial assistance?</Link>}
+    {!donation && program?.duration === "Monthly" && <Link className="training-assistance-link" to={`/financial-assistance${program ? `?program=${program.id}` : ""}`}>Do you need financial assistance?</Link>}
   </aside>}</div></main>;
 }

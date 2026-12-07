@@ -26,12 +26,12 @@ function memory() {
   return {records,database};
 }
 
-test('founding and sibling rates stack for all four plans, with one $50 kit fee and February billing',()=>{
-  for (const [index,standard,founding] of [[0,6900,5900],[1,8900,7900],[2,8900,7900],[3,11900,10900]]) {
+test('founding and sibling rates stack for all four plans, with one $60 kit fee and February billing',()=>{
+  for (const [index,standard,founding] of [[0,6900,5900],[1,9900,8900],[2,8900,7900],[3,11900,10900]]) {
     const program=CHECKOUT_PROGRAMS[index];
     assert.equal(program.amountCents,standard);
     const q=groupBillingQuote(program,{now,sibling:true});
-    assert.equal(q.monthlyCents,founding-1000);assert.equal(q.amountCents,founding-1000+5000);
+    assert.equal(q.monthlyCents,founding-1000);assert.equal(q.amountCents,founding-1000+6000);
     assert.equal(q.standardMonthlyCents,standard-1000);assert.equal(q.coveredMonth,'2027-01');
     assert.equal(new Date(q.firstBillingAt).toISOString(),'2027-02-01T05:00:00.000Z');
     assert.equal(groupBillingQuote(program,{now:FOUNDING_DEADLINE}).founding,false);
@@ -40,6 +40,12 @@ test('founding and sibling rates stack for all four plans, with one $50 kit fee 
   const later=groupBillingQuote(CHECKOUT_PROGRAMS[0],{now:Date.parse('2027-03-20T12:00:00Z')});
   assert.equal(later.coveredMonth,'2027-03');assert.equal(new Date(later.firstBillingAt).toISOString(),'2027-04-01T04:00:00.000Z');
   assert.equal(easternMonthStart(2027,11),Date.parse('2027-11-01T04:00:00Z'));
+});
+
+test('promotion stays open through January 15 Eastern and closes at midnight',()=>{
+  assert.equal(FOUNDING_DEADLINE,Date.parse('2027-01-16T05:00:00Z'));
+  assert.equal(groupBillingQuote(CHECKOUT_PROGRAMS[0],{now:Date.parse('2027-01-16T04:59:59Z')}).founding,true);
+  assert.equal(groupBillingQuote(CHECKOUT_PROGRAMS[0],{now:FOUNDING_DEADLINE}).founding,false);
 });
 
 test('checkout retries keep the same quote and expiry; last-minute founding enrollments get the approved completion window',async()=>{
@@ -54,7 +60,7 @@ test('checkout retries keep the same quote and expiry; last-minute founding enro
   await prepareGroupCheckout({...args,now:FOUNDING_DEADLINE+60000});
   assert.deepEqual(requests[0],requests[1]);
   const standard=await prepareGroupCheckout({...args,record:{...record,reference:'new-reference'},now:FOUNDING_DEADLINE+60000});
-  assert.equal(standard.billing.founding,false);assert.equal(standard.amountCents,11900);
+  assert.equal(standard.billing.founding,false);assert.equal(standard.amountCents,12900);
   assert.equal(records.get('checkoutEnrollments/checkout-reference').record.billing.founding,true);
 });
 
