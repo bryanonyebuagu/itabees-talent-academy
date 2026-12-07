@@ -4,8 +4,8 @@ export const STANDARD_RATE_START = Date.parse('2028-01-01T05:00:00Z');
 export const membershipBenefits = [
   ['Recreational Group Training', 'Member monthly plans for players building confidence, improving fundamentals, and enjoying the game.', '/programs/recreational-group-training'],
   ['Elite Group Training', 'Member monthly plans for competitive players developing their technique and decision-making.', '/programs/elite-group-training'],
-  ['Individual Training', 'Discounted member rates on personalized one-on-one soccer training.', '/programs/individual-training'],
-  ['One-on-one Mentorship', 'Discounted member rates on guidance from current or former professional soccer players.', '/programs/one-on-one-mentorship'],
+  ['One-on-One Training', 'Discounted member rates on personalized one-on-one soccer training.', '/programs/individual-training'],
+  ['One-on-One Mentorship', 'Discounted member rates on guidance from current or former professional soccer players.', '/programs/one-on-one-mentorship'],
   ['Camps and Clinics', 'Member discounts on academy camps and clinics. Rates are published with each event.', '/programs/camps-and-clinics'],
   ['International Soccer & Cultural Experiences', 'Member discounts on international soccer and cultural experiences. Rates are shared with each confirmed trip.', '/programs/international-experiences'],
 ];

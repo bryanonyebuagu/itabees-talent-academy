@@ -18,7 +18,7 @@ export const programDetails = [
   {
     "slug": "individual-training",
     "summary": "Personalized one-on-one coaching focused on your player’s technical skills, position, confidence, and development goals.",
-    "name": "Individual Training",
+    "name": "One-on-One Training",
     "paragraphs": [
       "Personalized training sessions designed to address individual development needs, improve technical ability, and build confidence. The program takes a specialized approach, honing advanced skills, tactical understanding, and position-specific techniques. Our flexible scheduling accommodates the demanding lives of young athletes, ensuring a healthy balance between academics and training. Our private soccer training program is a unique opportunity for aspiring players to receive elite-level coaching, specifically tailored to their age, skill level, and ambitions in the sport."
     ]
@@ -34,7 +34,7 @@ export const programDetails = [
   {
     "slug": "one-on-one-mentorship",
     "summary": "Individual guidance to build confidence, leadership, positive habits, and a clear direction on and off the field.",
-    "name": "One-on-one Mentorship",
+    "name": "One-on-One Mentorship",
     "paragraphs": [
       "We prepare players for success beyond soccer by equipping them with the character, leadership skills, life skills, and a growth mindset needed to thrive on and off the field. Through mentorship from coaches, former professional and college players, educators, business professionals, and community leaders, players learn to lead with confidence, make sound decisions, overcome adversity, and positively impact their teams, schools, and communities, as well as understanding the demands of higher-level soccer."
     ]

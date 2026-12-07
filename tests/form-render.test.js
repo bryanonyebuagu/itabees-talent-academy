@@ -44,7 +44,7 @@ test('all five program forms share the required player/parent structure and show
     assert.ok(!listing.includes('Automatic monthly training'));
     assert.ok(listing.includes('$119.00 first payment'));
     assert.ok(listing.includes('Promotional Price until January 15, 2027'));
-    assert.ok(listing.includes('Recreational Group Training'));
+    assert.ok(listing.replace(/<[^>]+>/g,'').includes('Recreational Group Training'));
     assert.ok(!listing.includes('Recreational Supplemental Training'));
     assert.ok(!listing.includes('sibling-offer-card'));
     assert.ok(!listing.includes('Do you need financial assistance?'));

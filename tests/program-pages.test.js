@@ -13,6 +13,11 @@ test('all six program pages render the matching application after their descript
     for (const program of programDetails) {
       const html = renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [`/programs/${program.slug}`] }, createElement(Routes, null, createElement(Route, { path:'/programs/:slug', element:createElement(Detail) }))));
       assert.ok(html.includes('program-detail-intro'), program.slug);
+      assert.ok(!html.includes('training-faq'),program.slug);
+      assert.ok(html.includes('member-discount-notice'),program.slug);
+      if(['individual-training','one-on-one-mentorship'].includes(program.slug)) {
+        assert.ok(html.includes('program-session-rates'));assert.ok(html.includes('$60.00'));assert.ok(html.includes('$75.00'));assert.ok(html.includes('Non-members'));
+      }
       assert.ok(html.includes('<form'), `${program.slug}: application must render`);
       if (program.slug.includes('group-training')) {
         assert.ok(html.includes('name="frequency"'),program.slug);

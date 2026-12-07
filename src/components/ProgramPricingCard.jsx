@@ -20,6 +20,6 @@ export default function ProgramPricingCard({ program, promotion = false }) {
       <p className="program-pricing-description">{program.description}</p>
       {program.duration === "Monthly" ? <p className="program-pricing-detail">Automatic monthly training · $10/month off for an eligible additional child</p> : <p className="program-pricing-detail">Review your session and verified member discount before payment.</p>}
     </div>
-    <Link className="button button-yellow program-pricing-action" to={program.applicationPath || (program.duration === "Monthly" ? `/checkout?program=${program.id}` : `/apply/${formTypeForProgram(program)}?program=${program.id}`)}>{program.duration === "Monthly" ? "Register for this program" : program.id === "player-mentorship" ? "Register for Mentorship" : "Register for Private Training"} <ArrowUpRight /></Link>
+    <Link className="button button-yellow program-pricing-action" to={program.applicationPath || (program.duration === "Monthly" ? `/checkout?program=${program.id}` : `/apply/${formTypeForProgram(program)}?program=${program.id}`)}>{program.duration === "Monthly" ? "Register for this program" : program.id === "player-mentorship" ? "Register for Mentorship" : "Register for One-on-One Training"} <ArrowUpRight /></Link>
   </article>;
 }
