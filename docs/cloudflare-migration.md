@@ -2,7 +2,7 @@
 
 The website and its API functions can run together on Cloudflare Workers with Static Assets. Firebase remains the account and registration database. Stripe, Resend and the existing public domain remain connected to the same services.
 
-Vercel remains live until the Cloudflare deployment passes verification and the domain is switched. Do not remove the Vercel project during preparation.
+The public domain now serves the Cloudflare Worker. Vercel is disconnected from Git and must not receive further deployments. Keep the old project only as a rollback reference until the owner completes the final checkout check.
 
 ## Build and runtime
 
@@ -61,3 +61,20 @@ Keep `PUBLIC_SITE_URL` set to the academy's existing public origin for the final
 Before changing nameservers, preserve and compare all existing DNS records, including email delivery and verification records. Add both the apex domain and `www` as appropriate for the final Cloudflare setup. Do not remove working email records or replace the Stripe webhook configuration just to change hosting.
 
 Switch traffic only after the new deployment is ready. Verify HTTPS, public pages, authenticated APIs and webhook delivery on the original public domain. Retain Vercel for rollback until these checks pass. Account verification, new access approvals, domain-owner verification and a real card payment may require the account owner.
+
+## Cutover status — December 7, 2026
+
+- Domain: `itabeestalentacademy.com`; Cloudflare zone `47edf7343c556b6f7de3e0b6bc80f334`.
+- GoDaddy nameservers changed to `aarav.ns.cloudflare.com` and `liv.ns.cloudflare.com`; public DNS confirms both. Domain registration stays at GoDaddy.
+- Apex and `www` are attached as production custom domains to `itabees-talent-academy`. These domain bindings are managed in Cloudflare Dashboard; ordinary CLI deployments without a routes setting preserve them.
+- Preserved all 19 service/website records from the original zone (excluding the two old nameserver records and SOA). Replaced only the old apex A and www CNAME with Worker domain bindings, with owner approval.
+- Microsoft 365 MX, Autodiscover, both DKIM selectors, SPF and DMARC resolve correctly. Resend DKIM plus `rsend` and `send` aliases are preserved and resolve correctly. All email/service CNAME records use DNS-only mode.
+- Original DNS snapshots are stored locally in the ignored `.wrangler/migration/` directory.
+- Verified HTTPS and `/api/health` on Cloudflare for both hosts. Public DNS points www to Cloudflare; some local resolvers may temporarily retain the old Vercel response.
+- Verified registration, checkout entry, login, donation, assistance, admin and dashboard pages return the app. Static page URLs may redirect once to a trailing slash.
+- Verified production Firebase pricing read, invalid application/payment validation, rejection of unsigned Stripe webhooks, and authentication guards for player, admin and billing APIs. These checks did not create a registration or charge a card.
+- Firebase accounts and data remain in the original `itabees-d1841` project. Stripe and Resend settings are encrypted Worker secrets; public site and webhook addresses are unchanged.
+- The one-time Vercel build transfer hook was removed in commit `7566b38`. Its temporary Vercel environment variable is awaiting deletion confirmation.
+- Cloudflare Git automatic builds are not connected. Deploy explicitly from the workspace using `npm run build` followed by `node --env-file=.env.cloudflare.local node_modules/wrangler/bin/wrangler.js deploy`; the ignored environment file holds the approved, restricted Cloudflare deployment credential. Do not commit it. No deployment to Vercel is required.
+
+Remaining owner validation: a real, authorized registration/payment and account sign-in to confirm the complete payment-to-dashboard experience after cutover. Existing feature limitations remain: mentorship member pricing awaits confirmation; private document uploads await Firebase Storage billing activation; optional newsletter credentials are not configured. None were enabled or changed by this hosting migration.
