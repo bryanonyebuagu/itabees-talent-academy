@@ -1,6 +1,7 @@
 export const programDetails = [
   {
     "slug": "recreational-group-training",
+    "summary": "Fun group training that builds soccer fundamentals, teamwork, and confidence for players learning and enjoying the game.",
     "name": "Recreational Group Training",
     "paragraphs": [
       "This program is designed to kindle a passion for soccer in a fun, professional environment while nurturing each child’s unique talents. Whether your child is new to soccer or prefers to play without pursuing a highly competitive pathway, our recreational program emphasizes technical development, teamwork, confidence, sportsmanship, and a lifelong passion for soccer. Our aim is to foster an environment where every child can thrive, learn, and develop a lasting love for the game."
@@ -8,6 +9,7 @@ export const programDetails = [
   },
   {
     "slug": "elite-group-training",
+    "summary": "Challenging group sessions for competitive players to sharpen technique, improve decision-making, and prepare for higher levels of soccer.",
     "name": "Elite Group Training",
     "paragraphs": [
       "Elite Group Training is for competitive players who want to sharpen their technique and make quicker decisions under pressure. In high-intensity group sessions, players work on first touch, passing and receiving, finishing, and movement off the ball. Game-based drills challenge them to scan before receiving, create space, and execute at match speed. We combine elite soccer development with academic excellence to prepare ambitious players for collegiate scholarships, professional opportunities, or both. Beyond developing soccer technical skills, the Elite training  program commits to instilling core values like sportsmanship, discipline, and camaraderie. This creates a nurturing and supportive community that extends beyond the soccer field."
@@ -15,6 +17,7 @@ export const programDetails = [
   },
   {
     "slug": "individual-training",
+    "summary": "Personalized one-on-one coaching focused on your player’s technical skills, position, confidence, and development goals.",
     "name": "Individual Training",
     "paragraphs": [
       "Personalized training sessions designed to address individual development needs, improve technical ability, and build confidence. The program takes a specialized approach, honing advanced skills, tactical understanding, and position-specific techniques. Our flexible scheduling accommodates the demanding lives of young athletes, ensuring a healthy balance between academics and training. Our private soccer training program is a unique opportunity for aspiring players to receive elite-level coaching, specifically tailored to their age, skill level, and ambitions in the sport."
@@ -22,6 +25,7 @@ export const programDetails = [
   },
   {
     "slug": "camps-and-clinics",
+    "summary": "Focused soccer sessions where players train, compete, and build skills through drills and game situations.",
     "name": "Camps and Clinics",
     "paragraphs": [
       "Soccer camps and clinics give players opportunities to train, compete, and develop their skills. Explore the schedule below for upcoming sessions."
@@ -29,6 +33,7 @@ export const programDetails = [
   },
   {
     "slug": "one-on-one-mentorship",
+    "summary": "Individual guidance to build confidence, leadership, positive habits, and a clear direction on and off the field.",
     "name": "One-on-one Mentorship",
     "paragraphs": [
       "We prepare players for success beyond soccer by equipping them with the character, leadership skills, life skills, and a growth mindset needed to thrive on and off the field. Through mentorship from coaches, former professional and college players, educators, business professionals, and community leaders, players learn to lead with confidence, make sound decisions, overcome adversity, and positively impact their teams, schools, and communities, as well as understanding the demands of higher-level soccer."
@@ -36,6 +41,7 @@ export const programDetails = [
   },
   {
     "slug": "international-experiences",
+    "summary": "Explore planned opportunities to train abroad, take part in camps and tournaments, and experience new cultures. Join the interest list for updates.",
     "name": "International Soccer & Cultural Experiences",
     "paragraphs": [
       "ITABEES Talent Academy is developing opportunities for players to train with coaches abroad, take part in soccer camps and tournaments, and experience the culture of the host country.",
