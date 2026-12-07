@@ -3147,3 +3147,9 @@ input::placeholder,textarea::placeholder { opacity:1; }
 .nav-account-new { margin-top: 34px; padding-top: 24px; border-top: 1px solid #ffffff26; }
 .nav-account-new p { color: #fff; font-size: 14px; margin: 0 0 8px; }
 .training-frequency-label { font-size: 22px; margin: 22px 0; color: #fff000; }
+
+.member-discount-notice { margin: 24px 0 32px; padding: clamp(20px,3vw,32px); background: #0b0d0b; border-left: 4px solid #ffe600; border-radius: 12px; color: #fff; }
+.member-discount-notice h2 { margin: 0 0 12px; font-size: clamp(28px,3vw,40px); }
+.member-discount-notice p, .program-detail-intro .member-discount-notice p { margin: 0; color: #fff; font-size: clamp(17px,1.5vw,21px); line-height: 1.6; }
+.member-discount-notice strong, .member-discount-statement strong { font-weight: 800; }
+.member-discount-statement { font-size: clamp(18px,1.6vw,23px); }

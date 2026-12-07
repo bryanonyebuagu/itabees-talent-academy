@@ -1,3 +1,4 @@
+import { MemberDiscountNotice } from './MembershipBenefits';
 import { Link } from 'react-router-dom';
 import ArrowUpRight from './ArrowUpRight';
 import { ProgramName } from './ProgramPricingCard';
@@ -10,6 +11,7 @@ export default function GroupTrainingRates({ family }) {
   const plans = CHECKOUT_PROGRAMS.filter(program => program.family === family && program.duration === 'Monthly');
   return <section className="group-training-rates" aria-label="Group training rates">
     <p className="eyebrow">GROUP TRAINING RATES</p>
+    <MemberDiscountNotice />
     <ProgramName name="Choose your weekly training frequency" as="h2" />
     <p>Select a monthly membership below to continue to the player application.</p>
     <div className="registration-program-grid training-rate-grid">
