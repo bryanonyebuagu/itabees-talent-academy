@@ -1,9 +1,9 @@
-import MembershipBenefits, { FoundingOffer } from "../components/MembershipBenefits";
+import { FoundingOffer, MemberDiscountNotice } from "../components/MembershipBenefits";
 import SessionProgramCard from "../components/SessionProgramCard";
 import { Link } from "react-router-dom";
 import { PageHero } from "../components/PageParts";
 import ArrowUpRight from "../components/ArrowUpRight";
-import SupplementalProgramCard from "../components/SupplementalProgramCard";
+import GroupTrainingRates from "../components/GroupTrainingRates";
 import { ProgramName } from "../components/ProgramPricingCard";
 import { media } from "../data/media";
 import { PRICE_ON_REQUEST } from "../data/checkoutPrograms";
@@ -16,10 +16,8 @@ export default function Register() {
       <h2>Find <span className="editorial-accent">your program.</span></h2>
       <p className="registration-disclaimer">Register one child and save $10 per month for each additional sibling in group training.</p>
       <FoundingOffer />
-      <div className="registration-program-grid">
-        {["recreational","elite"].flatMap(family => [1,2].map(days => <SupplementalProgramCard key={`${family}-${days}`} family={family} days={days} />))}
-      </div>
-      <MembershipBenefits />
+      <MemberDiscountNotice />
+      {["recreational","elite"].map(family => <GroupTrainingRates key={family} family={family} showMemberNotice={false} showProgramName />)}
       <div className="registration-program-grid">
         <SessionProgramCard type="private-training" />
         <SessionProgramCard type="mentorship" />

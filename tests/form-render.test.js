@@ -39,7 +39,10 @@ test('all five program forms share the required player/parent structure and show
     const listing = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Register)));
     assert.equal((listing.match(/href="\/apply\/private-training"/g) || []).length, 1);
     assert.equal((listing.match(/href="\/apply\/mentorship\?program=player-mentorship"/g) || []).length, 1);
-    assert.equal((listing.match(/program-pricing-card supplemental-program-card/g)||[]).length,4);
+    assert.equal((listing.match(/registration-program-grid training-rate-grid/g)||[]).length,2);
+    assert.equal((listing.match(/nonmember-session-card/g)||[]).length,2);
+    assert.ok(listing.indexOf('member-discount-notice') < listing.indexOf('training-rate-grid'));
+    assert.ok(!listing.includes('membership-benefits-grid'));
     assert.equal((listing.match(/aria-label="Increase training days"/g)||[]).length,0);
     assert.ok(!listing.includes('Automatic monthly training'));
     assert.ok(listing.includes('$119.00 first payment'));

@@ -3155,3 +3155,5 @@ input::placeholder,textarea::placeholder { opacity:1; }
 .member-discount-statement { font-size: clamp(18px,1.6vw,23px); }
 
 .program-session-rates { max-width:1320px; margin: 24px auto 48px; padding:0 clamp(20px,4vw,56px); }
+
+.registration-programs > .group-training-rates { max-width:none; padding:0; }

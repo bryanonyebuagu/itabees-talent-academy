@@ -6,12 +6,13 @@ import useMembershipClock from './useMembershipClock';
 import { CHECKOUT_PROGRAMS, formatCheckoutAmount } from '../data/checkoutPrograms';
 import { groupBillingQuote } from '../data/membership';
 
-export default function GroupTrainingRates({ family }) {
+export default function GroupTrainingRates({ family, showMemberNotice = true, showProgramName = false }) {
   const now = useMembershipClock();
   const plans = CHECKOUT_PROGRAMS.filter(program => program.family === family && program.duration === 'Monthly');
   return <section className="group-training-rates" aria-label="Group training rates">
+    {showProgramName && <ProgramName name={family === 'elite' ? 'Elite Group Training' : 'Recreational Group Training'} as="h2" />}
     <p className="eyebrow">GROUP TRAINING RATES</p>
-    <MemberDiscountNotice />
+    {showMemberNotice && <MemberDiscountNotice />}
     <ProgramName name="Choose your weekly training frequency" as="h2" />
     <p>Select a monthly membership below to continue to the player application.</p>
     <div className="registration-program-grid training-rate-grid">
