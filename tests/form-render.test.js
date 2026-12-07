@@ -39,8 +39,8 @@ test('all five program forms share the required player/parent structure and show
     const listing = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Register)));
     assert.equal((listing.match(/href="\/apply\/private-training"/g) || []).length, 1);
     assert.equal((listing.match(/href="\/apply\/mentorship\?program=player-mentorship"/g) || []).length, 1);
-    assert.equal((listing.match(/program-pricing-card supplemental-program-card/g)||[]).length,2);
-    assert.equal((listing.match(/aria-label="Increase training days"/g)||[]).length,2);
+    assert.equal((listing.match(/program-pricing-card supplemental-program-card/g)||[]).length,4);
+    assert.equal((listing.match(/aria-label="Increase training days"/g)||[]).length,0);
     assert.ok(!listing.includes('Automatic monthly training'));
     assert.ok(listing.includes('$119.00 first payment'));
     assert.ok(listing.includes('Promotional Price until January 15, 2027'));
@@ -52,7 +52,7 @@ test('all five program forms share the required player/parent structure and show
     assert.ok(listing.includes('Members (pending confirmation)'));
     const { default: Header } = await server.ssrLoadModule('/src/components/Header.jsx');
     const navigation = renderToStaticMarkup(createElement(MemoryRouter,null,createElement(Header)));
-    assert.ok(navigation.includes('Parent Portal'));assert.ok(navigation.includes('Register for a program'));
+    assert.ok(navigation.includes('Already registered for a program,'));assert.ok(navigation.includes('Register for a program'));
     assert.ok(!navigation.includes('Register for training'));
     const { default: Checkout } = await server.ssrLoadModule('/src/pages/PaymentCheckout.jsx');
     const single = renderToStaticMarkup(createElement(MemoryRouter,{initialEntries:['/checkout?program=recreational-single-session']},createElement(Checkout)));

@@ -30,6 +30,7 @@ import NavigationLoader from "./components/NavigationLoader";
 export default function App() {
   return <BrowserRouter><NavigationLoader /><ToastProvider><Routes>
     <Route path="admin/login" element={<AccessPage kind="admin" />} />
+    <Route path="signup" element={<AccessPage kind="signup" />} />
     <Route path="login" element={<AccessPage kind="member" />} />
     <Route path="setup-login" element={<AccessPage kind="setup" />} />
     <Route path="forgot-password" element={<AccessPage kind="forgot" />} />

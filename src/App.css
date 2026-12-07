@@ -3140,3 +3140,10 @@ input::placeholder,textarea::placeholder { opacity:1; }
 #program-application { scroll-margin-top:100px; }
 @media(max-width:900px) { .training-rate-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.training-rate-grid .nonmember-session-card { grid-column:1/-1; } }
 @media(max-width:700px) { .training-rate-grid { grid-template-columns:1fr; }.training-rate-grid .nonmember-session-card { grid-column:auto; } }
+
+.nav-register-popover .nav-account-copy { margin: 4px 0 14px; color: #fff; font-size: 14px; line-height: 1.5; }
+.nav-register-popover .nav-account-login { background: #fff000; color: #080a08; justify-content: center; }
+.nav-register-popover .nav-account-login:hover { background: white; color: #080a08; }
+.nav-account-new { margin-top: 34px; padding-top: 24px; border-top: 1px solid #ffffff26; }
+.nav-account-new p { color: #fff; font-size: 14px; margin: 0 0 8px; }
+.training-frequency-label { font-size: 22px; margin: 22px 0; color: #fff000; }

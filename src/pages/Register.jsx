@@ -20,7 +20,7 @@ export default function Register() {
       <p className="registration-disclaimer">Register one child and save $10 per month for each additional sibling in group training.</p>
       <FoundingOffer />
       <div className="registration-program-grid">
-        {["recreational","elite"].map(family => <SupplementalProgramCard key={family} family={family} />)}
+        {["recreational","elite"].flatMap(family => [1,2].map(days => <SupplementalProgramCard key={`${family}-${days}`} family={family} days={days} />))}
       </div>
       <MembershipBenefits /><TrainingFAQ />
       <div className="registration-program-grid">

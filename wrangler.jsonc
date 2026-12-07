@@ -16,6 +16,7 @@
   "vars": {
     "CLOUDFLARE_WORKER": "true"
   },
+  "triggers": {"crons": ["0 14 * * 1"]},
   "observability": {
     "enabled": true
   },

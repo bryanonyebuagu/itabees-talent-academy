@@ -390,3 +390,5 @@
 .membership-cancel { max-width: 360px; margin-top: 12px; }
 .membership-cancel p { white-space: normal; line-height: 1.5; }
 .membership-cancel button { margin: 6px 6px 6px 0; }
+
+.signup-reminders {display:flex;gap:12px;align-items:flex-start;line-height:1.5;margin:20px 0;font-size:14px}.signup-reminders input {width:18px!important;min-width:18px;height:18px!important;margin-top:3px;accent-color:#fff000}
