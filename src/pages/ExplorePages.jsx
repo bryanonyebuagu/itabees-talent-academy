@@ -27,15 +27,23 @@ const galleryDetails = [
   ["IMG_7416.jpg", "Events", "An event to remember", "Young soccer players and coaches posing together at an event"],
   ["IMG_7417.jpg", "Academy", "Sharing the journey", "Coach standing with two young soccer players"],
 ];
-const galleryItems = galleryDetails.map(([id, category, label, alt]) => ({
+const existingGalleryItems = galleryDetails.map(([id, category, label, alt]) => ({
   id, image: galleryAssets[`../assets/gallery folder/${id}`], category, label, alt,
 }));
+const galleryItems = [
+  {id:'december-coaching',image:media.programs,category:'Coaching',label:'Learning through play',alt:'Coach and players during a group soccer session'},
+  {id:'december-control',image:media.individualPractice,category:'Training',label:'Working on ball control',alt:'Young player and coach beside cones during ball-control practice'},
+  {id:'december-teamwork',image:media.recreationalPractice,category:'Training',label:'Practice as a team',alt:'Players on the field during a group practice'},
+  {id:'december-coaches',image:media.coachingSession,category:'Coaching',label:'Coaches on the field',alt:'Coaches and players near agility hurdles on the training field'},
+  {id:'december-families',image:media.academyFamilies,category:'Academy',label:'Our academy community',alt:'Players and families gathered for an academy session'},
+  ...existingGalleryItems,
+];
 const galleryFilters = ["All", "Training", "Coaching", "Camps", "Events", "Academy"];
 
 export function Gallery() {
   const [filter, setFilter] = useState("All");
   const visible = filter === "All" ? galleryItems : galleryItems.filter(item => item.category === filter);
-  return <main className="explore-page gallery-page"><ExploreHero eyebrow="INSIDE ITABEES" title={<>The academy <em>in action.</em></>} description="A closer look at the training, coaching, camps and community that shape the ItaBEES experience." image={galleryItems[5].image} imageAlt={galleryItems[5].alt} /><section className="explore-gallery-section"><div className="explore-section-heading"><p className="eyebrow">PHOTO GALLERY</p><h2>Every session tells <em>a story.</em></h2></div><div className="explore-filters" role="group" aria-label="Filter gallery photos">{galleryFilters.map(item => <button key={item} type="button" className={filter === item ? "is-selected" : ""} aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>)}</div><div className="explore-gallery-grid">{visible.map(item => <figure key={item.id}><img src={item.image} alt={item.alt} loading="lazy" /><figcaption><span>{item.category}</span><strong>{item.label}</strong></figcaption></figure>)}</div></section><ExploreCta eyebrow="BE PART OF IT" title={<>See where your player <em>can grow.</em></>} description="Explore our programs and find a place to begin." primary={["Explore programs", "/programs"]} secondary={["About ItaBEES", "/about"]} /></main>;
+  return <main className="explore-page gallery-page"><ExploreHero eyebrow="INSIDE ITABEES" title={<>The academy <em>in action.</em></>} description="A closer look at the training, coaching, camps and community that shape the ItaBEES experience." /><section className="explore-gallery-section"><div className="explore-section-heading"><p className="eyebrow">PHOTO GALLERY</p><h2>Every session tells <em>a story.</em></h2></div><div className="explore-filters" role="group" aria-label="Filter gallery photos">{galleryFilters.map(item => <button key={item} type="button" className={filter === item ? "is-selected" : ""} aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>)}</div><div className="explore-gallery-grid">{visible.map(item => <figure key={item.id}><img src={item.image} alt={item.alt} loading="lazy" /><figcaption><span>{item.category}</span><strong>{item.label}</strong></figcaption></figure>)}</div></section><ExploreCta eyebrow="BE PART OF IT" title={<>See where your player <em>can grow.</em></>} description="Explore our programs and find a place to begin." primary={["Explore programs", "/programs"]} secondary={["About ItaBEES", "/about"]} /></main>;
 }
 
 export function FAQ() {
@@ -66,5 +74,5 @@ const waysToHelp = [
 ];
 
 export function GetInvolved() {
-  return <main className="explore-page get-involved-page"><ExploreHero eyebrow="JOIN THE JOURNEY" title={<>Help create <em>opportunity.</em></>} description="ItaBEES grows through people who share their time, knowledge and support. Find a way to contribute to young players' development." image={media.coaching} imageAlt="Coach working with young ItaBEES players" /><section className="explore-involved-section"><div className="explore-section-heading"><p className="eyebrow">WAYS TO GET INVOLVED</p><h2>Find your <em>role.</em></h2></div><div className="explore-info-grid">{waysToHelp.map(([title, body, to], index) => <article key={title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{body}</p><Link to={to}>Explore this way <ArrowUpRight /></Link></article>)}</div></section><section className="explore-contact-section"><div><p className="eyebrow">TELL US HOW YOU CAN HELP</p><h2>Start a <em>conversation.</em></h2><p>Share your interests or experience with the academy. You can also email <a href="mailto:info@itabeestalentacademy.com">info@itabeestalentacademy.com</a>.</p></div><ContactForm defaultInquiry="Volunteer" /></section></main>;
+  return <main className="explore-page get-involved-page"><ExploreHero eyebrow="JOIN THE JOURNEY" title={<>Help create <em>opportunity.</em></>} description="ItaBEES grows through people who share their time, knowledge and support. Find a way to contribute to young players' development." /><section className="explore-involved-section"><div className="explore-section-heading"><p className="eyebrow">WAYS TO GET INVOLVED</p><h2>Find your <em>role.</em></h2></div><div className="explore-info-grid">{waysToHelp.map(([title, body, to], index) => <article key={title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{body}</p><Link to={to}>Explore this way <ArrowUpRight /></Link></article>)}</div></section><section className="explore-contact-section"><div><p className="eyebrow">TELL US HOW YOU CAN HELP</p><h2>Start a <em>conversation.</em></h2><p>Share your interests or experience with the academy. You can also email <a href="mailto:info@itabeestalentacademy.com">info@itabeestalentacademy.com</a>.</p></div><ContactForm defaultInquiry="Volunteer" /></section></main>;
 }

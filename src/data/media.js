@@ -1,4 +1,4 @@
-const assets = import.meta.glob("../assets/*", { eager: true, query: "?url", import: "default" });
+const assets = import.meta.glob("../assets/**/*", { eager: true, query: "?url", import: "default" });
 const find = (term) => Object.entries(assets).find(([path]) => path.toLowerCase().includes(term.toLowerCase()))?.[1] || "";
 
 export const media = {
@@ -24,7 +24,21 @@ export const media = {
   campDesktop: find("training_camp for desktop_8e35f8d2_2K"),
   campMobile: find("training_camp for mobile_86235acd_2K"),
   eventsHero: find("Enhancing_phone_photograph_quality_bcda055d_2K"),
-  programs: find("itabees-programs-training"),
+  programs: find("coach-and-group-session.jpeg"),
   pathway: find("itabees-player-pathway"),
-  donation: find("22e53e"),
+  donation: find("IMG_7417.jpg"),
+  academyFamilies: find("academy-families.jpeg"),
+  coachingSession: find("coaches-and-agility-session.jpeg"),
+  recreationalPractice: find("players-practicing-together.jpeg"),
+  individualPractice: find("individual-ball-control.jpeg"),
+  assessmentHero: find("images (1).jpeg"),
+  campHero: find("itabees-programs-training.png"),
+  eventsPageHero: find("IMG_7414 (1).jpg"),
+  mentorshipSession: find("IMG_7400.jpg"),
+  developmentHero: find("IMG_7401.jpg"),
+  developmentOverview: find("daylight-training-field.png"),
+  elitePractice: find("IMG_7397.jpg"),
+  campPractice: find("IMG_7396 (1).jpg"),
+  programMentorship: find("IMG_7403.jpg"),
+  internationalTraining: find("floodlit-training-ground.png"),
 };

@@ -392,3 +392,5 @@
 .membership-cancel button { margin: 6px 6px 6px 0; }
 
 .signup-reminders {display:flex;gap:12px;align-items:flex-start;line-height:1.5;margin:20px 0;font-size:14px}.signup-reminders input {width:18px!important;min-width:18px;height:18px!important;margin-top:3px;accent-color:#fff000}
+
+.portal-access-art { background:radial-gradient(ellipse at 85% 10%,#6b6d1938,transparent 55%),linear-gradient(145deg,#1c2316,#080b09); }

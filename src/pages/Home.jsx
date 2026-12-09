@@ -23,7 +23,7 @@ const images = {
   hero: findImage("Boy_running_with_football_adf") || findImage("hero.png"),
   heroDesktop: findImage("Erem action2.jpg"),
   heroMobile: findImage("User_forgetting_image_prompt_7b6430d5_2K.jpg"),
-  action: findImage("Boy_running_with_football_training"),
+  action: findImage("Erem action.jpg"),
   approachGif: findImage("itabees-approach-dribble"),
   coaching: findImage("58ff75a0"),
   introCoaching: findImage("fb924b01"),
@@ -208,7 +208,7 @@ export default function Home() {
 
         </section>
 
-        <section className="reference-intro reveal" style={{ backgroundImage: `linear-gradient(90deg, rgba(0,0,0,.58), rgba(0,0,0,.43)), url("${images.introCoaching}")` }}>
+        <section className="reference-intro reveal" style={{ background: "linear-gradient(115deg, #0c120b, #263117)" }}>
           <p className="eyebrow">MORE THAN TRAINING.</p>
           <h2>A PATHWAY FOR <span>EVERY PLAYER.</span></h2>
           <p>ItaBEES Talent Academy is a <strong>supplemental soccer development academy built on a vision that goes far beyond the game, dedicated to helping young athletes develop their skills, strengthen their understanding of the game, and prepare for opportunities beyond the field. We complement players’ existing club and recreational soccer experiences through focused technical training, tactical development, physical conditioning and professional mentorship. Our approach goes beyond improving performance on the field. We emphasize discipline, confidence, leadership, and the character needed to succeed in soccer and in life. At ItaBEES Talent Academy, every player has a place, every player has a pathway.</strong></p>
@@ -366,8 +366,7 @@ export default function Home() {
             </div>
             {images.coaching && (
               <picture>
-                <source media="(min-width: 769px)" srcSet={images.coaching} />
-                <img src={images.introCoaching} alt="Coach mentoring young football players" />
+                <img src={images.coaching} alt="Coach mentoring young football players" />
               </picture>
             )}
             <span className="image-tag">DEVELOPMENT THROUGH MENTORSHIP</span>
