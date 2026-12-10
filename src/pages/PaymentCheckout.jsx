@@ -1,3 +1,4 @@
+import { useProgramAccess } from "../components/ProgramAccessContext";
 import useMembershipClock from "../components/useMembershipClock";
 import MembershipBillingSummary from "../components/MembershipBillingSummary";
 import { groupBillingQuote } from "../data/membership";
@@ -7,6 +8,7 @@ import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-
 import { loadStripe } from "@stripe/stripe-js";
 import ArrowUpRight from "../components/ArrowUpRight";
 import { ProgramName } from "../components/ProgramPricingCard";
+import { media } from "../data/media";
 import { memberAuth } from "../services/firebase";
 import RegistrationWizard from "../components/RegistrationWizard";
 import { formTypeForProgram } from "../data/applicationForms";
@@ -40,6 +42,7 @@ function SecurePayment({ setup, kind }) {
 }
 
 export default function PaymentCheckout({ donation = false, assistance = false, privateProgram = null, defaultProgram = null }) {
+  const {audience,user:rateUser}=useProgramAccess();
   const now = useMembershipClock();
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
@@ -67,7 +70,7 @@ export default function PaymentCheckout({ donation = false, assistance = false, 
   const [setup, setSetup] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const amountCents = setup?.amountCents ?? (donation ? Math.round(donationAmount * 100) : isPrivate ? privateRates?.standardRateCents ?? 7500 : program ? isMonthly ? groupBillingQuote(program,{now}).monthlyCents : program.amountCents : 0);
+  const amountCents = setup?.amountCents ?? (donation ? Math.round(donationAmount * 100) : isPrivate ? audience==='member' ? applicationType==='mentorship' ? privateRates?.mentorshipMemberRateCents ?? 6000 : 6000 : privateRates?.standardRateCents ?? 7500 : program ? isMonthly ? groupBillingQuote(program,{now}).monthlyCents : program.amountCents : 0);
   const validAmount = Number.isSafeInteger(amountCents) && amountCents >= 200 && amountCents <= 100000000;
   const update = key => event => setFields(current => ({ ...current, [key]: event.target.type === "checkbox" ? event.target.checked : event.target.value }));
   const continuePayment = async submitted => {
@@ -105,18 +108,18 @@ export default function PaymentCheckout({ donation = false, assistance = false, 
 
   if (!donation && !program && !assistance) return <main className="checkout-missing"><p className="eyebrow">PROGRAM REGISTRATION</p><h1>Choose your program first.</h1><Link className="button button-yellow" to="/register">View programs <ArrowUpRight /></Link></main>;
   return <main className="checkout-page stripe-checkout-page"><div className="checkout-heading"><p className="eyebrow">{donation ? "SUPPORT YOUNG ATHLETES" : assistance ? "FINANCIAL ASSISTANCE" : "PROGRAM REGISTRATION"}</p><h1>{donation ? <>Complete <span>your gift.</span></> : assistance ? <>Apply for <span>financial assistance.</span></> : <>Train <span>with purpose.</span></>}</h1><p>{donation ? "Your support helps young players access training and new opportunities." : assistance ? "Submit your application directly to the academy for review. No payment is required." : "Register a player for the selected program and complete a secure payment."}</p></div><div className="checkout-grid"><div>{mentorshipPending && <p className="application-outcome" role="status">Mentorship checkout is awaiting academy confirmation of pricing. You can review the form; payment is disabled until the rate is confirmed.</p>}
-    {!setup && !donation && resumeToken ? <section className="checkout-form"><h2>Resume your saved registration</h2><p>Your registration is saved.</p>{error && <p className="form-error" role="alert">{error}</p>}<button className="button button-yellow" type="button" disabled={busy} onClick={resumePayment}>{busy ? "Preparing payment…" : "Continue to payment"}</button></section> : !setup && !donation ? <RegistrationWizard submitDisabled={mentorshipPending} program={program} onProgramChange={id => { if (id) setParams({ program: id }, { replace: true }); }} initialType={applicationType} onComplete={continuePayment} busy={busy} error={error} /> : !setup ? <form className="checkout-form" onSubmit={event => { event.preventDefault(); continuePayment(fields); }}><div className="checkout-step"><span>01</span><div><h2>{donation ? "Your details" : "Participant details"}</h2><p>Fields marked * are required.</p></div></div><div className="checkout-fields">
+    {!setup && !donation && resumeToken ? <section className="checkout-form"><h2>Resume your saved registration</h2><p>Your registration is saved.</p>{error && <p className="form-error" role="alert">{error}</p>}<button className="button button-yellow" type="button" disabled={busy} onClick={resumePayment}>{busy ? "Preparing payment…" : "Continue to payment"}</button></section> : !setup && !donation ? <RegistrationWizard currentMember={audience==='member'?'Yes':'No'} memberEmail={audience==='member'?rateUser?.email:''} submitDisabled={mentorshipPending} program={program} onProgramChange={id => { if (id) setParams({ program: id }, { replace: true }); }} initialType={applicationType} onComplete={continuePayment} busy={busy} error={error} /> : !setup ? <form className="checkout-form" onSubmit={event => { event.preventDefault(); continuePayment(fields); }}><div className="checkout-step"><span>01</span><div><h2>{donation ? "Your details" : "Participant details"}</h2><p>Fields marked * are required.</p></div></div><div className="checkout-fields">
       <label>{donation ? "Your full name" : "Parent or guardian full name"} *<input required autoComplete="name" value={fields.name} onChange={update("name")} /></label>
       {!donation && <><label>Participant full name *<input required value={fields.participantName} onChange={update("participantName")} /></label><label>Guardian name, if different<input value={fields.guardianName} onChange={update("guardianName")} /></label><label>Participant age *<input required type="number" min="5" max="25" inputMode="numeric" value={fields.age} onChange={update("age")} /></label></>}
       <label>Email address *<input required type="email" autoComplete="email" value={fields.email} onChange={update("email")} /></label><label>Phone number {donation ? "" : "*"}<input required={!donation} type="tel" autoComplete="tel" value={fields.phone} onChange={update("phone")} /></label>
       {donation && <label className="checkout-anonymous"><input type="checkbox" checked={fields.anonymous} onChange={update("anonymous")} /> Keep my name anonymous in public acknowledgements</label>}
     </div>{error && <p className="form-error" role="alert">{error}</p>}<button className="button button-yellow checkout-submit" disabled={busy || !validAmount} type="submit">{busy ? "Preparing payment…" : "Continue to secure payment"} <ArrowUpRight /></button><p className="payment-test-note">Review the amount and billing terms before paying. Monthly training renews automatically; a second child registered by the same guardian receives $10 off each month.</p></form> : setup.checkoutUrl ? <form className="checkout-form" onSubmit={event=>{event.preventDefault();window.location.assign(setup.checkoutUrl);}}><h2>Review and pay</h2><MembershipBillingSummary billing={setup.billing} /><label className="registration-check"><input type="checkbox" required /><span>I authorize the recurring charges shown above and agree to the cancellation and registration fee policies.</span></label><button className="button button-yellow" type="submit">Pay {formatCheckoutAmount(setup.amountCents)} securely with Stripe <ArrowUpRight /></button></form> : <Elements stripe={getStripe(setup.publishableKey)} options={{ clientSecret: setup.clientSecret, appearance: { theme: "stripe", variables: { colorPrimary: "#080808", colorText: "#080808", borderRadius: "10px" } } }}><SecurePayment setup={setup} kind={kind} /></Elements>}
   </div>{applicationType !== "financial-assistance" && <aside className={`checkout-summary${donation ? "" : " checkout-summary--program"}`}>
-
+    {!donation && <img className="application-sidebar-image" src={media.training} alt="ItaBEES player development" />}
     <p className="eyebrow">{donation ? "YOUR DONATION" : "SELECTED PROGRAM"}</p>
     {donation ? <h2>Support the next generation</h2> : <ProgramName name={program.name} as="h2" />}
     {!donation && <p className="checkout-summary-price"><strong>{formatCheckoutAmount(setup?.billing?.monthlyCents ?? amountCents)}</strong><small>{program.duration === "Monthly" ? "/ month per player" : "/ session"}</small></p>}
-    {isPrivate && !setup && <p>Standard rate shown. Any member discount is applied only after verifying this player’s active membership.</p>}
+    {isPrivate && !setup && <p>{audience==='member'?'Member rate shown. This player’s eligibility is verified again before payment.':'Standard rate shown. Sign in with an active membership to view eligible member rates.'}</p>}
     {setup?.sessionLabel && <p><strong>{setup.sessionLabel}</strong></p>}
     {setup?.memberDiscountCents > 0 && <><p>Standard rate: {formatCheckoutAmount(setup.standardAmountCents)}</p><p>Verified member discount: −{formatCheckoutAmount(setup.memberDiscountCents)}</p></>}
     <p>{donation ? "Help young athletes train, grow and access opportunities beyond the field." : program.description}</p>

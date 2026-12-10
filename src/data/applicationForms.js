@@ -29,7 +29,7 @@ export function formTypeForProgram(program) {
 export const initialApplication = {
   playerFirstName: '', playerLastName: '', birthDate: '', gender: '', club: '', playingLevel: '', positions: [], goals: '', existingParticipant: '', comments: '',
   guardianFirstName: '', guardianLastName: '', email: '', secondaryEmail: '', phone: '', secondaryPhone: '', address: '', city: '', state: '', zip: '',
-  jerseySize: '', financialAssistance: '', financialNeed: '', assistanceType: '', trainingFocus: [], preferredSchedule: '', sessionFrequency: '', currentMember: '', mentorshipFocus: [], mentorshipGoals: '', meetingFormat: '', campId: '', trip: '', guardianTravel: '', waiverAccepted: false, photoPermission: false,
+  jerseySize: '', financialAssistance: '', financialNeed: '', assistanceType: '', trainingFocus: [], preferredSchedule: '', sessionFrequency: '', currentMember: '', mentorshipFocus: [], mentorshipGoals: '', meetingFormat: '', campId: '', trip: '', guardianTravel: '', waiverAccepted: false, photoPermission: '',
 };
 
 export const TRAVEL_LEVELS = ['Recreational', 'School', 'Competitive club or academy', 'Other'];

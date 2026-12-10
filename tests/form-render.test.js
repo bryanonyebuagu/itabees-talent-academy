@@ -14,10 +14,10 @@ test('all five program forms share the required player/parent structure and show
     for (const type of types) {
       const html = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Wizard, { initialType:type })));
       for (const field of ['playerFirstName','playerLastName','birthDate','gender','club','playingLevel','positions','goals','comments']) assert.ok(html.includes(`name="${field}"`), `${type}: ${field}`);
-      assert.equal(html.includes('name="currentMember"'),['private-training','mentorship'].includes(type));
+      assert.equal(html.includes('name="currentMember"'),false);
       assert.ok(!html.includes('School name')); assert.ok(!html.includes('Soccer Background'));
       const details = renderToStaticMarkup(createElement(ProgramFields, { type, values:initialApplication, update:() => () => {} }));
-      assert.equal(html.includes('name="financialAssistance"'), ['group-session','supplemental-training','camps-clinics'].includes(type));
+      assert.equal(html.includes('name="financialAssistance"'), ['supplemental-training','camps-clinics'].includes(type));
       assert.equal(details.includes('name="jerseySize"'),false);
       assert.equal(details.includes('name="financialAssistance"'),false);
       assert.equal(html.includes('name="jerseySize"'), ['group-session','supplemental-training','camps-clinics'].includes(type));
@@ -52,7 +52,7 @@ test('all five program forms share the required player/parent structure and show
     assert.ok(!listing.includes('sibling-offer-card'));
     assert.ok(!listing.includes('Do you need financial assistance?'));
     assert.ok(listing.includes('Register one child and save $10 per month for each additional sibling in group training.'));
-    assert.ok(listing.includes('Members (pending confirmation)'));
+    assert.ok(listing.includes('Members'));
     const { default: Header } = await server.ssrLoadModule('/src/components/Header.jsx');
     const navigation = renderToStaticMarkup(createElement(MemoryRouter,null,createElement(Header)));
     assert.ok(navigation.includes('Already registered for a program,'));assert.ok(navigation.includes('Register for a program'));

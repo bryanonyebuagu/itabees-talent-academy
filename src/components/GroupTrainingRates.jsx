@@ -1,4 +1,5 @@
-import { MemberDiscountNotice } from './MembershipBenefits';
+import { useProgramAccess } from './ProgramAccessContext';
+import { FoundingOffer, MemberDiscountNotice } from './MembershipBenefits';
 import { Link } from 'react-router-dom';
 import ArrowUpRight from './ArrowUpRight';
 import { ProgramName } from './ProgramPricingCard';
@@ -7,15 +8,16 @@ import { CHECKOUT_PROGRAMS, formatCheckoutAmount } from '../data/checkoutProgram
 import { groupBillingQuote } from '../data/membership';
 
 export default function GroupTrainingRates({ family, showMemberNotice = true, showProgramName = false }) {
+  const {audience}=useProgramAccess();
   const now = useMembershipClock();
   const plans = CHECKOUT_PROGRAMS.filter(program => program.family === family && program.duration === 'Monthly');
   return <section className="group-training-rates" aria-label="Group training rates">
     {showProgramName && <ProgramName name={family === 'elite' ? 'Elite Group Training' : 'Recreational Group Training'} as="h2" />}
     <p className="eyebrow">GROUP TRAINING RATES</p>
-    {showMemberNotice && <MemberDiscountNotice />}
+    {showMemberNotice && <><MemberDiscountNotice /><FoundingOffer /></>}
     <ProgramName name="Choose your weekly training frequency" as="h2" />
     <p>Select a monthly membership below to continue to the player application.</p>
-    <div className="registration-program-grid training-rate-grid">
+    <div className={`registration-program-grid training-rate-grid${audience==='member'?' member-rate-grid':''}`}>
       {plans.map(program => {
         const quote = groupBillingQuote(program, { now });
         return <article className="program-pricing-card" key={program.id}>
@@ -30,12 +32,12 @@ export default function GroupTrainingRates({ family, showMemberNotice = true, sh
           <Link className="button button-yellow program-pricing-action" to={`/checkout?program=${program.id}`}>Choose {program.daysPerWeek} {program.daysPerWeek === 1 ? 'session' : 'sessions'} <ArrowUpRight /></Link>
         </article>;
       })}
-      <article className="program-pricing-card nonmember-session-card">
+      {audience !== 'member' && <article className="program-pricing-card nonmember-session-card">
         <p className="eyebrow">NON-MEMBER RATE</p>
         <ProgramName name="Single training session" />
         <div className="program-pricing-main"><p className="program-pricing-amount"><strong>{formatCheckoutAmount(family === 'elite' ? 3500 : 2500)}</strong><small>/ session</small></p><p className="program-pricing-description">{family === 'elite' ? 'Elite' : 'Recreational'} group training for non-members.</p><p className="program-pricing-detail">One-time payment. No monthly subscription or training kit fee.</p></div>
         <Link className="button button-yellow program-pricing-action" to={`/checkout?program=${family}-single-session`}>Choose a single session <ArrowUpRight /></Link>
-      </article>
+      </article>}
     </div>
   </section>;
 }

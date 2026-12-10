@@ -1,3 +1,4 @@
+import memberRates from '../api/portal/member-rates.js';
 import profile from '../api/portal/profile.js';
 import unsubscribe from '../api/portal/unsubscribe.js';
 import { sendProgramReminders } from '../api/_lib/program-reminders.js';
@@ -16,6 +17,7 @@ import setupLogin from '../api/portal/setup-login.js';
 import support from '../api/portal/support.js';
 
 const routes = new Map([
+  ['/api/portal/member-rates',memberRates],
   ['/api/portal/profile',profile],['/api/portal/unsubscribe',unsubscribe],
   ['/api/assistance',assistance],['/api/applications',assistance],['/api/newsletter',newsletter],
   ['/api/payments/create',createPayment],['/api/payments/status',paymentStatus],['/api/payments/webhook',webhook],

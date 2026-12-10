@@ -1,3 +1,4 @@
+import { ProgramAccessGate, ProgramAccessProvider } from "./components/ProgramAccess";
 import ProgramDetail from "./pages/ProgramDetail";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import SiteLayout from "./components/SiteLayout";
@@ -28,7 +29,7 @@ import { LiveOverview, LivePortalLayout, LiveRegistrations, LiveSupport, LiveAss
 import NavigationLoader from "./components/NavigationLoader";
 
 export default function App() {
-  return <BrowserRouter><NavigationLoader /><ToastProvider><Routes>
+  return <BrowserRouter><NavigationLoader /><ToastProvider><ProgramAccessProvider><Routes>
     <Route path="admin/login" element={<AccessPage kind="admin" />} />
     <Route path="signup" element={<AccessPage kind="signup" />} />
     <Route path="login" element={<AccessPage kind="member" />} />
@@ -62,9 +63,9 @@ export default function App() {
     <Route path="contact" element={<Contact />} />
     <Route path="financial-assistance" element={<PaymentCheckout assistance />} />
     <Route path="financial-assistance/requested" element={<AssistanceConfirmation />} />
-    <Route path="register" element={<Register />} />
-    <Route path="apply/:type" element={<ProgramApplication />} />
-    <Route path="checkout" element={<PaymentCheckout />} />
+    <Route path="register" element={<ProgramAccessGate><Register /></ProgramAccessGate>} />
+    <Route path="apply/:type" element={<ProgramAccessGate><ProgramApplication /></ProgramAccessGate>} />
+    <Route path="checkout" element={<ProgramAccessGate><PaymentCheckout /></ProgramAccessGate>} />
     <Route path="payment/confirmation" element={<PaymentConfirmation />} />
     <Route path="programs" element={<Programs />} />
     <Route path="programs/:slug" element={<ProgramDetail />} />
@@ -84,5 +85,5 @@ export default function App() {
     <Route path="thank-you-page" element={<Navigate to="/thank-you" replace />} />
     <Route path="thank-you-page-2" element={<Navigate to="/thank-you" replace />} />
     <Route path="*" element={<Navigate to="/" replace />} />
-  </Route></Routes></ToastProvider></BrowserRouter>;
+  </Route></Routes></ProgramAccessProvider></ToastProvider></BrowserRouter>;
 }
