@@ -3190,3 +3190,13 @@ input::placeholder,textarea::placeholder { opacity:1; }
  .header-actions .header-account { display:none; }
  .navigation .mobile-account { display:block; }
 }
+
+.navigation > a.nav-programs-link:not(.nav-cta) { color:var(--lemon); }
+.navigation > a.nav-programs-link:not(.nav-cta):hover,
+.navigation > a.nav-programs-link:not(.nav-cta):focus-visible { color:#fff; }
+.navigation > a.nav-programs-link:not(.nav-cta)::after { height:5px; background:var(--lemon); }
+.navigation > a.nav-programs-link:not(.nav-cta):focus-visible::after { right:0; }
+@media(max-width:1100px) {
+ .navigation > a.nav-programs-link:not(.nav-cta):hover::after,
+ .navigation > a.nav-programs-link:not(.nav-cta):focus-visible::after { display:block; bottom:7px; width:78px; }
+}
