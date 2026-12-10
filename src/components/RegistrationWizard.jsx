@@ -1,7 +1,8 @@
+import { programLoginPath } from "../data/registrationNavigation";
 import MembershipBillingSummary from "./MembershipBillingSummary";
 import { groupBillingQuote } from "../data/membership";
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import ApplicationProgress from './ApplicationProgress';
 import { ProgramName } from './ProgramPricingCard';
 import ArrowUpRight from './ArrowUpRight';
@@ -44,6 +45,7 @@ export function ProgramFields({ type, values, update }) {
 }
 
 export default function RegistrationWizard({ onComplete, busy, error, initialType = 'supplemental-training', program, onProgramChange, submitDisabled = false, currentMember = 'No', memberEmail = '' }) {
+  const location=useLocation();
   const type = Object.hasOwn(FORM_TYPES, initialType) ? initialType : 'supplemental-training';
   const [step, setStep] = useState(0), [values, setValues] = useState(() => ({ ...initialApplication, currentMember, email:memberEmail, frequency: program?.daysPerWeek ? String(program.daysPerWeek) : '' })), [validation, setValidation] = useState('');
   const needsAssistance = type === 'financial-assistance' || values.financialAssistance === 'Yes';
@@ -73,7 +75,7 @@ export default function RegistrationWizard({ onComplete, busy, error, initialTyp
     <ApplicationProgress steps={steps} current={step} onBack={index => { setStep(index); setValidation(''); }} />
     <ProgramName name={steps[step]} as="h2" /><p>Complete one form per player. Fields marked {mark} are required.</p>
     {step === 0 && <>
-      <TextField {...props} name="email" label="Parent/guardian email" type="email" required autoComplete="email" /><p>Returning family? <Link to="/login" target="_blank" rel="noopener noreferrer">Sign in to add another player</Link></p>
+      <TextField {...props} name="email" label="Parent/guardian email" type="email" required autoComplete="email" /><p>Returning family? <Link to={programLoginPath(location)} target="_blank" rel="noopener noreferrer">Sign in to add another player</Link></p>
       <div className="checkout-fields">
         <TextField {...props} name="playerFirstName" label="Player first name" required /><TextField {...props} name="playerLastName" label="Player last name" required />
         <TextField {...props} name="birthDate" label="Date of birth" type="date" required /><Choices {...props} name="gender" label="Gender" options={['Boy','Girl']} gender />

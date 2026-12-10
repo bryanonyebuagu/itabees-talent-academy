@@ -1,3 +1,4 @@
+import { programLoginPath } from "../data/registrationNavigation";
 import { programDetails } from "../data/programDetails";
 import { useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
@@ -16,7 +17,8 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [activeGroup, setActiveGroup] = useState(null);
   const [registerOpen, setRegisterOpen] = useState(false);
-  const { pathname } = useLocation();
+  const location=useLocation();
+  const { pathname } = location;
   const isDesktop = () => window.matchMedia("(min-width: 1101px)").matches;
   const closeMenu = () => { setOpen(false); setActiveGroup(null); setRegisterOpen(false); };
   return <header className="site-header">
@@ -29,7 +31,7 @@ export default function Header() {
         <button className="nav-register-trigger" type="button" aria-expanded={registerOpen} aria-controls="nav-register-popover" onClick={() => { setActiveGroup(null); setRegisterOpen(current => !current); }}>Login<span className="nav-group-chevron" aria-hidden="true" /></button>
         <div className="nav-register-popover" id="nav-register-popover" aria-label="Account options">
           <p className="nav-account-copy">Already registered for a program,</p>
-          <Link className="button button-yellow nav-account-login" to="/login" onClick={closeMenu}>Login <ArrowUpRight /></Link>
+          <Link className="button button-yellow nav-account-login" to={programLoginPath(location)} onClick={closeMenu}>Login <ArrowUpRight /></Link>
           <div className="nav-account-new"><p>Not yet a user?</p><Link to="/signup" onClick={closeMenu}>Create your ItaBEES account <ArrowUpRight /></Link></div>
           <Link to="/admin/login" onClick={closeMenu}>Login as admin <ArrowUpRight /></Link>
         </div>

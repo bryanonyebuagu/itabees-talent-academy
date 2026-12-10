@@ -17,7 +17,7 @@ export default function Programs() {
       <MemberDiscountNotice />
       {programDetails.map((program) => <article className="program-feature" key={program.slug}>
         <div className="program-feature-copy"><ProgramName name={program.name}/><p>{program.paragraphs[0]}</p><Link className="button button-yellow" to={`/programs/${program.slug}`}>Explore program <ArrowUpRight /></Link></div>
-        <div className="program-feature-image"><img src={program.slug.startsWith("international") ? media.internationalHomeDesktop : photo({ "individual-training": "IMG_7396 (1).jpg", "camps-and-clinics": "IMG_7398 (1).jpg", "one-on-one-mentorship": "IMG_7402 (1).jpg" }[program.slug] || "IMG_7400.jpg")} alt={program.name} loading="lazy" /></div>
+        <div className="program-feature-image"><img src={program.slug === "recreational-group-training" ? media.recreationalPractice : program.slug.startsWith("international") ? media.internationalHomeDesktop : photo({ "individual-training": "IMG_7396 (1).jpg", "camps-and-clinics": "IMG_7398 (1).jpg", "one-on-one-mentorship": "IMG_7402 (1).jpg" }[program.slug] || "IMG_7400.jpg")} alt={program.slug === "recreational-group-training" ? "Young players practicing together during an ItaBEES recreational soccer session" : program.name} loading="lazy" /></div>
       </article>)}
     </section>
     <ContentSection eyebrow="BOOK ONLINE" title={<>Training with <span className="editorial-accent">purpose.</span></>}><p>Explore our training programs and choose the right enrollment or interest form.</p><ActionLink to="/register" black>Choose a program</ActionLink></ContentSection>

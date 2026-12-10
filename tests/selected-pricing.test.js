@@ -82,3 +82,11 @@ test('non-member group sessions charge exactly the server session price without 
     assert.equal(registration.duration,'Per session');assert.equal(registration.billing,undefined);
   }
 });
+
+test('one child cannot use a sibling’s member price even under the same guardian account',async()=>{
+ for(const change of [{playerFirstName:'Another'},{birthDate:'2016-01-01'}]){
+  const {handler,calls}=harness({member:true});const response=responseFixture();
+  await handler({method:'POST',headers:{authorization:'Bearer test'},body:applicationFixture({...change,kind:'program',applicationType:'private-training',programId:'private-training-member',currentMember:'Yes',trainingFocus:['Dribbling'],sessionFrequency:'Weekly'})},response);
+  assert.equal(response.code,403);assert.equal(calls.length,0);
+ }
+});
