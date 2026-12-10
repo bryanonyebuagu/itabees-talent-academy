@@ -1,4 +1,6 @@
 const drawings = {
+  discount: <><path d="M3 3h8l10 10-8 8L3 11V3Z"/><circle cx="7.5" cy="7.5" r="1"/><path d="m10 15 5-5"/></>,
+  history: <><path d="M3 11a9 9 0 1 1 2.6 7.3M3 5v6h6"/><path d="M12 7v5l3 2"/></>,
   dashboard: <><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></>,
   enquiries: <><path d="M4 5h16v11H7l-3 3V5Z"/><path d="M8 9h8M8 12h5"/></>,
   players: <><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 5a3 3 0 0 1 0 6M17 15a5 5 0 0 1 4 5"/></>,

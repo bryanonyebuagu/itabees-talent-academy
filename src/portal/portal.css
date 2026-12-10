@@ -439,3 +439,58 @@
 .portal-member-application { min-width:0; }
 .portal-member-application .checkout-page { padding:24px; }
 @media(max-width:650px) { .portal-member-application .checkout-page { padding:16px 0; } }
+
+.schedule-editor { display:grid; gap:16px; }
+.schedule-editor label { display:grid; gap:7px; font-size:12px; font-weight:700; }
+.schedule-editor input,.schedule-editor select,.schedule-editor textarea { width:100%; min-width:0; min-height:42px; padding:10px; border:1px solid var(--p-border); border-radius:8px; background:var(--p-card-2); color:var(--p-text); }
+.schedule-editor-session { min-width:0; margin:0; padding:18px; border:1px solid var(--p-border); border-radius:12px; }
+.schedule-editor-session legend { padding:0 7px; font-size:13px; font-weight:800; }
+.schedule-editor-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:14px; }
+.schedule-editor-actions { display:flex; flex-wrap:wrap; gap:10px; }
+@media(max-width:650px) { schedule-editor-grid { grid-template-columns:1fr; }.schedule-editor-actions .portal-button { flex:1 1 180px; } }
+
+.notebook-timetable { min-width:0; color:var(--p-text); }
+.notebook-next { display:flex; align-items:center; gap:13px; padding:16px; margin-bottom:20px; border:1px solid var(--p-border); border-radius:12px; background:var(--p-soft); }
+.notebook-next-icon { display:grid; place-items:center; flex:none; width:44px; height:44px; border-radius:11px; background:var(--p-accent); color:#111; }
+.notebook-kicker { display:block; margin-bottom:6px; font-size:9px; font-weight:800; letter-spacing:.09em; color:var(--p-muted); }
+.notebook-next strong { display:block; font-size:14px; }
+.notebook-next p { margin:6px 0 0; font-size:11px; color:var(--p-muted); line-height:1.6; }
+.notebook-toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-bottom:16px; }
+.notebook-toolbar h3 { margin:0; font-size:15px; color:var(--p-text); }
+.notebook-controls,.notebook-week-buttons { display:flex; align-items:center; gap:7px; }
+.notebook-view { display:flex; padding:3px; gap:3px; border-radius:8px; border:1px solid var(--p-border); background:var(--p-card-2); }
+.notebook-view button { border:0; border-radius:5px; background:transparent; color:var(--p-muted); padding:8px 10px; font-size:11px; font-weight:700; }
+.notebook-view button[aria-pressed="true"] { background:var(--p-accent); color:#111; }
+.notebook-filter { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px; }
+.notebook-filter label { display:flex; flex-wrap:wrap; gap:9px; align-items:center; font-size:11px; color:var(--p-muted); }
+.notebook-filter select { max-width:100%; padding:8px; border:1px solid var(--p-border); border-radius:7px; background:var(--p-card); color:var(--p-text); font-size:11px; }
+.notebook-filter > span { display:inline-flex; gap:5px; align-items:center; font-size:10px; color:var(--p-muted); }
+.notebook-week { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); overflow:hidden; border:1px solid var(--p-border); border-radius:12px; background:var(--p-card-2); }
+.notebook-day { min-width:0; border-right:1px solid var(--p-border); }
+.notebook-day:last-child { border-right:0; }
+.notebook-day > header { min-height:84px; padding:13px 10px; border-bottom:1px solid var(--p-border); }
+.notebook-day > header > span { display:block; font-size:10px; font-weight:700; color:var(--p-muted); }
+.notebook-day > header > strong { display:inline-block; margin-top:7px; font-size:21px; font-weight:700; }
+.notebook-day > header > small { display:block; margin-top:4px; font-size:9px; font-weight:800; }
+.notebook-day.is-today > header { background:var(--p-accent); color:#111; }
+.notebook-day.is-today > header > span { color:#333; }
+.notebook-day-sessions { min-height:220px; padding:7px; background-image:repeating-linear-gradient(transparent,transparent 31px,var(--p-border) 32px); }
+.notebook-day-sessions article { padding:10px 8px; margin-bottom:9px; border:1px solid var(--p-border); border-left:3px solid var(--p-accent); border-radius:8px; background:var(--p-card); overflow-wrap:anywhere; box-shadow:0 3px 8px #00000008; }
+.notebook-day-sessions article > span { display:block; color:var(--p-muted); font-size:9px; line-height:1.6; }
+.notebook-day-sessions article strong { display:block; margin-top:7px; font-size:10px; line-height:1.5; }
+.notebook-day-sessions article small { display:block; margin-top:5px; font-size:9px; color:var(--p-muted); }
+.notebook-day-sessions article p { display:flex; gap:4px; align-items:flex-start; margin:8px 0 0; font-size:9px; color:var(--p-muted); line-height:1.5; }
+.notebook-mobile-agenda { display:none; }
+.notebook-agenda { display:grid; gap:12px; }
+.notebook-agenda-row { display:grid; grid-template-columns:145px minmax(0,1fr); gap:18px; padding:17px; border:1px solid var(--p-border); border-left:3px solid var(--p-accent); border-radius:11px; background:var(--p-card-2); }
+.notebook-agenda-row time { font-size:12px; font-weight:700; line-height:1.6; }
+.notebook-program { font-size:10px; color:var(--p-muted); }
+.notebook-agenda-row h3 { font-size:14px; margin:6px 0 10px; }
+.notebook-agenda-row p { display:flex; gap:7px; align-items:flex-start; color:var(--p-muted); font-size:12px; line-height:1.6; margin:6px 0; }
+.notebook-no-sessions { padding:20px; font-size:13px; color:var(--p-muted); text-align:center; }
+@media(max-width:1200px) { .notebook-week { grid-template-columns:repeat(7,minmax(100px,1fr)); overflow-x:auto; }.notebook-day { min-height:300px; } }
+@media(max-width:650px) { .notebook-toolbar { flex-direction:column; align-items:stretch; }.notebook-controls { justify-content:space-between; }.notebook-week { display:none; }.notebook-mobile-agenda { display:block; }.notebook-agenda-row { grid-template-columns:1fr; gap:10px; }.notebook-filter label,.notebook-filter select { width:100%; }.notebook-next { align-items:flex-start; } }
+
+.schedule-editor textarea { resize:vertical; min-height:86px; line-height:1.5; }
+.portal .schedule-draft-button { background:#b42318; border-color:#b42318; color:#fff; }
+.portal .schedule-draft-button:hover { background:#912018; border-color:#912018; }

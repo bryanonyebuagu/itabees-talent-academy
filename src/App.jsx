@@ -1,3 +1,4 @@
+import LiveSchedules from "./portal/LiveSchedules";
 import Register from "./pages/Register";
 import { ProgramAccessGate, ProgramAccessProvider } from "./components/ProgramAccess";
 import ProgramDetail from "./pages/ProgramDetail";
@@ -41,6 +42,7 @@ export default function App() {
       <Route path="applications" element={<LiveApplications />} />
       <Route path="players" element={<LiveRegistrations />} />
       <Route path="rates" element={<LiveRates />} />
+      <Route path="timetable" element={<LiveSchedules />} />
       <Route path="support" element={<LiveSupport />} />
       <Route path="*" element={<Navigate to="/admin" replace />} />
     </Route>
@@ -48,6 +50,7 @@ export default function App() {
       <Route index element={<LiveOverview />} />
       <Route path="my-programmes" element={<LiveRegistrations />} />
       <Route path="past-programs" element={<LivePastPrograms />} />
+      <Route path="schedule" element={<LiveSchedules />} />
       <Route path="member-rates" element={<LiveRates />} />
       <Route path="apply/:type" element={<MemberRegistration><ProgramApplication /></MemberRegistration>} />
       <Route path="checkout" element={<MemberRegistration><PaymentCheckout /></MemberRegistration>} />

@@ -5,10 +5,10 @@
 .itabees-toast-icon { flex:none; display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:color-mix(in srgb,var(--toast-color) 12%,white); color:var(--toast-color); animation:itabees-toast-icon .45s .12s both; }
 .itabees-toast-copy { flex:1; min-width:0; }.itabees-toast-copy strong { display:block; font:700 14px 'Space Grotesk',Arial,sans-serif; }.itabees-toast-copy p { margin:4px 0 0; color:#59645d; font:400 12px/1.45 'Inter',Arial,sans-serif; overflow-wrap:anywhere; }
 .itabees-toast > button { flex:none; display:grid; place-items:center; width:24px; height:24px; padding:0; border:0; background:transparent; color:#747d76; cursor:pointer; }.itabees-toast > button:hover { color:#111; }
-.itabees-toast-progress { position:absolute; left:0; bottom:0; height:3px; width:100%; background:var(--toast-color); transform-origin:left; animation:itabees-toast-countdown 4s linear forwards; }
+.itabees-toast-progress { position:absolute; left:0; bottom:0; height:3px; width:100%; background:var(--toast-color); transform-origin:left; animation:itabees-toast-countdown var(--toast-duration,4000ms) linear forwards; }
 @keyframes itabees-toast-in { from { opacity:0; transform:translate(20px,-16px) scale(.94); } to { opacity:1; transform:none; } }
 @keyframes itabees-toast-out { to { opacity:0; transform:translateY(-12px) scale(.98); } }
 @keyframes itabees-toast-icon { from { opacity:0; transform:scale(.45) rotate(-25deg); } to { opacity:1; transform:scale(1) rotate(0); } }
 @keyframes itabees-toast-countdown { from { transform:scaleX(1); } to { transform:scaleX(0); } }
 @media(max-width:650px) { .itabees-toast-stack { top:12px; right:12px; left:12px; width:auto; }.itabees-toast { padding:14px 14px 18px; } }
-@media(prefers-reduced-motion:reduce) { .itabees-toast,.itabees-toast.is-leaving,.itabees-toast-icon { animation:none; }.itabees-toast-progress { animation:none; transform:none; transition:width 4s linear; width:0; } }
+@media(prefers-reduced-motion:reduce) { .itabees-toast,.itabees-toast.is-leaving,.itabees-toast-icon { animation:none; }.itabees-toast-progress { animation:none; transform:none; transition:width var(--toast-duration,4000ms) linear; width:0; } }

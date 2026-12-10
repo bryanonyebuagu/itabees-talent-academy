@@ -3200,3 +3200,12 @@ input::placeholder,textarea::placeholder { opacity:1; }
  .navigation > a.nav-programs-link:not(.nav-cta):hover::after,
  .navigation > a.nav-programs-link:not(.nav-cta):focus-visible::after { display:block; bottom:7px; width:78px; }
 }
+
+.nav-register .nav-register-trigger { padding:11px 17px; border:1px solid var(--lemon); border-radius:999px; background:transparent; color:var(--lemon); font-weight:800; }
+.nav-register .nav-register-trigger:hover,.nav-register .nav-register-trigger:focus-visible { background:#fff; border-color:#fff; color:#080808; transform:none; text-shadow:none; }
+@media(max-width:1100px) { .navigation .mobile-account .nav-register-trigger { margin:12px 0; width:100%; padding:14px 17px; border:1px solid var(--lemon); } }
+
+.program-feature-applications { grid-column:1/-1; min-width:0; width:100%; }
+.program-feature-applications .group-training-rates { margin:0; padding:0; max-width:none; }
+.program-feature-applications .registration-program-grid { margin-top:22px; }
+.program-feature-applications > .eyebrow { margin-bottom:12px; }

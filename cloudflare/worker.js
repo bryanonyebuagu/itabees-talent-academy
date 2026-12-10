@@ -1,3 +1,4 @@
+import schedules from '../api/portal/schedules.js';
 import memberRates from '../api/portal/member-rates.js';
 import profile from '../api/portal/profile.js';
 import unsubscribe from '../api/portal/unsubscribe.js';
@@ -17,6 +18,7 @@ import setupLogin from '../api/portal/setup-login.js';
 import support from '../api/portal/support.js';
 
 const routes = new Map([
+  ['/api/portal/schedules',schedules],
   ['/api/portal/member-rates',memberRates],
   ['/api/portal/profile',profile],['/api/portal/unsubscribe',unsubscribe],
   ['/api/assistance',assistance],['/api/applications',assistance],['/api/newsletter',newsletter],
