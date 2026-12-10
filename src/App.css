@@ -3209,3 +3209,5 @@ input::placeholder,textarea::placeholder { opacity:1; }
 .program-feature-applications .group-training-rates { margin:0; padding:0; max-width:none; }
 .program-feature-applications .registration-program-grid { margin-top:22px; }
 .program-feature-applications > .eyebrow { margin-bottom:12px; }
+
+.application-optional,.registration-wizard .application-optional { color:inherit; opacity:.55; font-weight:400; }
