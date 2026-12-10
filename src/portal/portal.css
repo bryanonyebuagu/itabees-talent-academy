@@ -397,3 +397,14 @@
 .account-home-logo img { display:block; width:116px; height:116px; object-fit:contain; transition:transform .2s ease; }
 .account-home-logo:hover,.account-home-logo:focus-visible { color:#ffe600; }
 .account-home-logo:hover img,.account-home-logo:focus-visible img { transform:scale(1.04); }
+
+.portal-rates-catalog { width:100%; min-width:0; }
+.portal-rates-catalog .dashboard-program-rates { padding:clamp(20px,3vw,36px); border-radius:18px; color:#111; }
+.portal-rates-catalog .registration-program-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.portal-rates-catalog .registration-program-grid .button { display:inline-flex; justify-content:space-between; align-items:center; gap:12px; width:100%; min-height:48px; padding:16px 20px; background:#ffe600; color:#080808; border-radius:10px; font-weight:800; text-decoration:none; }
+.portal-rates-catalog .registration-program-grid .button:hover { background:#fff; }
+.portal-rates-catalog .registration-program-grid .button svg { width:20px; height:20px; flex:none; }
+.portal-rates-catalog .registration-program-grid .program-pricing-title { font-size:clamp(26px,3vw,40px); }
+.portal-rates-catalog .registration-program-grid .program-pricing-amount strong { font-size:clamp(46px,5vw,66px); }
+@media(max-width:1100px) { .portal-rates-catalog .registration-program-grid { grid-template-columns:1fr; } }
+@media(max-width:650px) { .portal-rates-catalog .dashboard-program-rates { padding:20px 14px; }.portal-rates-catalog .registration-program-grid .program-pricing-card { padding:22px; }.portal-rates-catalog .registration-programs > h2 { font-size:42px; } }

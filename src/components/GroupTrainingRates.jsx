@@ -1,4 +1,3 @@
-import { useProgramAccess } from './ProgramAccessContext';
 import { FoundingOffer, MemberDiscountNotice } from './MembershipBenefits';
 import { Link } from 'react-router-dom';
 import ArrowUpRight from './ArrowUpRight';
@@ -7,8 +6,7 @@ import useMembershipClock from './useMembershipClock';
 import { CHECKOUT_PROGRAMS, formatCheckoutAmount } from '../data/checkoutPrograms';
 import { groupBillingQuote } from '../data/membership';
 
-export default function GroupTrainingRates({ family, showMemberNotice = true, showProgramName = false }) {
-  const {audience}=useProgramAccess();
+export default function GroupTrainingRates({ family, showMemberNotice = true, showProgramName = false, audience = "standard" }) {
   const now = useMembershipClock();
   const plans = CHECKOUT_PROGRAMS.filter(program => program.family === family && program.duration === 'Monthly');
   return <section className="group-training-rates" aria-label="Group training rates">

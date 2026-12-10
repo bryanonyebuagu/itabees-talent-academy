@@ -1,7 +1,7 @@
 import { MemberDiscountNotice } from "../components/MembershipBenefits";
 import { programDetails } from "../data/programDetails";
 import { ProgramName } from "../components/ProgramPricingCard";
-import { ActionLink, ContentSection, PageHero } from "../components/PageParts";
+import { PageHero } from "../components/PageParts";
 import { media } from "../data/media";
 import { Link } from "react-router-dom";
 import ArrowUpRight from "../components/ArrowUpRight";
@@ -20,6 +20,5 @@ export default function Programs() {
         <div className="program-feature-image"><img src={program.slug === "recreational-group-training" ? media.galleryCoaching : program.slug.startsWith("international") ? media.internationalHomeDesktop : photo({ "individual-training": "IMG_7396 (1).jpg", "camps-and-clinics": "IMG_7398 (1).jpg", "one-on-one-mentorship": "IMG_7402 (1).jpg" }[program.slug] || "IMG_7400.jpg")} alt={program.slug === "recreational-group-training" ? "Coach and young players training together near the goal at an ItaBEES recreational soccer session" : program.name} loading="lazy" /></div>
       </article>)}
     </section>
-    <ContentSection eyebrow="BOOK ONLINE" title={<>Training with <span className="editorial-accent">purpose.</span></>}><p>Explore our training programs and choose the right enrollment or interest form.</p><ActionLink to="/register" black>Choose a program</ActionLink></ContentSection>
   </main>;
 }

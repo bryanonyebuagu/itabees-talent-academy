@@ -1,10 +1,8 @@
-import { useProgramAccess } from './ProgramAccessContext';
 import { useEffect, useState } from 'react';
 import ProgramPricingCard from './ProgramPricingCard';
 import { CHECKOUT_PROGRAMS } from '../data/checkoutPrograms';
 
-export default function SessionProgramCard({ type }) {
-  const {audience}=useProgramAccess();
+export default function SessionProgramCard({ type, audience = "standard" }) {
   const [rates,setRates]=useState(null);
   useEffect(()=>{let active=true;fetch('/api/payments/create?action=pricing',{cache:'no-store'}).then(response=>response.ok?response.json():null).then(data=>{if(active)setRates(data);}).catch(()=>{});return()=>{active=false;};},[]);
   const mentorship=type==='mentorship';

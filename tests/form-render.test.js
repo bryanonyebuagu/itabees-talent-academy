@@ -17,7 +17,7 @@ test('all five program forms share the required player/parent structure and show
       assert.equal(html.includes('name="currentMember"'),false);
       assert.ok(!html.includes('School name')); assert.ok(!html.includes('Soccer Background'));
       const details = renderToStaticMarkup(createElement(ProgramFields, { type, values:initialApplication, update:() => () => {} }));
-      assert.equal(html.includes('name="financialAssistance"'), ['supplemental-training','camps-clinics'].includes(type));
+      assert.equal(html.includes('name="financialAssistance"'), type === 'camps-clinics');
       assert.equal(details.includes('name="jerseySize"'),false);
       assert.equal(details.includes('name="financialAssistance"'),false);
       assert.equal(html.includes('name="jerseySize"'), ['group-session','supplemental-training','camps-clinics'].includes(type));
@@ -35,8 +35,8 @@ test('all five program forms share the required player/parent structure and show
       assert.ok(frequency.includes('How many days per week would you like to train?'));
       for(const amount of amounts)assert.ok(frequency.includes(`$${amount}/month`));
     }
-    const { default: Register } = await server.ssrLoadModule('/src/pages/Register.jsx');
-    const listing = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Register)));
+    const { default: Register } = await server.ssrLoadModule('/src/portal/ProgramRatesCatalog.jsx');
+    const listing = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Register, {audience:"public"})));
     assert.equal((listing.match(/href="\/apply\/private-training"/g) || []).length, 1);
     assert.equal((listing.match(/href="\/apply\/mentorship\?program=player-mentorship"/g) || []).length, 1);
     assert.equal((listing.match(/registration-program-grid training-rate-grid/g)||[]).length,2);
@@ -55,7 +55,7 @@ test('all five program forms share the required player/parent structure and show
     assert.ok(listing.includes('Members'));
     const { default: Header } = await server.ssrLoadModule('/src/components/Header.jsx');
     const navigation = renderToStaticMarkup(createElement(MemoryRouter,null,createElement(Header)));
-    assert.ok(navigation.includes('Already registered for a program,'));assert.ok(navigation.includes('Register for a program'));
+    assert.ok(navigation.includes('Already registered for a program,'));assert.ok(navigation.includes('href="/programs"'));assert.ok(!navigation.includes('EXPLORE APPLY'));
     assert.ok(!navigation.includes('Register for training'));
     const { default: Checkout } = await server.ssrLoadModule('/src/pages/PaymentCheckout.jsx');
     const single = renderToStaticMarkup(createElement(MemoryRouter,{initialEntries:['/checkout?program=recreational-single-session']},createElement(Checkout)));
