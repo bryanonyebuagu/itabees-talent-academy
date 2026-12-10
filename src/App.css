@@ -3179,3 +3179,14 @@ input::placeholder,textarea::placeholder { opacity:1; }
 .contact-social-links svg { width:26px; height:26px; flex:none; }
 .contact-social-links .instagram-icon { background:#c13584; border-radius:7px; padding:2px; }
 .final-cta .contact-social-links { justify-content:center; position:relative; }
+
+.mobile-account { display:none; }
+@media(min-width:1101px) {
+ .header-actions { gap:26px; }
+ .header-account .nav-register-popover { right:0; }
+ .header-account .nav-register-popover::before { right:24px; }
+}
+@media(max-width:1100px) {
+ .header-actions .header-account { display:none; }
+ .navigation .mobile-account { display:block; }
+}

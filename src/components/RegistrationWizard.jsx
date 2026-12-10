@@ -1,3 +1,4 @@
+import { useProgramAccess } from "./ProgramAccessContext";
 import { programLoginPath } from "../data/registrationNavigation";
 import MembershipBillingSummary from "./MembershipBillingSummary";
 import { groupBillingQuote } from "../data/membership";
@@ -23,12 +24,13 @@ function Choices({ name, label, values, update, options, multiple = false, gende
 }
 export function PlayerProgramFields({ type, values, update, program, onProgramChange }) {
   const props = { values, update };
+  const {eligible}=useProgramAccess();
   const needsAssistance = type === 'financial-assistance' || values.financialAssistance === 'Yes';
   const groupOptions = CHECKOUT_PROGRAMS.filter(item => item.duration === 'Monthly' && item.family === (program?.family || 'recreational'));
   return <>
 
     {type === 'supplemental-training' && <label><span>How many days per week would you like to train?{mark}</span><select name="frequency" required value={values.frequency || ''} onChange={event => { update('frequency')(event); onProgramChange?.(groupOptions.find(item => item.daysPerWeek === Number(event.target.value))?.id); }}><option value="" disabled>Select training frequency</option>{groupOptions.map(item => <option key={item.id} value={String(item.daysPerWeek)}>{item.daysPerWeek} {item.daysPerWeek === 1 ? 'day' : 'days'} per week — {formatCheckoutAmount(groupBillingQuote(item).monthlyCents)}/month</option>)}</select></label>}
-        {['supplemental-training','group-session','camps-clinics'].includes(type) && <SelectField {...props} name="jerseySize" label="Jersey Size" options={JERSEY_SIZES} />}{['supplemental-training','camps-clinics'].includes(type) && <Choices {...props} name="financialAssistance" label="Are You Applying for financial assistance?" options={['Yes','No']} />}
+        {['supplemental-training','group-session','camps-clinics'].includes(type) && <SelectField {...props} name="jerseySize" label="Jersey Size" options={JERSEY_SIZES} />}{(type === 'camps-clinics' || type === 'supplemental-training' && eligible) && <Choices {...props} name="financialAssistance" label="Are You Applying for financial assistance?" options={['Yes','No']} />}
         {needsAssistance && <><TextField {...props} name="financialNeed" label="Why are you applying for assistance?" required area /><SelectField {...props} name="assistanceType" label="What type of assistance would help?" options={ASSISTANCE_TYPES} /></>}
     {needsAssistance && <p className="application-outcome application-wide">This application will go to academy review. No payment is required.</p>}
   </>;
@@ -47,7 +49,8 @@ export function ProgramFields({ type, values, update }) {
 export default function RegistrationWizard({ onComplete, busy, error, initialType = 'supplemental-training', program, onProgramChange, submitDisabled = false, currentMember = 'No', memberEmail = '' }) {
   const location=useLocation();
   const type = Object.hasOwn(FORM_TYPES, initialType) ? initialType : 'supplemental-training';
-  const [step, setStep] = useState(0), [values, setValues] = useState(() => ({ ...initialApplication, currentMember, email:memberEmail, frequency: program?.daysPerWeek ? String(program.daysPerWeek) : '' })), [validation, setValidation] = useState('');
+  const [step, setStep] = useState(0), [values, setValues] = useState(() => ({ ...initialApplication, financialAssistance: 'No', currentMember, email:memberEmail, frequency: program?.daysPerWeek ? String(program.daysPerWeek) : '' })), [validation, setValidation] = useState('');
+  const {eligible}=useProgramAccess();
   const needsAssistance = type === 'financial-assistance' || values.financialAssistance === 'Yes';
   const camp = CAMP_SESSIONS.find(item => item.id === values.campId);
   const button = needsAssistance ? FORM_TYPES['financial-assistance'].button : type === 'camps-clinics' && camp?.status === 'full' ? 'Join Waitlist' : FORM_TYPES[type].button;
@@ -68,7 +71,7 @@ export default function RegistrationWizard({ onComplete, busy, error, initialTyp
       if (type === 'private-training' && !values.trainingFocus.length) return setValidation('Select at least one training focus.');
       if (type === 'mentorship' && !values.mentorshipFocus.length) return setValidation('Select at least one area of guidance.');
     }
-    if (step === 2) onComplete({ ...values, photoPermission: values.photoPermission === 'Yes', name: `${values.guardianFirstName.trim()} ${values.guardianLastName.trim()}`, participantName: `${values.playerFirstName.trim()} ${values.playerLastName.trim()}`, applicationType: needsAssistance ? 'financial-assistance' : type, sourceType: type });
+    if (step === 2) onComplete({ ...values, name: `${values.guardianFirstName.trim()} ${values.guardianLastName.trim()}`, participantName: `${values.playerFirstName.trim()} ${values.playerLastName.trim()}`, applicationType: needsAssistance ? 'financial-assistance' : type, sourceType: type });
     else { setStep(current => current + 1); }
   };
   return <form className="checkout-form registration-wizard" onSubmit={advance}>
@@ -98,12 +101,10 @@ export default function RegistrationWizard({ onComplete, busy, error, initialTyp
       <ProgramName name="Participation Waiver and Release" as="h3" /><p><strong>PLEASE READ CAREFULLY BEFORE SIGNING</strong></p>
       <div className="registration-waiver">{WAIVER_TEXT.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
       <label className="registration-check"><input required type="checkbox" checked={values.waiverAccepted} onChange={update('waiverAccepted')} /><span>I agree to the terms and conditions and signing the waiver for Player <strong>{values.playerFirstName} {values.playerLastName}</strong>.{mark}</span></label>
-      <ProgramName name="Photo and Media Permission" as="h3" /><p>During our training sessions and games, ITABEES Talent Academy may take photographs or video recordings for program documentation, its website, social media, flyers and other promotional materials.</p>
-      <Choices {...props} name="photoPermission" label="May ITABEES photograph or record the player for promotional and program-related use?" options={['Yes','No']} />
       <div className="application-outcome"><strong>{needsAssistance ? 'Submit for financial assistance review' : FORM_TYPES[type].button}</strong><p>{needsAssistance ? 'No payment is required. We will review your financial assistance application within 5 to 7 business days.' : FORM_TYPES[type].description}</p></div>
     </>}
     {(validation || error) && <p className="form-error" role="alert">{validation || error}</p>}
     <div className="registration-actions">{step > 0 && <button className="button button-black" type="button" disabled={busy} onClick={() => { setValidation(''); setStep(current => current - 1); }}>Back</button>}<button className="button button-yellow" disabled={busy || step === 2 && submitDisabled} type="submit">{busy ? 'Submitting...' : step === 2 ? button : 'Next'} <ArrowUpRight /></button></div>
-    {['supplemental-training','camps-clinics'].includes(type) && <Link className="training-assistance-link application-assistance-link" to="/financial-assistance">Do you need financial assistance?</Link>}
+    {(type === 'camps-clinics' || type === 'supplemental-training' && eligible) && <Link className="training-assistance-link application-assistance-link" to="/financial-assistance">Do you need financial assistance?</Link>}
   </form>;
 }

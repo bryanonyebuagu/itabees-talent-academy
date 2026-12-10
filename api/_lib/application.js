@@ -31,7 +31,6 @@ export function applicationAnswers(input, type, camps = CAMP_SESSIONS) {
   const phone = required(input, 'phone', 'primary phone number', 30), secondaryPhone = clean(input.secondaryPhone, 30);
   if (!/^[+\d()\s.-]{7,30}$/.test(phone) || secondaryPhone && !/^[+\d()\s.-]{7,30}$/.test(secondaryPhone)) throw new Error('Enter valid phone numbers.');
   if (input.waiverAccepted !== true) throw new Error('Agree to the Participation Waiver and Release before submitting.');
-  if (typeof input.photoPermission !== 'boolean') throw new Error('Choose your media permission.');
   const application = {
     playerFirstName, playerLastName, guardianFirstName, guardianLastName,
     club: clean(input.club), playingLevel: choice(input, 'playingLevel', PLAYING_LEVELS, 'current playing level'), positions: multiple(input, 'positions', POSITIONS, 'at least one preferred soccer position'), goals: clean(input.goals, 2000), existingParticipant: choice(['private-training','mentorship'].includes(type) ? {existingParticipant:input.currentMember} : input, 'existingParticipant', ['Yes', 'No'], 'existing participant status'),
@@ -62,7 +61,7 @@ export function applicationAnswers(input, type, camps = CAMP_SESSIONS) {
     application.trip = required(input, 'trip', 'the trip you are interested in');
     application.guardianTravel = choice(input, 'guardianTravel', ['Yes', 'No'], 'parent/guardian travel interest');
   }
-  return { participantName: `${playerFirstName} ${playerLastName}`, guardianName: `${guardianFirstName} ${guardianLastName}`, email, secondaryEmail, phone, secondaryPhone, birthDate, age, gender: choice(input, 'gender', ['Boy', 'Girl'], 'gender'), address: required(input, 'address', 'address', 250), city: required(input, 'city', 'city'), state: required(input, 'state', 'state'), zip: required(input, 'zip', 'ZIP code', 20), comments: clean(input.comments, 2000), waiverAccepted: true, waiverVersion: WAIVER_VERSION, consentMethod: 'checkbox', agreementDate: today.toISOString(), photoPermission: input.photoPermission, applicationType: type, application };
+  return { participantName: `${playerFirstName} ${playerLastName}`, guardianName: `${guardianFirstName} ${guardianLastName}`, email, secondaryEmail, phone, secondaryPhone, birthDate, age, gender: choice(input, 'gender', ['Boy', 'Girl'], 'gender'), address: required(input, 'address', 'address', 250), city: required(input, 'city', 'city'), state: required(input, 'state', 'state'), zip: required(input, 'zip', 'ZIP code', 20), comments: clean(input.comments, 2000), waiverAccepted: true, waiverVersion: WAIVER_VERSION, consentMethod: 'checkbox', agreementDate: today.toISOString(), applicationType: type, application };
 }
 
 export function travelInterestAnswers(input) {

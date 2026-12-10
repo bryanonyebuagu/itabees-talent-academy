@@ -18,7 +18,7 @@ test('assistance submissions save the full shared form for review without Stripe
   assert.equal(saved.status,'under_review'); assert.equal(saved.email,body.email);
   assert.equal(saved.application.assistanceType,'Reduced program fee');
   assert.equal(saved.comments,'Peanut allergy');
-  assert.equal(saved.photoPermission,false); assert.equal(saved.waiverVersion,'2026-11-28');
+  assert.equal(saved.photoPermission,undefined); assert.equal(saved.waiverVersion,'2026-12-10');
   assert.equal(saved.application.playingLevel,'Competitive');
   assert.ok([...records.keys()].every(key => !/^(payments|registrations)\//.test(key)));
   assert.equal(mail.length,1); assert.equal(mail[0].to,body.email);

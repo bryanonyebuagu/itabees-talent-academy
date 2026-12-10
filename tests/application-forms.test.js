@@ -30,7 +30,7 @@ test('requests, camp registration, full-session waitlist and travel interest sav
     await handler({ method: 'POST', body: applicationFixture({ ...extra, applicationType: type }) }, result);
     assert.equal(result.code,201,type); assert.equal(result.value.status,status,type);
     const saved = [...records.entries()].find(([key]) => key.startsWith('programApplications/'))[1];
-    assert.equal(saved.status,status); assert.equal(saved.photoPermission,type === 'international-experiences' ? undefined : false); if (type !== 'international-experiences') assert.deepEqual(saved.application.positions,['Forward','Midfielder']); else { assert.deepEqual(saved.application.experiences,extra.experiences); assert.equal(saved.interestOnly,true); }
+    assert.equal(saved.status,status); assert.equal(saved.photoPermission,undefined); if (type !== 'international-experiences') assert.deepEqual(saved.application.positions,['Forward','Midfielder']); else { assert.deepEqual(saved.application.experiences,extra.experiences); assert.equal(saved.interestOnly,true); }
     assert.equal(mail.length,1); assert.equal(mail[0].to,'guardian@example.com');
     assert.ok([...records.keys()].every(key => !/^(payments|registrations)\//.test(key)));
   }

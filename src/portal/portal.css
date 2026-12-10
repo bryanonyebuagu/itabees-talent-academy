@@ -392,3 +392,8 @@
 .membership-cancel button { margin: 6px 6px 6px 0; }
 
 .signup-reminders {display:flex;gap:12px;align-items:flex-start;line-height:1.5;margin:20px 0;font-size:14px}.signup-reminders input {width:18px!important;min-width:18px;height:18px!important;margin-top:3px;accent-color:#fff000}
+
+.account-home-logo { display:flex; flex-direction:column; align-items:center; width:116px; gap:9px; margin:0 0 28px; color:#fff; font-weight:700; transition:color .2s ease; }
+.account-home-logo img { display:block; width:116px; height:116px; object-fit:contain; transition:transform .2s ease; }
+.account-home-logo:hover,.account-home-logo:focus-visible { color:#ffe600; }
+.account-home-logo:hover img,.account-home-logo:focus-visible img { transform:scale(1.04); }

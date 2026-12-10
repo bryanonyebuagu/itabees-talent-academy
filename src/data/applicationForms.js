@@ -22,14 +22,14 @@ export const FORM_TYPES = {
 };
 export const REQUEST_RECEIVED = 'Your request has been received! Thank you for your interest in ITABEES Talent Academy. Our team will review your request and follow up by email with next steps.';
 export const ASSISTANCE_RECEIVED = 'Your application for financial assistance has been received! We will review the application within 5 to 7 business days, and a team member will reach out to discuss next steps.';
-export const WAIVER_VERSION = '2026-11-28';
+export const WAIVER_VERSION = '2026-12-10';
 export function formTypeForProgram(program) {
   return program?.billingMode === 'single-session' ? 'group-session' : program?.duration === 'Monthly' ? 'supplemental-training' : program?.id === 'player-mentorship' ? 'mentorship' : 'private-training';
 }
 export const initialApplication = {
   playerFirstName: '', playerLastName: '', birthDate: '', gender: '', club: '', playingLevel: '', positions: [], goals: '', existingParticipant: '', comments: '',
   guardianFirstName: '', guardianLastName: '', email: '', secondaryEmail: '', phone: '', secondaryPhone: '', address: '', city: '', state: '', zip: '',
-  jerseySize: '', financialAssistance: '', financialNeed: '', assistanceType: '', trainingFocus: [], preferredSchedule: '', sessionFrequency: '', currentMember: '', mentorshipFocus: [], mentorshipGoals: '', meetingFormat: '', campId: '', trip: '', guardianTravel: '', waiverAccepted: false, photoPermission: '',
+  jerseySize: '', financialAssistance: '', financialNeed: '', assistanceType: '', trainingFocus: [], preferredSchedule: '', sessionFrequency: '', currentMember: '', mentorshipFocus: [], mentorshipGoals: '', meetingFormat: '', campId: '', trip: '', guardianTravel: '', waiverAccepted: false,
 };
 
 export const TRAVEL_LEVELS = ['Recreational', 'School', 'Competitive club or academy', 'Other'];

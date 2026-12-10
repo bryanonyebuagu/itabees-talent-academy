@@ -127,6 +127,6 @@ export default function PaymentCheckout({ donation = false, assistance = false, 
     <div className="checkout-total"><span>{donation ? "Donation today" : "Total today"}</span><strong>{validAmount ? formatCheckoutAmount(isMonthly ? (setup?.billing || groupBillingQuote(program,{now})).amountCents : amountCents) : "—"}</strong></div>
     {setup?.recurring && <p>Renews monthly at {formatCheckoutAmount(setup.billing?.monthlyCents ?? setup.amountCents)} until canceled.</p>}
     <Link className={donation ? "" : "button button-yellow checkout-change-program"} to={donation ? "/donate" : "/register#training-programs"}>Change {donation ? "donation" : "program"}{!donation && <ArrowUpRight />}</Link>
-    {!donation && program?.duration === "Monthly" && <Link className="training-assistance-link" to={`/financial-assistance${program ? `?program=${program.id}` : ""}`}>Do you need financial assistance?</Link>}
+    {!donation && program?.duration === "Monthly" && audience === "member" && <Link className="training-assistance-link" to={`/financial-assistance${program ? `?program=${program.id}` : ""}`}>Do you need financial assistance?</Link>}
   </aside>}</div></main>;
 }

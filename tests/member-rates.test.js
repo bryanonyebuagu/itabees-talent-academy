@@ -12,9 +12,9 @@ test('member rates require a verified owner and an active approved paid player s
   assert.equal(code,verified?200:401);if(verified)assert.equal(body.eligible,eligible);
  }
 });
-test('single-session applications do not require financial assistance; media permission must be explicitly answered',()=>{
+test('single-session applications require the waiver but no separate media permission',()=>{
  const body=applicationFixture();delete body.financialAssistance;
  assert.equal(applicationAnswers(body,'group-session').application.financialAssistance,undefined);
- assert.throws(()=>applicationAnswers({...body,photoPermission:undefined},'group-session'),/media permission/);
- assert.equal(applicationAnswers({...body,photoPermission:false},'group-session').photoPermission,false);
+ assert.equal(applicationAnswers({...body,photoPermission:undefined},'group-session').photoPermission,undefined);
+ assert.equal(applicationAnswers({...body,photoPermission:false},'group-session').photoPermission,undefined);
 });
