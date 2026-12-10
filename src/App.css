@@ -3170,3 +3170,5 @@ input::placeholder,textarea::placeholder { opacity:1; }
 @media(max-width:700px){.training-rate-grid.member-rate-grid{grid-template-columns:1fr}}
 
 .program-rate-notice {display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px max(6vw,20px);background:#10130f;color:#fff}.program-rate-notice a{color:#ffe600;text-decoration:underline;font-weight:700}
+
+.test-membership-notice {margin:0;padding:18px max(6vw,20px);background:#fff6be;color:#15170b;border-bottom:1px solid #b3a03d;font-size:15px;line-height:1.6}

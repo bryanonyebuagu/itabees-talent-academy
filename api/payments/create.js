@@ -1,3 +1,4 @@
+import { assertNoLiveTestPayment } from '../_lib/testMemberships.js';
 import { prepareGroupCheckout } from "../_lib/membershipBilling.js";
 import { createHash, randomUUID } from "node:crypto";
 import { CHECKOUT_PROGRAMS } from "../../src/data/checkoutPrograms.js";
@@ -28,12 +29,14 @@ export function createPaymentHandler({ databaseProvider = db, configProvider = p
     const input = request.body || {};
     if (input.applicationType === "financial-assistance") return response.status(400).json({ error: "Submit financial assistance through the assistance application form. Payment is not required." });
     const database = databaseProvider();
+    if(mode === "live") await assertNoLiveTestPayment({database,user:await userProvider(request),email:input.email});
     if (input.resumeToken) {
       if (!/^[0-9a-f-]{36}$/.test(input.resumeToken)) return response.status(400).json({ error: "Invalid registration link." });
       const draftRef = database.collection("registrationDrafts").doc(createHash("sha256").update(input.resumeToken).digest("hex"));
       const draft = (await draftRef.get()).data();
       if (!draft || draft.expiresAt.toMillis() < Date.now()) return response.status(410).json({ error: "This registration link has expired. Start a new registration or contact ItaBEES if you already paid." });
       const { record, registration } = draft;
+      if(mode === "live") await assertNoLiveTestPayment({database,email:record.email});
       const program = CHECKOUT_PROGRAMS.find(item => item.id === record.programId);
       if (["private-training","mentorship"].includes(formTypeForProgram(program))) {
         if (!["Yes","No"].includes(registration.application?.currentMember)) return response.status(410).json({ error: "Please complete the updated private program application before paying." });

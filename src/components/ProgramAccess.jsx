@@ -21,7 +21,7 @@ export function ProgramAccessGate({children}){
  const access=useProgramAccess(),navigate=useNavigate(),location=useLocation();const [params]=useSearchParams();
  const standard=access.choice==='standard'||params.get('rates')==='standard';
  if(access.pending)return <section className="program-access-gate" role="status">Checking academy membership...</section>;
- if(access.eligible||standard)return <><div className="program-rate-notice"><strong>{access.audience==='member'?'Programs & Member Rates':'Programs & Standard Rates'}</strong>{access.audience!=='member'&&<Link to="/programs">Explore Academy Membership</Link>}</div>{children}</>;
+ if(access.eligible||standard)return <><div className="program-rate-notice"><strong>{access.audience==='member'?'Programs & Member Rates':'Programs & Standard Rates'}</strong>{access.audience!=='member'&&<Link to="/programs">Explore Academy Membership</Link>}</div>{access.testMembership&&<p className="test-membership-notice" role="status"><strong>Test membership active.</strong> Member rates are shown for testing. Live payments are disabled for this account. No paid enrollment or subscription has been created.</p>}{children}</>;
  const signIn=()=>{access.setChoice?.('member');if(access.user)access.retry?.();else navigate(programLoginPath(location));};
  const noMembership=access.choice==='member'&&access.user;
  return <section className="program-access-gate"><p className="eyebrow">REGISTER FOR AN ITABEES PROGRAM</p><ProgramName name={noMembership?'Membership not found':'Choose your registration path'} as="h1" />
