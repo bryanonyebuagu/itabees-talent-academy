@@ -2842,7 +2842,7 @@ input::placeholder,textarea::placeholder { opacity:1; }
 .footer-connect .phone-icon { color:#28a745; }
 .contact-phone { display:inline-flex; align-items:center; gap:10px; }
 .contact-phone .phone-icon { width:22px; height:22px; }
-.donate-socials:has(> :nth-child(3)) { grid-template-columns:repeat(3,minmax(210px,300px)); }
+.donate-socials:has(> :nth-child(3)) { grid-template-columns:repeat(2,minmax(220px,330px)); }
 .donate-socials .phone-icon { color:#28a745; }
 @media(max-width:900px) { .launch-clinic-feature { grid-template-columns:1fr; } .launch-clinic-flyer { max-width:620px; } }
 @media(max-width:700px) {
@@ -3172,3 +3172,10 @@ input::placeholder,textarea::placeholder { opacity:1; }
 .program-rate-notice {display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px max(6vw,20px);background:#10130f;color:#fff}.program-rate-notice a{color:#ffe600;text-decoration:underline;font-weight:700}
 
 .test-membership-notice {margin:0;padding:18px max(6vw,20px);background:#fff6be;color:#15170b;border-bottom:1px solid #b3a03d;font-size:15px;line-height:1.6}
+
+.contact-social-links { display:flex; flex-wrap:wrap; gap:14px 22px; margin-top:24px; }
+.contact-social-links a { display:inline-flex; align-items:center; gap:9px; font-size:14px; font-weight:700; transition:transform .2s ease; }
+.contact-social-links a:hover { transform:translateY(-2px); text-decoration:underline; }
+.contact-social-links svg { width:26px; height:26px; flex:none; }
+.contact-social-links .instagram-icon { background:#c13584; border-radius:7px; padding:2px; }
+.final-cta .contact-social-links { justify-content:center; position:relative; }

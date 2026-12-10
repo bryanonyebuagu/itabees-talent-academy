@@ -1,3 +1,4 @@
+import ContactSocialLinks from "../components/ContactSocialLinks";
 import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import ArrowUpRight from "../components/ArrowUpRight";
@@ -434,6 +435,7 @@ export default function Home() {
           <a className="button button-black" href={bookUrl}>
             Connect with ItaBEES <span><ArrowUpRight /></span>
           </a>
+          <ContactSocialLinks />
         </section>
       </main>
 
