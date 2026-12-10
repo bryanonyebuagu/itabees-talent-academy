@@ -24,7 +24,9 @@ function Choices({ name, label, values, update, options, multiple = false, gende
 }
 export function PlayerProgramFields({ type, values, update, program, onProgramChange }) {
   const props = { values, update };
-  const {eligible}=useProgramAccess();
+  const access=useProgramAccess();
+  const applicationLocation=useLocation();
+  const eligible=access.eligible && applicationLocation.pathname.startsWith("/dashboard/");
   const needsAssistance = type === 'financial-assistance' || values.financialAssistance === 'Yes';
   const groupOptions = CHECKOUT_PROGRAMS.filter(item => item.duration === 'Monthly' && item.family === (program?.family || 'recreational'));
   return <>
@@ -50,7 +52,9 @@ export default function RegistrationWizard({ onComplete, busy, error, initialTyp
   const location=useLocation();
   const type = Object.hasOwn(FORM_TYPES, initialType) ? initialType : 'supplemental-training';
   const [step, setStep] = useState(0), [values, setValues] = useState(() => ({ ...initialApplication, financialAssistance: 'No', currentMember, email:memberEmail, frequency: program?.daysPerWeek ? String(program.daysPerWeek) : '' })), [validation, setValidation] = useState('');
-  const {eligible}=useProgramAccess();
+  const access=useProgramAccess();
+  const applicationLocation=useLocation();
+  const eligible=access.eligible && applicationLocation.pathname.startsWith("/dashboard/");
   const needsAssistance = type === 'financial-assistance' || values.financialAssistance === 'Yes';
   const camp = CAMP_SESSIONS.find(item => item.id === values.campId);
   const button = needsAssistance ? FORM_TYPES['financial-assistance'].button : type === 'camps-clinics' && camp?.status === 'full' ? 'Join Waitlist' : FORM_TYPES[type].button;

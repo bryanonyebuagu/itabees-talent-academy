@@ -5,8 +5,8 @@ import { formatCheckoutAmount } from "../data/checkoutPrograms";
 
 export function ProgramName({ name, as: Heading = "h3" }) {
   const words = name.trim().split(/\s+/);
-  const ending = words.slice(-2).join(" ");
-  const opening = words.slice(0, -2).join(" ");
+  const ending = words.slice(name.startsWith("One-on-One ") ? 1 : -2).join(" ");
+  const opening = name.startsWith("One-on-One ") ? "One-on-One" : words.slice(0, -2).join(" ");
   return <Heading className="program-pricing-title">{opening && <>{opening} </>}<span>{ending}</span></Heading>;
 }
 

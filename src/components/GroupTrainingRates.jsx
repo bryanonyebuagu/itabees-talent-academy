@@ -6,7 +6,7 @@ import useMembershipClock from './useMembershipClock';
 import { CHECKOUT_PROGRAMS, formatCheckoutAmount } from '../data/checkoutPrograms';
 import { groupBillingQuote } from '../data/membership';
 
-export default function GroupTrainingRates({ family, showMemberNotice = true, showProgramName = false, audience = "standard" }) {
+export default function GroupTrainingRates({ family, showMemberNotice = true, showProgramName = false, audience = "standard", checkoutBase = "/checkout" }) {
   const now = useMembershipClock();
   const plans = CHECKOUT_PROGRAMS.filter(program => program.family === family && program.duration === 'Monthly');
   return <section className="group-training-rates" aria-label="Group training rates">
@@ -27,14 +27,14 @@ export default function GroupTrainingRates({ family, showMemberNotice = true, sh
             <p className="program-pricing-description">{family === 'elite' ? 'Elite' : 'Recreational'} group training · {program.daysPerWeek} {program.daysPerWeek === 1 ? 'session' : 'sessions'} each week.</p>
             <p className="program-pricing-detail">{formatCheckoutAmount(quote.amountCents)} first payment includes registration fee of $60 which comes with a training kit.</p>
           </div>
-          <Link className="button button-yellow program-pricing-action" to={`/checkout?program=${program.id}`}>Choose {program.daysPerWeek} {program.daysPerWeek === 1 ? 'session' : 'sessions'} <ArrowUpRight /></Link>
+          <Link className="button button-yellow program-pricing-action" to={`${checkoutBase}?program=${program.id}`}>Choose {program.daysPerWeek} {program.daysPerWeek === 1 ? 'session' : 'sessions'} <ArrowUpRight /></Link>
         </article>;
       })}
       {audience !== 'member' && <article className="program-pricing-card nonmember-session-card">
         <p className="eyebrow">NON-MEMBER RATE</p>
         <ProgramName name="Single training session" />
         <div className="program-pricing-main"><p className="program-pricing-amount"><strong>{formatCheckoutAmount(family === 'elite' ? 3500 : 2500)}</strong><small>/ session</small></p><p className="program-pricing-description">{family === 'elite' ? 'Elite' : 'Recreational'} group training for non-members.</p><p className="program-pricing-detail">One-time payment. No monthly subscription or training kit fee.</p></div>
-        <Link className="button button-yellow program-pricing-action" to={`/checkout?program=${family}-single-session`}>Choose a single session <ArrowUpRight /></Link>
+        <Link className="button button-yellow program-pricing-action" to={`${checkoutBase}?program=${family}-single-session`}>Choose a single session <ArrowUpRight /></Link>
       </article>}
     </div>
   </section>;

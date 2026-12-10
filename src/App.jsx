@@ -1,3 +1,4 @@
+import Register from "./pages/Register";
 import { ProgramAccessGate, ProgramAccessProvider } from "./components/ProgramAccess";
 import ProgramDetail from "./pages/ProgramDetail";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
@@ -24,7 +25,7 @@ import ThankYou from "./pages/ThankYou";
 import { Eligibility, FAQ, Gallery, GetInvolved } from "./pages/ExplorePages";
 import { ToastProvider } from "./portal/ToastProvider";
 import AccessPage from "./portal/AccessPage";
-import { LiveOverview, LivePortalLayout, LiveRegistrations, LiveSupport, LiveAssistance, LiveApplications, LiveRates, LivePastPrograms } from "./portal/LivePortal";
+import { LiveOverview, LivePortalLayout, LiveRegistrations, LiveSupport, LiveAssistance, LiveApplications, LiveRates, LivePastPrograms, MemberRegistration } from "./portal/LivePortal";
 import NavigationLoader from "./components/NavigationLoader";
 
 export default function App() {
@@ -48,6 +49,8 @@ export default function App() {
       <Route path="my-programmes" element={<LiveRegistrations />} />
       <Route path="past-programs" element={<LivePastPrograms />} />
       <Route path="member-rates" element={<LiveRates />} />
+      <Route path="apply/:type" element={<MemberRegistration><ProgramApplication /></MemberRegistration>} />
+      <Route path="checkout" element={<MemberRegistration><PaymentCheckout /></MemberRegistration>} />
       <Route path="support" element={<LiveSupport />} />
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Route>
@@ -65,7 +68,7 @@ export default function App() {
     <Route path="contact" element={<Contact />} />
     <Route path="financial-assistance" element={<PaymentCheckout assistance />} />
     <Route path="financial-assistance/requested" element={<AssistanceConfirmation />} />
-    <Route path="register" element={<Navigate to="/programs" replace />} />
+    <Route path="register" element={<Register />} />
     <Route path="apply/:type" element={<ProgramAccessGate><ProgramApplication /></ProgramAccessGate>} />
     <Route path="checkout" element={<ProgramAccessGate><PaymentCheckout /></ProgramAccessGate>} />
     <Route path="payment/confirmation" element={<PaymentConfirmation />} />

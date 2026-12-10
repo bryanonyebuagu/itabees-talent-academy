@@ -42,7 +42,9 @@ function SecurePayment({ setup, kind }) {
 }
 
 export default function PaymentCheckout({ donation = false, assistance = false, privateProgram = null, defaultProgram = null }) {
-  const {audience,user:rateUser,testMembership}=useProgramAccess();
+  const {audience:accountAudience,user:rateUser,testMembership}=useProgramAccess();
+  const memberApplication=useLocation().pathname.startsWith("/dashboard/");
+  const audience=memberApplication ? accountAudience : "standard";
   const now = useMembershipClock();
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();

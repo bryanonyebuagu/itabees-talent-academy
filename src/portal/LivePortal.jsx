@@ -101,6 +101,13 @@ export function LiveOverview() {
 }
 
 
+export function MemberRegistration({children}) {
+ const access=useProgramAccess();
+ if(access.pending)return <p role="status">Checking membership…</p>;
+ if(!access.eligible)return <Navigate to="/register" replace />;
+ return <div className="portal-member-application">{children}</div>;
+}
+
 export function LiveRates() {
   const {mode}=useOutletContext();
   const access=useProgramAccess();
