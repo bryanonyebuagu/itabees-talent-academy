@@ -113,7 +113,7 @@ export function LiveRates() {
   const access=useProgramAccess();
   if(mode !== "admin" && access.pending)return <p role="status">Checking membership…</p>;
   if(mode !== "admin" && !access.eligible)return <><PageHeading title="Member rates" description="Discounted program rates are available with an active academy membership."/><Link className="portal-button portal-button-primary" to="/programs">Explore programs</Link></>;
-  return <><PageHeading title={mode === "admin" ? "Member & non-member rates" : "Member rates"} description={mode === "admin" ? "Current academy pricing for members and non-members." : "Explore your academy program discounts and register for your next program."}/>{access.testMembership&&<p className="test-membership-notice">Test membership preview. Live payments are disabled for this account.</p>}<ProgramRatesCatalog audience={mode === "admin" ? "public" : "member"}/></>;
+  return <><PageHeading title={mode === "admin" ? "Member & non-member rates" : "Member rates"} description={mode === "admin" ? "Current academy pricing for members and non-members." : "Explore your academy program discounts and register for your next program."}/>{access.testMembership&&<p className="test-membership-notice">Test membership preview. Live payments are disabled for this account.</p>}<ProgramRatesCatalog audience={mode === "admin" ? "public" : "member"} showHeading={false}/></>;
 }
 
 export function LivePastPrograms() {

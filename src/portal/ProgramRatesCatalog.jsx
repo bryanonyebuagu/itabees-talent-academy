@@ -1,3 +1,4 @@
+import DashboardProgramRates from "./DashboardProgramRates";
 import { FoundingOffer, MemberDiscountNotice } from "../components/MembershipBenefits";
 import SessionProgramCard from "../components/SessionProgramCard";
 import { Link } from "react-router-dom";
@@ -6,7 +7,8 @@ import GroupTrainingRates from "../components/GroupTrainingRates";
 import { ProgramName } from "../components/ProgramPricingCard";
 import { PRICE_ON_REQUEST } from "../data/checkoutPrograms";
 
-export default function ProgramRatesCatalog({ audience = "member", embedded = true }) {
+export default function ProgramRatesCatalog({ audience = "member", embedded = true, showHeading = true }) {
+  if (embedded) return <DashboardProgramRates audience={audience} showHeading={showHeading} />;
   return <div className={embedded ? "portal-rates-catalog" : "public-program-catalog"}>
 
     <section className={`registration-programs${embedded ? " dashboard-program-rates" : ""}`} id="training-programs">

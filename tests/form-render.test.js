@@ -36,7 +36,7 @@ test('all five program forms share the required player/parent structure and show
       for(const amount of amounts)assert.ok(frequency.includes(`$${amount}/month`));
     }
     const { default: Register } = await server.ssrLoadModule('/src/portal/ProgramRatesCatalog.jsx');
-    const listing = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Register, {audience:"public"})));
+    const listing = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Register, {audience:"public",embedded:false})));
     assert.equal((listing.match(/href="\/apply\/private-training"/g) || []).length, 1);
     assert.equal((listing.match(/href="\/apply\/mentorship\?program=player-mentorship"/g) || []).length, 1);
     assert.equal((listing.match(/registration-program-grid training-rate-grid/g)||[]).length,2);
