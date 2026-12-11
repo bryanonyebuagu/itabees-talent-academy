@@ -19,7 +19,10 @@ export default function Programs() {
       <MemberDiscountNotice />
       {programDetails.map((program) => <article className="program-feature" key={program.slug}>
         <div className="program-feature-copy"><ProgramName name={program.name}/><p>{program.paragraphs[0]}</p><Link className="button button-yellow" to={`/programs/${program.slug}`}>Program details <ArrowUpRight /></Link></div>
-        <div className={`program-feature-image${programImages[program.slug]?.desktopSrc ? " program-feature-image--desktop-portrait" : ""}`}><picture>{programImages[program.slug]?.desktopSrc && <source media="(min-width: 1101px)" srcSet={programImages[program.slug].desktopSrc} />}<img src={programImages[program.slug]?.src || (program.slug.startsWith("international") ? media.internationalHomeDesktop : photo("IMG_7398 (1).jpg"))} alt={programImages[program.slug]?.alt || program.name} style={{objectPosition:programImages[program.slug]?.position}} loading="lazy" /></picture></div>
+        {programImages[program.slug]?.collageSrc ? <div className="program-group-collage" aria-label={`${program.name} photo collage`}>
+          <figure className="camp-collage-photo program-group-collage-existing"><picture><source media="(min-width: 1101px)" srcSet={programImages[program.slug].desktopSrc} /><img src={programImages[program.slug].src} alt={programImages[program.slug].alt} loading="lazy" /></picture></figure>
+          <figure className="camp-collage-photo program-group-collage-new"><img src={programImages[program.slug].collageSrc} alt={programImages[program.slug].collageAlt} loading="lazy" /></figure>
+        </div> : <div className="program-feature-image"><img src={programImages[program.slug]?.src || (program.slug.startsWith("international") ? media.internationalHomeDesktop : photo("IMG_7398 (1).jpg"))} alt={programImages[program.slug]?.alt || program.name} style={{objectPosition:programImages[program.slug]?.position}} loading="lazy" /></div>}
       </article>)}
     </section>
   </main>;
