@@ -3211,3 +3211,7 @@ input::placeholder,textarea::placeholder { opacity:1; }
 .program-feature-applications > .eyebrow { margin-bottom:12px; }
 
 .application-optional,.registration-wizard .application-optional { color:inherit; opacity:.55; font-weight:400; }
+
+.program-detail-intro > .training-group-guidance { color:var(--lemon); font-weight:700; }
+
+.program-member-registration { display:inline-flex; align-items:center; gap:9px; margin-top:18px; color:var(--lemon); font-size:13px; font-weight:700; text-decoration:underline; text-underline-offset:4px; }.program-member-registration svg { width:16px; height:16px; }.program-member-registration:hover { color:#fff; }

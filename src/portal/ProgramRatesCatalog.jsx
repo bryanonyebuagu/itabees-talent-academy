@@ -19,8 +19,8 @@ export default function ProgramRatesCatalog({ audience = "member", embedded = tr
       <FoundingOffer />
       {["recreational","elite"].map(family => <GroupTrainingRates key={family} family={family} audience={audience} checkoutBase={audience === "member" ? "/dashboard/checkout" : "/checkout"} showMemberNotice={false} showProgramName />)}
       <div className="registration-program-grid">
-        <SessionProgramCard applicationBase={audience === "member" ? "/dashboard/apply" : "/apply"} audience={audience} type="private-training" />
-        <SessionProgramCard applicationBase={audience === "member" ? "/dashboard/apply" : "/apply"} audience={audience} type="mentorship" />
+        <SessionProgramCard applicationBase={audience === "member" ? "/dashboard/apply" : "/apply"} audience={audience === "standard" ? "public" : audience} type="private-training" />
+        <SessionProgramCard applicationBase={audience === "member" ? "/dashboard/apply" : "/apply"} audience={audience === "standard" ? "public" : audience} type="mentorship" />
         {PRICE_ON_REQUEST.map(program => <article className="program-pricing-card" key={program.name}>
           <ProgramName name={program.name} />
           <div className="program-pricing-main"><p className="program-pricing-unpriced">{program.price}</p><p className="program-pricing-description">{program.description}</p></div>

@@ -10,7 +10,7 @@ test('public programs expose every application and non-member rate, and timetabl
   const {default:Programs}=await server.ssrLoadModule('/src/pages/Programs.jsx');
   const html=renderToStaticMarkup(h(MemoryRouter,null,h(Programs)));
   for(const link of ['/checkout?program=recreational-single-session','/checkout?program=elite-single-session','/apply/private-training','/apply/mentorship?program=player-mentorship','/apply/camps-clinics','/apply/international-experiences'])assert.ok(html.includes(`href="${link}"`),link);
-  for(const price of ['$25.00','$35.00','$75.00'])assert.ok(html.includes(price));assert.ok(!html.includes('$60.00'));
+  for(const price of ['$25.00','$35.00','$75.00'])assert.ok(html.includes(price));assert.ok(html.includes('$60.00'));
   const {default:Editor}=await server.ssrLoadModule('/src/portal/LiveSchedules.jsx');
   const {ToastProvider}=await server.ssrLoadModule('/src/portal/ToastProvider.jsx');
   const editor=renderToStaticMarkup(h(MemoryRouter,null,h(ToastProvider,null,h(Routes,null,h(Route,{element:h(Outlet,{context:{mode:'admin',preview:true}})},h(Route,{index:true,element:h(Editor)}))))));
