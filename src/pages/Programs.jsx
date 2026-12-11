@@ -1,3 +1,4 @@
+import { programImages } from "../data/programImages";
 import GroupTrainingRates from "../components/GroupTrainingRates";
 import SessionProgramCard from "../components/SessionProgramCard";
 import { MemberDiscountNotice } from "../components/MembershipBenefits";
@@ -26,7 +27,7 @@ export default function Programs() {
       <MemberDiscountNotice />
       {programDetails.map((program) => <article className="program-feature" key={program.slug}>
         <div className="program-feature-copy"><ProgramName name={program.name}/><p>{program.paragraphs[0]}</p><Link className="button button-yellow" to={`/programs/${program.slug}`}>Program details <ArrowUpRight /></Link></div>
-        <div className="program-feature-image"><img src={program.slug === "recreational-group-training" ? media.galleryCoaching : program.slug.startsWith("international") ? media.internationalHomeDesktop : photo({ "individual-training": "IMG_7396 (1).jpg", "camps-and-clinics": "IMG_7398 (1).jpg", "one-on-one-mentorship": "IMG_7402 (1).jpg" }[program.slug] || "IMG_7400.jpg")} alt={program.slug === "recreational-group-training" ? "Coach and young players training together near the goal at an ItaBEES recreational soccer session" : program.name} loading="lazy" /></div>
+        <div className="program-feature-image"><img src={programImages[program.slug]?.src || (program.slug.startsWith("international") ? media.internationalHomeDesktop : photo("IMG_7398 (1).jpg"))} alt={programImages[program.slug]?.alt || program.name} style={{objectPosition:programImages[program.slug]?.position}} loading="lazy" /></div>
         <PublicApplications program={program}/>
       </article>)}
     </section>
