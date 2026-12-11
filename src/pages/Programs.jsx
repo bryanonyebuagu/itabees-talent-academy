@@ -18,7 +18,7 @@ export default function Programs() {
       <MemberDiscountNotice />
       {programDetails.map((program) => <article className="program-feature" key={program.slug}>
         <div className="program-feature-copy"><ProgramName name={program.name}/><p>{program.paragraphs[0]}</p><Link className="button button-yellow" to={`/programs/${program.slug}`}>Program details <ArrowUpRight /></Link></div>
-        <div className="program-feature-image"><img src={programImages[program.slug]?.src || (program.slug.startsWith("international") ? media.internationalHomeDesktop : photo("IMG_7398 (1).jpg"))} alt={programImages[program.slug]?.alt || program.name} style={{objectPosition:programImages[program.slug]?.position}} loading="lazy" /></div>
+        <div className={`program-feature-image${programImages[program.slug]?.desktopSrc ? " program-feature-image--desktop-portrait" : ""}`}><picture>{programImages[program.slug]?.desktopSrc && <source media="(min-width: 1101px)" srcSet={programImages[program.slug].desktopSrc} />}<img src={programImages[program.slug]?.src || (program.slug.startsWith("international") ? media.internationalHomeDesktop : photo("IMG_7398 (1).jpg"))} alt={programImages[program.slug]?.alt || program.name} style={{objectPosition:programImages[program.slug]?.position}} loading="lazy" /></picture></div>
       </article>)}
     </section>
   </main>;

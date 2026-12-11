@@ -3215,3 +3215,8 @@ input::placeholder,textarea::placeholder { opacity:1; }
 .program-detail-intro > .training-group-guidance { color:var(--lemon); font-weight:700; }
 
 .program-member-registration { display:inline-flex; align-items:center; gap:9px; margin-top:18px; color:var(--lemon); font-size:13px; font-weight:700; text-decoration:underline; text-underline-offset:4px; }.program-member-registration svg { width:16px; height:16px; }.program-member-registration:hover { color:#fff; }
+
+.program-feature-image picture { display:block; width:100%; height:100%; }
+@media(min-width:1101px) {
+ .program-feature-image--desktop-portrait { height:auto; aspect-ratio:3/4; }
+}
