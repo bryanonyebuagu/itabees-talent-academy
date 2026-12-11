@@ -6,6 +6,7 @@ import logo from "../assets/logo.jpeg";
 const groups = [
   { label: "About", links: [["About Us", "/about"], ["Our Team", "/coaches"], ["Gallery", "/gallery"], ["Contact", "/contact"]] },
   { label: "Resources", links: [["FAQ", "/faq"], ["News & Events", "/events"], ["Eligibility", "/eligibility"]] },
+  { label: "Player Pathway", links: [["Player Development", "/player-development"], ["Player Pathways", "/player-pathway"], ["Player Assessments", "/assessments"], ["College Pathway", "/college-pathway"]] },
 ];
 
 export default function Header() {
@@ -15,8 +16,7 @@ export default function Header() {
   const location=useLocation();
   const { pathname } = location;
   const isPath = path => pathname === path || pathname.startsWith(path + "/");
-  const programsCurrent=["/programs","/register","/apply","/checkout","/player-development","/camps-and-clinics","/mentorship","/international-experiences"].some(isPath);
-  const pathwayCurrent=["/player-pathway","/college-pathway","/assessments"].some(isPath);
+  const programsCurrent=["/programs","/register","/apply","/checkout","/camps-and-clinics","/mentorship","/international-experiences"].some(isPath);
   const isDesktop = () => window.matchMedia("(min-width: 1101px)").matches;
   const closeMenu = () => { setOpen(false); setActiveGroup(null); setRegisterOpen(false); };
   return <header className="site-header">
@@ -24,8 +24,7 @@ export default function Header() {
     <nav className={`navigation ${open ? "is-open" : ""}`} id="main-navigation" aria-label="Main navigation">
       <NavLink to="/" end onClick={closeMenu}>Home</NavLink>
       <NavLink className={`nav-programs-link${programsCurrent ? " is-current" : ""}`} to="/programs" onClick={closeMenu}>Programs</NavLink>
-      {groups.map(({ label, links }) => <div className={`nav-group ${activeGroup === label ? "is-active" : ""} ${links.some(([,to])=>isPath(to)) ? "is-current" : ""}`} key={label} onMouseEnter={() => { if (isDesktop()) setActiveGroup(label); }} onMouseLeave={() => { if (isDesktop()) setActiveGroup(null); }} onFocus={() => { if (isDesktop()) setActiveGroup(label); }} onBlur={event => { if (isDesktop() && !event.currentTarget.contains(event.relatedTarget)) setActiveGroup(null); }}><button className="nav-group-trigger" type="button" aria-expanded={activeGroup === label} aria-controls={`nav-panel-${label.toLowerCase()}`} onClick={() => { setRegisterOpen(false); setActiveGroup(current => isDesktop() ? label : current === label ? null : label); }}><span className="nav-group-label">{label}</span><span className="nav-group-chevron" aria-hidden="true" /></button><div className="nav-group-panel" id={`nav-panel-${label.toLowerCase()}`}><span className="nav-group-kicker">EXPLORE {label.toUpperCase()}</span>{links.map(([name, to]) => <NavLink key={to} to={to} onClick={closeMenu}>{name}<ArrowUpRight /></NavLink>)}</div></div>)}
-      <NavLink className={pathwayCurrent ? "is-current" : ""} to="/player-pathway" onClick={closeMenu}>Player Pathway</NavLink>
+      {groups.map(({ label, links }) => <div className={`nav-group ${activeGroup === label ? "is-active" : ""} ${links.some(([,to])=>isPath(to)) ? "is-current" : ""}`} key={label} onMouseEnter={() => { if (isDesktop()) setActiveGroup(label); }} onMouseLeave={() => { if (isDesktop()) setActiveGroup(null); }} onFocus={() => { if (isDesktop()) setActiveGroup(label); }} onBlur={event => { if (isDesktop() && !event.currentTarget.contains(event.relatedTarget)) setActiveGroup(null); }}><button className="nav-group-trigger" type="button" aria-expanded={activeGroup === label} aria-controls={`nav-panel-${label.toLowerCase().replaceAll(" ","-")}`} onClick={() => { setRegisterOpen(false); setActiveGroup(current => isDesktop() ? label : current === label ? null : label); }}><span className="nav-group-label">{label}</span><span className="nav-group-chevron" aria-hidden="true" /></button><div className="nav-group-panel" id={`nav-panel-${label.toLowerCase().replaceAll(" ","-")}`}><span className="nav-group-kicker">EXPLORE {label.toUpperCase()}</span>{links.map(([name, to]) => <NavLink key={to} to={to} onClick={closeMenu}>{name}<ArrowUpRight /></NavLink>)}</div></div>)}
 
       <div className={`nav-register mobile-account ${registerOpen ? "is-open" : ""}`} onMouseEnter={() => { if (isDesktop()) { setRegisterOpen(true); setActiveGroup(null); } }} onFocus={() => { if (isDesktop()) setRegisterOpen(true); }} onMouseLeave={() => { if (isDesktop()) setRegisterOpen(false); }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setRegisterOpen(false); }} onKeyDown={event => { if (event.key === "Escape") setRegisterOpen(false); }}>
         <button className="nav-register-trigger" type="button" aria-expanded={registerOpen} aria-controls="nav-register-popover-mobile" onClick={() => { setActiveGroup(null); setRegisterOpen(current => !current); }}>Login<span className="nav-group-chevron" aria-hidden="true" /></button>

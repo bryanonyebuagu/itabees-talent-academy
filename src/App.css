@@ -3246,18 +3246,19 @@ input::placeholder,textarea::placeholder { opacity:1; }
 .about-page .content-section-image:has(.about-why-collage) { width:100%; margin-left:0; background:transparent; overflow:visible; border-radius:0; }
 .about-why-collage { min-height:620px; }
 .about-page .about-why-collage .camp-collage-photo img { width:100%; height:100%; max-height:none; object-fit:cover; object-position:center; }
-.about-values-grid .about-value-card { position:relative; overflow:hidden; color:#111; background:#fff; animation:about-value-highlight 4s linear infinite; animation-delay:var(--value-delay); transition:transform .25s,background .25s,box-shadow .25s; }
+.about-values-grid .about-value-card { position:relative; overflow:hidden; color:#111; background:#fff; animation:about-value-highlight 4s linear infinite; animation-delay:var(--value-delay); transition:none; transform:none; box-shadow:0 6px 18px #0000000a; }
 .about-value-card::before { content:""; position:absolute; top:0; left:0; right:0; height:5px; background:var(--lemon); animation:about-value-bar 4s linear infinite; animation-delay:var(--value-delay); opacity:0; }
 .about-value-card h3,.about-value-card p { color:inherit; }
-@keyframes about-value-highlight { 0%,22% { background:#fff7a3; border-color:#ffe600; box-shadow:0 16px 36px #e5cc0045; transform:translateY(-8px) scale(1.025); } 25%,100% { background:#fff; border-color:#ddd; box-shadow:0 6px 18px #0000000a; transform:none; } }
+@keyframes about-value-highlight { 0%,22% { background:var(--lemon); border-color:var(--lemon);  } 25%,100% { background:#fff; border-color:#ddd;  } }
 @keyframes about-value-bar { 0%,22% { opacity:1; } 25%,100% { opacity:0; } }
-.about-values-grid:has(.about-value-card:hover) .about-value-card,.about-values-grid:has(.about-value-card:hover) .about-value-card::before { animation:none; }
-.about-values-grid .about-value-card:hover { background:#fff7a3; border-color:#ffe600; box-shadow:0 16px 36px #e5cc0045; transform:translateY(-8px) scale(1.025); }
-.about-value-card:hover::before { opacity:1; }
 @media(max-width:700px) { .about-why-collage { min-height:440px; margin-bottom:24px; } }
 @media(max-width:420px) { .about-why-collage { min-height:380px; } }
-@media(prefers-reduced-motion:reduce) { .about-values-grid .about-value-card,.about-value-card::before { animation:none; }.about-values-grid .about-value-card:hover { transform:none; } }
+@media(prefers-reduced-motion:reduce) { .about-values-grid .about-value-card,.about-value-card::before { animation:none; } }
 
 .navigation > a.nav-programs-link:not(.nav-cta):is(.active,.is-current,:hover,:focus-visible) { color:var(--lemon); }
 .header-actions .nav-cta.active { position:relative; }
 .header-actions .nav-cta.active::after { content:""; position:absolute; height:5px; left:16px; right:16px; bottom:-9px; background:var(--lemon); }
+
+
+.about-page .about-why-collage .camp-collage-primary img { object-position:center 80%; }
+.about-page .about-why-collage .camp-collage-left img { object-position:65% center; }
