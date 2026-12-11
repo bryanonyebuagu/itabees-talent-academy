@@ -3262,3 +3262,15 @@ input::placeholder,textarea::placeholder { opacity:1; }
 
 .about-page .about-why-collage .camp-collage-primary img { object-position:center 80%; }
 .about-page .about-why-collage .camp-collage-left img { object-position:65% center; }
+
+.site-header .nav-register .nav-register-trigger { background:var(--black); color:var(--lemon); text-shadow:none; }
+.site-header .nav-register .nav-register-trigger:hover,
+.site-header .nav-register .nav-register-trigger:focus-visible { background:var(--lemon); border-color:var(--lemon); color:#000; text-shadow:none; transform:none; }
+.site-header .header-actions .nav-cta { color:#000; text-shadow:none; }
+.site-header .header-actions .nav-cta:hover { color:var(--lemon); text-shadow:none; }
+@media(min-width:1101px) {
+ .site-header .header-actions .header-account .nav-register-trigger,
+ .site-header .header-actions .nav-cta { display:inline-flex; align-items:center; justify-content:center; gap:9px; flex:none; width:130px; min-width:130px; height:48px; min-height:48px; padding:0 15px; border-radius:999px; font-size:13px; font-weight:800; line-height:1; }
+ .site-header .header-actions .nav-cta { border:1px solid transparent; }
+ .site-header .header-actions .nav-cta span { display:inline-flex; align-items:center; margin-left:0; }
+}
