@@ -52,7 +52,7 @@ export function FAQ() {
 }
 
 const eligibilityCards = [
-  ["Player development", "Ages 6–18. Training is designed for players at different stages, with support matched to where each player is in their development."],
+  ["Player development", "Ages 5–19. Training is designed for players at different stages, with support matched to where each player is in their development."],
   ["Existing team", "ItaBEES is supplemental. Players can continue training and competing in their current soccer environment."],
   ["Family conversation", "Families can share their player's goals and ask about programs, assessments or upcoming opportunities before taking the next step."],
 ];
