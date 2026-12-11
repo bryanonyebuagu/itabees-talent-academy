@@ -4,13 +4,13 @@ import {createServer} from 'vite';
 import {createElement as h} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {MemoryRouter,Routes,Route,Outlet} from 'react-router-dom';
-test('public programs expose every application and non-member rate, and timetable shows dates and session details',async()=>{
+test('program overview links to details without pricing containers, and timetable shows dates and session details',async()=>{
  const server=await createServer({server:{middlewareMode:true},appType:'custom'});
  try{
   const {default:Programs}=await server.ssrLoadModule('/src/pages/Programs.jsx');
   const html=renderToStaticMarkup(h(MemoryRouter,null,h(Programs)));
-  for(const link of ['/checkout?program=recreational-single-session','/checkout?program=elite-single-session','/apply/private-training','/apply/mentorship?program=player-mentorship','/apply/camps-clinics','/apply/international-experiences'])assert.ok(html.includes(`href="${link}"`),link);
-  for(const price of ['$25.00','$35.00','$75.00'])assert.ok(html.includes(price));assert.ok(html.includes('$60.00'));
+  for(const slug of ['recreational-group-training','elite-group-training','individual-training','one-on-one-mentorship','camps-and-clinics','international-experiences'])assert.ok(html.includes(`href="/programs/${slug}"`),slug);
+  assert.ok(!html.includes('program-pricing-card'));assert.ok(!html.includes('href="/checkout'));assert.ok(!html.includes('href="/apply/'));assert.ok(!html.includes('$75.00'));
   const {default:Editor}=await server.ssrLoadModule('/src/portal/LiveSchedules.jsx');
   const {ToastProvider}=await server.ssrLoadModule('/src/portal/ToastProvider.jsx');
   const editor=renderToStaticMarkup(h(MemoryRouter,null,h(ToastProvider,null,h(Routes,null,h(Route,{element:h(Outlet,{context:{mode:'admin',preview:true}})},h(Route,{index:true,element:h(Editor)}))))));
