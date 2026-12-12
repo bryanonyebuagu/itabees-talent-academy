@@ -40,6 +40,7 @@ export default defineConfig({
     watch: { ignored: ['**/.edge-preview/**', '**/.chrome-*/**'] },
   },
   build: {
+    manifest: true,
     rollupOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),

@@ -11,7 +11,7 @@ export function PageHero({ eyebrow, title, description, image, mobileImage, imag
 export function ContentSection({ eyebrow, title, children, tone = "white", image, imageAlt = "", imageContent, reverse = false }) {
   return <section className={`content-section content-${tone} ${image || imageContent ? "content-with-image" : ""} ${reverse ? "content-reverse" : ""}`}>
     <div className="content-section-copy"><p className="eyebrow">{eyebrow}</p><h2>{title}</h2>{children}</div>
-    {(image || imageContent) && <div className="content-section-image">{imageContent || <img src={image} alt={imageAlt} />}</div>}
+    {(image || imageContent) && <div className="content-section-image">{imageContent || <img src={image} alt={imageAlt} loading="lazy" decoding="async" />}</div>}
   </section>;
 }
 

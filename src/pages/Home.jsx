@@ -91,7 +91,7 @@ export default function Home() {
   const [developmentVisible, setDevelopmentVisible] = useState(false);
   const [activeDevelopmentIndex, setActiveDevelopmentIndex] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
 
   useEffect(() => {

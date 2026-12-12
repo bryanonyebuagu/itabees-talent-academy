@@ -1,3 +1,4 @@
+import Seo from "./components/Seo";
 import LiveSchedules from "./portal/LiveSchedules";
 import Register from "./pages/Register";
 import { ProgramAccessGate, ProgramAccessProvider } from "./components/ProgramAccess";
@@ -30,7 +31,7 @@ import { LiveOverview, LivePortalLayout, LiveRegistrations, LiveSupport, LiveAss
 import NavigationLoader from "./components/NavigationLoader";
 
 export default function App() {
-  return <BrowserRouter><NavigationLoader /><ToastProvider><ProgramAccessProvider><Routes>
+  return <BrowserRouter><Seo /><NavigationLoader /><ToastProvider><ProgramAccessProvider><Routes>
     <Route path="admin/login" element={<AccessPage kind="admin" />} />
     <Route path="signup" element={<AccessPage kind="signup" />} />
     <Route path="login" element={<AccessPage kind="member" />} />

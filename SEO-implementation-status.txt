@@ -1,0 +1,21 @@
+SEO implementation audit — 12 December 2026
+
+Implemented: 25 public pages with distinct metadata, canonical URLs, Open Graph/Twitter previews, static rendered HTML, XML sitemap and robots.txt; homepage Organization JSON-LD; client navigation metadata updates; private/payment pages X-Robots-Tag; permanent www/legacy redirects; unknown route 404; lazy-loading secondary section images and font preconnects.
+Validation: 25 public pages, 924 internal link references checked; 50 existing tests plus 2 SEO routing tests passed. Lint and production build passed; Worker dry run passed.
+
+Outstanding (do not call this a completed comprehensive SEO audit):
+- Confirm permanent official Instagram, Facebook, TikTok and YouTube profile URLs before sameAs is added. Existing Facebook/TikTok URLs are share URLs, not verified canonical profiles.
+- Confirm public training address, city/service area and business phone before SportsActivityLocation and local keyword optimization. Do not invent locations or present a temporary field as an owned business location.
+- Measure mobile/desktop Lighthouse and field Core Web Vitals; no performance score has been established. Large source photos and the shared JavaScript bundle remain optimization candidates.
+- Complete a visual/mobile regression check of pre-rendered pages and external social-link destination checks.
+- Full copy/heading and branded-name consistency review remains to be completed.
+
+Manual Google setup:
+1. In Google Search Console add a Domain property for itabeestalentacademy.com. Copy the provided DNS TXT verification record into Cloudflare DNS, then verify. Do not change nameservers or email DNS.
+2. Submit https://itabeestalentacademy.com/sitemap.xml. Use URL Inspection > Test live URL on the homepage and program pages, then request indexing.
+3. Validate homepage Organization data with Google Rich Results Test. Local structured data will require confirmed location details first.
+4. Create or use an existing free GA4 property and web stream. Supply its G- measurement ID; no tracking has been installed without your ID and tracking preferences. Do not paste API secrets or passwords.
+5. Claim/verify an eligible Google Business Profile using accurate real-world business details. Link the official website and keep the brand name consistent across profiles.
+6. Put the official website in each verified social profile bio and use ItaBEES Talent Academy consistently. Google decides when and whether each profile is indexed; site changes cannot guarantee search positions.
+
+Build maintenance: use npm run build (includes SEO rendering), then deploy to Cloudflare. Running Vite alone does not include the SEO postbuild step.

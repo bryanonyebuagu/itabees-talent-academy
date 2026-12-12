@@ -1,3 +1,4 @@
+import {serveSite} from './seo.js';
 import schedules from '../api/portal/schedules.js';
 import memberRates from '../api/portal/member-rates.js';
 import profile from '../api/portal/profile.js';
@@ -36,6 +37,6 @@ export default {
       if(!handler) return Response.json({error:'API route not found.'},{status:404,headers:{'Cache-Control':'no-store'}});
       return dispatchApi(request,handler,{rawBody:path==='/api/payments/webhook'});
     }
-    return env.ASSETS.fetch(request);
+    return serveSite(request,env);
   },
 };
